@@ -1,0 +1,47 @@
+{"kind": "register", "region": "AMP_RESET", "direction": "read", "address": "0x39a00025c", "offset": "0x0", "value": "0x70a02", "width": 4}
+{"kind": "register", "region": "AMP_RESET", "direction": "read", "address": "0x39a00025c", "offset": "0x0", "value": "0x70a02", "width": 4}
+{"kind": "register", "region": "AMP_RESET", "direction": "write", "address": "0x39a00025c", "offset": "0x0", "value": "0x70a02", "width": 4}
+{"kind": "register", "region": "AMP_RESET", "direction": "read", "address": "0x39a00025c", "offset": "0x0", "value": "0x70a02", "width": 4}
+{"kind": "register", "region": "AMP_RESET", "direction": "write", "address": "0x39a00025c", "offset": "0x0", "value": "0x70a02", "width": 4}
+{"kind": "register", "region": "AMP_RESET", "direction": "read", "address": "0x39a00025c", "offset": "0x0", "value": "0x70a02", "width": 4}
+{"kind": "register", "region": "AMP_RESET", "direction": "write", "address": "0x39a00025c", "offset": "0x0", "value": "0x70a03", "width": 4}
+{"kind": "amplifier-control", "direction": "write", "address": "0x38", "offset": "0x8", "name": "TDM_CFG0", "value": "0x48"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x3b", "offset": "0x8", "name": "TDM_CFG0", "value": "0x48"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x39", "offset": "0x8", "name": "TDM_CFG0", "value": "0x48"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x3c", "offset": "0x8", "name": "TDM_CFG0", "value": "0x48"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x38", "offset": "0x4", "name": "DC_BLK0", "value": "0x1"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x3b", "offset": "0x4", "name": "DC_BLK0", "value": "0x1"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x39", "offset": "0x4", "name": "DC_BLK0", "value": "0x1"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x3c", "offset": "0x4", "name": "DC_BLK0", "value": "0x1"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x38", "offset": "0x9", "name": "TDM_CFG1", "value": "0x2"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x3b", "offset": "0x9", "name": "TDM_CFG1", "value": "0x2"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x39", "offset": "0x9", "name": "TDM_CFG1", "value": "0x2"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x3c", "offset": "0x9", "name": "TDM_CFG1", "value": "0x2"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x38", "offset": "0xa", "name": "TDM_CFG2", "value": "0x1a"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x3b", "offset": "0xa", "name": "TDM_CFG2", "value": "0x1a"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x39", "offset": "0xa", "name": "TDM_CFG2", "value": "0x1a"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x3c", "offset": "0xa", "name": "TDM_CFG2", "value": "0x1a"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x38", "offset": "0xd", "name": "TDM_CFG4", "value": "0x13"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x3b", "offset": "0xd", "name": "TDM_CFG4", "value": "0x13"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x39", "offset": "0xd", "name": "TDM_CFG4", "value": "0x13"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x3c", "offset": "0xd", "name": "TDM_CFG4", "value": "0x13"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x38", "offset": "0x2", "name": "MODE_CTRL", "value": "0x82"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x3b", "offset": "0x2", "name": "MODE_CTRL", "value": "0x82"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x39", "offset": "0x2", "name": "MODE_CTRL", "value": "0x82"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x3c", "offset": "0x2", "name": "MODE_CTRL", "value": "0x82"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x38", "offset": "0xc", "name": "TDM_CFG3", "value": "0x10"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x38", "offset": "0xe", "name": "TDM_CFG5", "value": "0x40"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x38", "offset": "0xf", "name": "TDM_CFG6", "value": "0x42"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x38", "offset": "0x3", "name": "CHNL_0", "value": "0x1e"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x3b", "offset": "0xc", "name": "TDM_CFG3", "value": "0x11"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x3b", "offset": "0xe", "name": "TDM_CFG5", "value": "0x44"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x3b", "offset": "0xf", "name": "TDM_CFG6", "value": "0x46"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x3b", "offset": "0x3", "name": "CHNL_0", "value": "0x1e"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x39", "offset": "0xc", "name": "TDM_CFG3", "value": "0x12"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x39", "offset": "0xe", "name": "TDM_CFG5", "value": "0x48"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x39", "offset": "0xf", "name": "TDM_CFG6", "value": "0x4a"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x39", "offset": "0x3", "name": "CHNL_0", "value": "0x1e"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x3c", "offset": "0xc", "name": "TDM_CFG3", "value": "0x13"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x3c", "offset": "0xe", "name": "TDM_CFG5", "value": "0x4c"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x3c", "offset": "0xf", "name": "TDM_CFG6", "value": "0x4e"}
+{"kind": "amplifier-control", "direction": "write", "address": "0x3c", "offset": "0x3", "name": "CHNL_0", "value": "0x1e"}

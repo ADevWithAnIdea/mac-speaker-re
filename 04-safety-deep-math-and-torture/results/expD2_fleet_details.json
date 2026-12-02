@@ -1,0 +1,2226 @@
+{
+  "aid37_vs_aid42_vs_aid44": {
+    "AID37": {
+      "lsm2": {
+        "enable_cl": 1,
+        "slow_rel_ms": 100000,
+        "ctrl_peak": 1,
+        "ctrl_disp": 0,
+        "ctrl_vel": 1,
+        "ctrl_pwr": 0,
+        "ctrl_temp": 1,
+        "num_systems": 2,
+        "link_slow": 1,
+        "comp_res": 1,
+        "use_fast_pk": 0,
+        "unlink_temp": 0,
+        "pwr_hard_w": [
+          100,
+          10,
+          2.8154,
+          2.5
+        ],
+        "th_banks": {
+          "type0_hi18": {
+            "r_vc": 32.1,
+            "tau_vc": 4.7,
+            "r_mag": 20,
+            "tau_mag": 66.5,
+            "tamb": 50,
+            "alpha20": 0.0037,
+            "n_par": 1
+          },
+          "type1_hi19": {
+            "r_vc": 140,
+            "tau_vc": 1.47,
+            "r_mag": 200,
+            "tau_mag": 52,
+            "tamb": 50,
+            "alpha20": 0.00371,
+            "n_par": 1
+          },
+          "type2_hi20": {
+            "r_vc": 54.22,
+            "tau_vc": 2.79,
+            "r_mag": 53.61,
+            "tau_mag": 33.64,
+            "tamb": 20,
+            "alpha20": 0.003415,
+            "n_par": 1
+          }
+        },
+        "mech_banks": {
+          "type0_hi15": {
+            "rdc": 4.2112,
+            "bl": 0.7775,
+            "mms_g": 0.756,
+            "rms": 0.8043,
+            "kms": 8109.35,
+            "f0_hz": 521.3
+          },
+          "type1_hi16": {
+            "rdc": 3.5459,
+            "bl": 0.213,
+            "mms_g": 0.042,
+            "rms": 0.0966,
+            "kms": 8875.04,
+            "f0_hz": 2313.6
+          },
+          "type2_hi17": {
+            "rdc": 8,
+            "bl": 1,
+            "mms_g": 0.2,
+            "rms": 0.4,
+            "kms": 2500,
+            "f0_hz": 562.7
+          }
+        },
+        "channels": [
+          {
+            "ch": 0,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 11.9,
+            "rpar": 0.246,
+            "xmax_mm": 0.4,
+            "thard": 135.0,
+            "tsoft": 120.0,
+            "vlim0": 0.0456,
+            "vlim1": 0.0971,
+            "vlim2": 0.2031,
+            "bands": [
+              160.0,
+              400.0,
+              600.0,
+              900.0,
+              2000.0
+            ],
+            "max_vel_att": 11,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 5.0,
+            "bw_enum": 1,
+            "sys_num": 0
+          },
+          {
+            "ch": 1,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 11.9,
+            "rpar": 0.178,
+            "xmax_mm": 0.378,
+            "thard": 135.0,
+            "tsoft": 120.0,
+            "vlim0": 0.0456,
+            "vlim1": 0.0971,
+            "vlim2": 0.2031,
+            "bands": [
+              160.0,
+              400.0,
+              600.0,
+              900.0,
+              2000.0
+            ],
+            "max_vel_att": 11,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 5.0,
+            "bw_enum": 1,
+            "sys_num": 1
+          },
+          {
+            "ch": 2,
+            "spkr_type": 1,
+            "tuning": 1,
+            "vfs": 11.89,
+            "rpar": 0.268,
+            "xmax_mm": 0.4,
+            "thard": 135.0,
+            "tsoft": 120.0,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 12,
+            "headroom": 5.0,
+            "bw_enum": 2,
+            "sys_num": 0
+          },
+          {
+            "ch": 3,
+            "spkr_type": 1,
+            "tuning": 1,
+            "vfs": 11.9,
+            "rpar": 0.19,
+            "xmax_mm": 0.3756,
+            "thard": 135.0,
+            "tsoft": 120.0,
+            "vlim0": 0.228,
+            "vlim1": 0.32,
+            "vlim2": 0.7229,
+            "bands": [
+              70.8,
+              229.8,
+              607.8,
+              960.7,
+              1950
+            ],
+            "max_vel_att": 10,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 5.0,
+            "bw_enum": 2,
+            "sys_num": 1
+          },
+          {
+            "ch": 4,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 12.2,
+            "rpar": 0.192,
+            "xmax_mm": 0.4,
+            "thard": 105.0,
+            "tsoft": 80,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 12,
+            "headroom": 10.0,
+            "bw_enum": 2,
+            "sys_num": 2
+          },
+          {
+            "ch": 5,
+            "spkr_type": 1,
+            "tuning": 0,
+            "vfs": 12.2,
+            "rpar": 0.118,
+            "xmax_mm": 0.3842,
+            "thard": 120.0,
+            "tsoft": 80,
+            "vlim0": 0.228,
+            "vlim1": 0.32,
+            "vlim2": 0.7229,
+            "bands": [
+              66.0,
+              256.1,
+              562.9,
+              1200,
+              1950
+            ],
+            "max_vel_att": 10,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 10.0,
+            "bw_enum": 1,
+            "sys_num": 2
+          },
+          {
+            "ch": 6,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 12.2,
+            "rpar": 0.272,
+            "xmax_mm": 0.4,
+            "thard": 105.0,
+            "tsoft": 80.0,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 12,
+            "headroom": 10.03,
+            "bw_enum": 2,
+            "sys_num": 3
+          },
+          {
+            "ch": 7,
+            "spkr_type": 1,
+            "tuning": 0,
+            "vfs": 12.2,
+            "rpar": 0.08,
+            "xmax_mm": 0.38,
+            "thard": 120.0,
+            "tsoft": 80,
+            "vlim0": 0.228,
+            "vlim1": 0.32,
+            "vlim2": 0.7229,
+            "bands": [
+              67.5,
+              236.3,
+              759.4,
+              1254.9,
+              2171.4
+            ],
+            "max_vel_att": 10,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 10.01,
+            "bw_enum": 1,
+            "sys_num": 3
+          }
+        ]
+      },
+      "flow": {
+        "flow_files": [
+          "Strips/aid37-aufx-flow-appl.plist"
+        ]
+      },
+      "propstrip": {
+        "propstrip_exists": true,
+        "prot_props": {
+          "6632": {
+            "path": "/System/Library/Audio/Tunings/AID37/DSP/Strips/aid37-aufx-flow-appl.plist",
+            "exists": true,
+            "keys": [
+              "Acoustic ID",
+              "ChannelData"
+            ]
+          },
+          "64004": {
+            "uint32": 1
+          }
+        },
+        "box_name": "LSM"
+      }
+    },
+    "AID42": {
+      "lsm2": {
+        "enable_cl": 1,
+        "slow_rel_ms": 100000,
+        "ctrl_peak": 1,
+        "ctrl_disp": 0,
+        "ctrl_vel": 1,
+        "ctrl_pwr": 0,
+        "ctrl_temp": 1,
+        "num_systems": 2,
+        "link_slow": 1,
+        "comp_res": 1,
+        "use_fast_pk": 0,
+        "unlink_temp": 0,
+        "pwr_hard_w": [
+          100,
+          10,
+          2.8154,
+          2.5
+        ],
+        "th_banks": {
+          "type0_hi18": {
+            "r_vc": 32.1,
+            "tau_vc": 4.7,
+            "r_mag": 20,
+            "tau_mag": 66.5,
+            "tamb": 50,
+            "alpha20": 0.0037,
+            "n_par": 1
+          },
+          "type1_hi19": {
+            "r_vc": 140,
+            "tau_vc": 1.47,
+            "r_mag": 200,
+            "tau_mag": 52,
+            "tamb": 50,
+            "alpha20": 0.00371,
+            "n_par": 1
+          },
+          "type2_hi20": {
+            "r_vc": 54.22,
+            "tau_vc": 2.79,
+            "r_mag": 53.61,
+            "tau_mag": 33.64,
+            "tamb": 20,
+            "alpha20": 0.003415,
+            "n_par": 1
+          }
+        },
+        "mech_banks": {
+          "type0_hi15": {
+            "rdc": 4.2112,
+            "bl": 0.7775,
+            "mms_g": 0.756,
+            "rms": 0.8043,
+            "kms": 8109.35,
+            "f0_hz": 521.3
+          },
+          "type1_hi16": {
+            "rdc": 3.5459,
+            "bl": 0.213,
+            "mms_g": 0.042,
+            "rms": 0.0966,
+            "kms": 8875.04,
+            "f0_hz": 2313.6
+          },
+          "type2_hi17": {
+            "rdc": 8,
+            "bl": 1,
+            "mms_g": 0.2,
+            "rms": 0.4,
+            "kms": 2500,
+            "f0_hz": 562.7
+          }
+        },
+        "channels": [
+          {
+            "ch": 0,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 11.9,
+            "rpar": 0.246,
+            "xmax_mm": 0.4,
+            "thard": 135.0,
+            "tsoft": 120.0,
+            "vlim0": 0.0456,
+            "vlim1": 0.0971,
+            "vlim2": 0.2031,
+            "bands": [
+              160.0,
+              400.0,
+              600.0,
+              900.0,
+              2000.0
+            ],
+            "max_vel_att": 11,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 5.0,
+            "bw_enum": 1,
+            "sys_num": 0
+          },
+          {
+            "ch": 1,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 11.9,
+            "rpar": 0.178,
+            "xmax_mm": 0.378,
+            "thard": 135.0,
+            "tsoft": 120.0,
+            "vlim0": 0.0456,
+            "vlim1": 0.0971,
+            "vlim2": 0.2031,
+            "bands": [
+              160.0,
+              400.0,
+              600.0,
+              900.0,
+              2000.0
+            ],
+            "max_vel_att": 11,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 5.0,
+            "bw_enum": 1,
+            "sys_num": 1
+          },
+          {
+            "ch": 2,
+            "spkr_type": 1,
+            "tuning": 1,
+            "vfs": 11.89,
+            "rpar": 0.268,
+            "xmax_mm": 0.4,
+            "thard": 135.0,
+            "tsoft": 120.0,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 12,
+            "headroom": 5.0,
+            "bw_enum": 2,
+            "sys_num": 0
+          },
+          {
+            "ch": 3,
+            "spkr_type": 1,
+            "tuning": 1,
+            "vfs": 11.9,
+            "rpar": 0.19,
+            "xmax_mm": 0.3756,
+            "thard": 135.0,
+            "tsoft": 120.0,
+            "vlim0": 0.228,
+            "vlim1": 0.32,
+            "vlim2": 0.7229,
+            "bands": [
+              70.8,
+              229.8,
+              607.8,
+              960.7,
+              1950
+            ],
+            "max_vel_att": 10,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 5.0,
+            "bw_enum": 2,
+            "sys_num": 1
+          },
+          {
+            "ch": 4,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 12.2,
+            "rpar": 0.192,
+            "xmax_mm": 0.4,
+            "thard": 105.0,
+            "tsoft": 80,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 12,
+            "headroom": 10.0,
+            "bw_enum": 2,
+            "sys_num": 2
+          },
+          {
+            "ch": 5,
+            "spkr_type": 1,
+            "tuning": 0,
+            "vfs": 12.2,
+            "rpar": 0.118,
+            "xmax_mm": 0.3842,
+            "thard": 120.0,
+            "tsoft": 80,
+            "vlim0": 0.228,
+            "vlim1": 0.32,
+            "vlim2": 0.7229,
+            "bands": [
+              66.0,
+              256.1,
+              562.9,
+              1200,
+              1950
+            ],
+            "max_vel_att": 10,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 10.0,
+            "bw_enum": 1,
+            "sys_num": 2
+          },
+          {
+            "ch": 6,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 12.2,
+            "rpar": 0.272,
+            "xmax_mm": 0.4,
+            "thard": 105.0,
+            "tsoft": 80.0,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 12,
+            "headroom": 10.03,
+            "bw_enum": 2,
+            "sys_num": 3
+          },
+          {
+            "ch": 7,
+            "spkr_type": 1,
+            "tuning": 0,
+            "vfs": 12.2,
+            "rpar": 0.08,
+            "xmax_mm": 0.38,
+            "thard": 120.0,
+            "tsoft": 80,
+            "vlim0": 0.228,
+            "vlim1": 0.32,
+            "vlim2": 0.7229,
+            "bands": [
+              67.5,
+              236.3,
+              759.4,
+              1254.9,
+              2171.4
+            ],
+            "max_vel_att": 10,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 10.01,
+            "bw_enum": 1,
+            "sys_num": 3
+          }
+        ]
+      },
+      "flow": {
+        "flow_files": [
+          "Strips/aid42-aufx-flow-appl.plist"
+        ]
+      },
+      "propstrip": {
+        "propstrip_exists": true,
+        "prot_props": {
+          "6632": {
+            "path": "/System/Library/Audio/Tunings/AID42/DSP/Strips/aid42-aufx-flow-appl.plist",
+            "exists": true,
+            "keys": [
+              "Acoustic ID",
+              "ChannelData"
+            ]
+          },
+          "64004": {
+            "uint32": 1
+          }
+        },
+        "box_name": "LSM"
+      }
+    },
+    "AID44": {
+      "lsm2": {
+        "enable_cl": 0,
+        "slow_rel_ms": 20000,
+        "ctrl_peak": 1,
+        "ctrl_disp": 1,
+        "ctrl_vel": 1,
+        "ctrl_pwr": 1,
+        "ctrl_temp": 1,
+        "num_systems": 0,
+        "link_slow": 1,
+        "comp_res": 0,
+        "use_fast_pk": 0,
+        "unlink_temp": 0,
+        "pwr_hard_w": [
+          100,
+          10,
+          2.8154,
+          2.5
+        ],
+        "th_banks": {
+          "type0_hi18": {
+            "r_vc": 38,
+            "tau_vc": 3.3,
+            "r_mag": 26,
+            "tau_mag": 100,
+            "tamb": 50,
+            "alpha20": 0.003415,
+            "n_par": 1
+          },
+          "type1_hi19": {
+            "r_vc": 54.22,
+            "tau_vc": 2.79,
+            "r_mag": 53.61,
+            "tau_mag": 33.64,
+            "tamb": 20,
+            "alpha20": 0.003415,
+            "n_par": 1
+          },
+          "type2_hi20": {
+            "r_vc": 54.22,
+            "tau_vc": 2.79,
+            "r_mag": 53.61,
+            "tau_mag": 33.64,
+            "tamb": 20,
+            "alpha20": 0.003415,
+            "n_par": 1
+          }
+        },
+        "mech_banks": {
+          "type0_hi15": {
+            "rdc": 4.2,
+            "bl": 0.74,
+            "mms_g": 0.16,
+            "rms": 0.14,
+            "kms": 1720,
+            "f0_hz": 521.8
+          },
+          "type1_hi16": {
+            "rdc": 8,
+            "bl": 1,
+            "mms_g": 0.2,
+            "rms": 0.4,
+            "kms": 2500,
+            "f0_hz": 562.7
+          },
+          "type2_hi17": {
+            "rdc": 8,
+            "bl": 1,
+            "mms_g": 0.2,
+            "rms": 0.4,
+            "kms": 2500,
+            "f0_hz": 562.7
+          }
+        },
+        "channels": [
+          {
+            "ch": 0,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 7.3,
+            "rpar": 0.1,
+            "xmax_mm": 0.565,
+            "thard": 135,
+            "tsoft": 120,
+            "vlim0": 0.6001,
+            "vlim1": 0.7021,
+            "vlim2": 1.0975,
+            "bands": [
+              62.2,
+              292.8,
+              650.0,
+              1634.0,
+              4953.2
+            ],
+            "max_vel_att": 20,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 5,
+            "bw_enum": 0,
+            "sys_num": 0
+          },
+          {
+            "ch": 1,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 7.33,
+            "rpar": 0.1,
+            "xmax_mm": 0.565,
+            "thard": 135,
+            "tsoft": 120.0,
+            "vlim0": 0.6001,
+            "vlim1": 0.7021,
+            "vlim2": 1.0975,
+            "bands": [
+              62.2,
+              292.8,
+              650.0,
+              1600,
+              5000.0
+            ],
+            "max_vel_att": 20,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 5.0,
+            "bw_enum": 0,
+            "sys_num": 0
+          },
+          {
+            "ch": 2,
+            "spkr_type": 0,
+            "tuning": 1,
+            "vfs": 9,
+            "rpar": 0.1,
+            "xmax_mm": 0.4,
+            "thard": 140,
+            "tsoft": 100,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 36,
+            "headroom": 10,
+            "bw_enum": 0,
+            "sys_num": 0
+          },
+          {
+            "ch": 3,
+            "spkr_type": 0,
+            "tuning": 1,
+            "vfs": 9,
+            "rpar": 0.1,
+            "xmax_mm": 0.4,
+            "thard": 140,
+            "tsoft": 100,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 36,
+            "headroom": 10,
+            "bw_enum": 0,
+            "sys_num": 0
+          },
+          {
+            "ch": 4,
+            "spkr_type": 0,
+            "tuning": 1,
+            "vfs": 9,
+            "rpar": 0.1,
+            "xmax_mm": 0.4,
+            "thard": 140,
+            "tsoft": 100,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 36,
+            "headroom": 10,
+            "bw_enum": 0,
+            "sys_num": 0
+          },
+          {
+            "ch": 5,
+            "spkr_type": 0,
+            "tuning": 1,
+            "vfs": 9,
+            "rpar": 0.1,
+            "xmax_mm": 0.4,
+            "thard": 140,
+            "tsoft": 100,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 36,
+            "headroom": 10,
+            "bw_enum": 0,
+            "sys_num": 0
+          },
+          {
+            "ch": 6,
+            "spkr_type": 0,
+            "tuning": 1,
+            "vfs": 9,
+            "rpar": 0.1,
+            "xmax_mm": 0.4,
+            "thard": 140,
+            "tsoft": 100,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 36,
+            "headroom": 10,
+            "bw_enum": 0,
+            "sys_num": 0
+          },
+          {
+            "ch": 7,
+            "spkr_type": 0,
+            "tuning": 1,
+            "vfs": 9,
+            "rpar": 0.1,
+            "xmax_mm": 0.4,
+            "thard": 140,
+            "tsoft": 100,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 36,
+            "headroom": 10,
+            "bw_enum": 0,
+            "sys_num": 0
+          }
+        ]
+      },
+      "flow": {
+        "flow_files": [
+          "Strips/aid44-aufx-flow-appl.plist"
+        ]
+      },
+      "propstrip": {
+        "propstrip_exists": true,
+        "prot_props": {
+          "6632": {
+            "path": "/System/Library/Audio/Tunings/AID44/DSP/Strips/aid44-aufx-flow-appl.plist",
+            "exists": true,
+            "keys": [
+              "AcousticID",
+              "ChannelData"
+            ]
+          },
+          "64004": {
+            "uint32": 0
+          }
+        },
+        "box_name": "LSM"
+      }
+    },
+    "AID42_test_c4": {
+      "onset_s": 3.114667,
+      "end_gains": [
+        -2.93,
+        -2.93,
+        -2.93,
+        -2.93
+      ]
+    },
+    "AID42_test_c6": {
+      "onset_s": 0.128,
+      "end_gains": [
+        -2.04,
+        -0.08,
+        -0.08,
+        -0.08,
+        -0.08,
+        -0.08
+      ]
+    }
+  },
+  "aid35_6ch_full_probe": {
+    "prop_64003_summary": {
+      "Disp_PeakDecayTime_s": 0.01,
+      "EnableDisplacementControl": false,
+      "Thermal_SafeTlimTimeMin": 10.0,
+      "Version": 9,
+      "NumChannels": 6,
+      "Thermal_GainAttackTime_s": 4.6,
+      "EnableCPMSControl": false,
+      "Thermal_LookaheadDelay_ms": 2.0,
+      "Thermal_GainReleaseTime_s": 20.0,
+      "Disp_PeakAttackTime_s": 0.0001,
+      "EnableCPMSClosedLoopControl": false,
+      "Thermal_AmbientTemp": 50.0,
+      "Thermal_SafeTlimOffset": -15.0,
+      "ChannelSpecificParams": "<dict len=6>",
+      "Thermal_SafeTlim": 100,
+      "Disp_FBIntegrationTime_s": 1e-05
+    },
+    "all_20_params": [
+      {
+        "unit": 0,
+        "min": 0,
+        "id": 4,
+        "val": 50,
+        "max": 100,
+        "flags": 3355443200,
+        "name": "ambient temperature",
+        "def": 50
+      },
+      {
+        "unit": 0,
+        "min": 0,
+        "id": 5,
+        "val": 100,
+        "max": 150,
+        "flags": 3355443200,
+        "name": "SafeTlim",
+        "def": 100
+      },
+      {
+        "unit": 0,
+        "min": 0,
+        "id": 6,
+        "val": 10,
+        "max": 600,
+        "flags": 3355443200,
+        "name": "SafeTlimTimeMin",
+        "def": 600
+      },
+      {
+        "unit": 0,
+        "min": -100,
+        "id": 7,
+        "val": -15,
+        "max": 0,
+        "flags": 3355443200,
+        "name": "SafeTlimOffset",
+        "def": 0
+      },
+      {
+        "unit": 4,
+        "min": 9.999999747378752e-05,
+        "id": 2,
+        "val": 4.599999904632568,
+        "max": 1200,
+        "flags": 3368026112,
+        "name": "thermal/power control gain attack time",
+        "def": 0.009999999776482582
+      },
+      {
+        "unit": 4,
+        "min": 9.999999747378752e-05,
+        "id": 3,
+        "val": 20,
+        "max": 1200,
+        "flags": 3368026112,
+        "name": "thermal/power control gain release time",
+        "def": 1
+      },
+      {
+        "unit": 4,
+        "min": 9.999999974752427e-07,
+        "id": 9,
+        "val": 9.999999747378752e-05,
+        "max": 0.5,
+        "flags": 3368026112,
+        "name": "peak attack time",
+        "def": 9.999999747378752e-05
+      },
+      {
+        "unit": 4,
+        "min": 9.999999747378752e-05,
+        "id": 10,
+        "val": 0.009999999776482582,
+        "max": 360,
+        "flags": 3368026112,
+        "name": "peak decay time",
+        "def": 0.5
+      },
+      {
+        "unit": 4,
+        "min": 9.999999974752427e-07,
+        "id": 11,
+        "val": 9.999999747378752e-06,
+        "max": 360,
+        "flags": 3368026112,
+        "name": "feedback integration time",
+        "def": 9.999999747378752e-06
+      },
+      {
+        "unit": 0,
+        "min": 0,
+        "id": 8,
+        "val": 2,
+        "max": 2,
+        "flags": 3355443200,
+        "name": "LookaheadDelay_ms",
+        "def": 1
+      },
+      {
+        "unit": 4,
+        "min": 0.10000000149011612,
+        "id": 14,
+        "val": 5,
+        "max": 30,
+        "flags": 3355443200,
+        "name": "spk pwr averaging window time",
+        "def": 5
+      },
+      {
+        "unit": 0,
+        "min": 0,
+        "id": 16,
+        "val": 0,
+        "max": 20,
+        "flags": 1212194816,
+        "name": "measured speaker power",
+        "def": 0
+      },
+      {
+        "unit": 0,
+        "min": 0,
+        "id": 15,
+        "val": 0,
+        "max": 20,
+        "flags": 1212194816,
+        "name": "modeled speaker power",
+        "def": 0
+      },
+      {
+        "unit": 2,
+        "min": 0,
+        "id": 0,
+        "val": 1,
+        "max": 1,
+        "flags": 3355443200,
+        "name": "thermal protection enabled",
+        "def": 1
+      },
+      {
+        "unit": 2,
+        "min": 0,
+        "id": 18,
+        "val": 0,
+        "max": 1,
+        "flags": 3355443200,
+        "name": "CPMS power control enabled",
+        "def": 1
+      },
+      {
+        "unit": 2,
+        "min": 0,
+        "id": 19,
+        "val": 0,
+        "max": 1,
+        "flags": 3355443200,
+        "name": "CPMS power control closed loop",
+        "def": 0
+      },
+      {
+        "unit": 2,
+        "min": 0,
+        "id": 1,
+        "val": 0,
+        "max": 1,
+        "flags": 3355443200,
+        "name": "displacement protection enabled",
+        "def": 1
+      },
+      {
+        "unit": 13,
+        "min": -20,
+        "id": 12,
+        "val": 0,
+        "max": 3.5,
+        "flags": 1208000512,
+        "name": "thermal gain",
+        "def": 0
+      },
+      {
+        "unit": 13,
+        "min": -20,
+        "id": 17,
+        "val": 0,
+        "max": 0,
+        "flags": 1208000512,
+        "name": "power control gain",
+        "def": 0
+      },
+      {
+        "unit": 13,
+        "min": -12,
+        "id": 13,
+        "val": 0,
+        "max": 4,
+        "flags": 1208000512,
+        "name": "displacement gain",
+        "def": -12
+      }
+    ],
+    "link_map": {
+      "drive_ch0_500Hz": {
+        "g_early": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "g_15s": [
+          -5.82,
+          -5.82,
+          -5.82,
+          -5.82,
+          0.0,
+          0.0
+        ]
+      },
+      "drive_ch2_500Hz": {
+        "g_early": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "g_15s": [
+          -5.82,
+          -5.82,
+          -5.82,
+          -5.82,
+          0.0,
+          0.0
+        ]
+      },
+      "drive_ch4_4000Hz": {
+        "g_early": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "g_15s": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -2.67,
+          -2.67
+        ]
+      },
+      "drive_ch5_4000Hz": {
+        "g_early": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "g_15s": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -2.67,
+          -2.67
+        ]
+      }
+    }
+  },
+  "spp3_fleet_params": {
+    "AID8": {
+      "amb_c": null,
+      "safe_tlim": null,
+      "th_att_s": null,
+      "th_rel_s": null,
+      "la_ms": null,
+      "th_en": null,
+      "cpms_en": null
+    },
+    "AID9": {
+      "amb_c": null,
+      "safe_tlim": null,
+      "th_att_s": null,
+      "th_rel_s": null,
+      "la_ms": null,
+      "th_en": null,
+      "cpms_en": null
+    },
+    "AID13": {
+      "amb_c": null,
+      "safe_tlim": null,
+      "th_att_s": null,
+      "th_rel_s": null,
+      "la_ms": null,
+      "th_en": null,
+      "cpms_en": null
+    },
+    "AID14": {
+      "amb_c": null,
+      "safe_tlim": null,
+      "th_att_s": null,
+      "th_rel_s": null,
+      "la_ms": null,
+      "th_en": null,
+      "cpms_en": null
+    },
+    "AID15": {
+      "amb_c": null,
+      "safe_tlim": null,
+      "th_att_s": null,
+      "th_rel_s": null,
+      "la_ms": null,
+      "th_en": null,
+      "cpms_en": null
+    },
+    "AID20": {
+      "amb_c": null,
+      "safe_tlim": null,
+      "th_att_s": null,
+      "th_rel_s": null,
+      "la_ms": null,
+      "th_en": null,
+      "cpms_en": null
+    },
+    "AID21": {
+      "amb_c": null,
+      "safe_tlim": null,
+      "th_att_s": null,
+      "th_rel_s": null,
+      "la_ms": null,
+      "th_en": null,
+      "cpms_en": null
+    },
+    "AID24": {
+      "amb_c": null,
+      "safe_tlim": null,
+      "th_att_s": null,
+      "th_rel_s": null,
+      "la_ms": null,
+      "th_en": null,
+      "cpms_en": null
+    },
+    "AID27": {
+      "amb_c": null,
+      "safe_tlim": null,
+      "th_att_s": null,
+      "th_rel_s": null,
+      "la_ms": null,
+      "th_en": null,
+      "cpms_en": null
+    },
+    "AID28": {
+      "amb_c": null,
+      "safe_tlim": null,
+      "th_att_s": null,
+      "th_rel_s": null,
+      "la_ms": null,
+      "th_en": null,
+      "cpms_en": null
+    },
+    "AID29": {
+      "amb_c": null,
+      "safe_tlim": null,
+      "th_att_s": null,
+      "th_rel_s": null,
+      "la_ms": null,
+      "th_en": null,
+      "cpms_en": null
+    },
+    "AID30": {
+      "amb_c": null,
+      "safe_tlim": null,
+      "th_att_s": null,
+      "th_rel_s": null,
+      "la_ms": null,
+      "th_en": null,
+      "cpms_en": null
+    },
+    "AID34": {
+      "amb_c": null,
+      "safe_tlim": null,
+      "th_att_s": null,
+      "th_rel_s": null,
+      "la_ms": null,
+      "th_en": null,
+      "cpms_en": null
+    },
+    "AID35": {
+      "amb_c": null,
+      "safe_tlim": null,
+      "th_att_s": null,
+      "th_rel_s": null,
+      "la_ms": null,
+      "th_en": null,
+      "cpms_en": null
+    },
+    "AID38": {
+      "amb_c": null,
+      "safe_tlim": null,
+      "th_att_s": null,
+      "th_rel_s": null,
+      "la_ms": null,
+      "th_en": null,
+      "cpms_en": null
+    },
+    "AID39": {
+      "amb_c": null,
+      "safe_tlim": null,
+      "th_att_s": null,
+      "th_rel_s": null,
+      "la_ms": null,
+      "th_en": null,
+      "cpms_en": null
+    },
+    "AID40": {
+      "amb_c": null,
+      "safe_tlim": null,
+      "th_att_s": null,
+      "th_rel_s": null,
+      "la_ms": null,
+      "th_en": null,
+      "cpms_en": null
+    },
+    "AID41": {
+      "amb_c": null,
+      "safe_tlim": null,
+      "th_att_s": null,
+      "th_rel_s": null,
+      "la_ms": null,
+      "th_en": null,
+      "cpms_en": null
+    },
+    "AID43": {
+      "amb_c": null,
+      "safe_tlim": null,
+      "th_att_s": null,
+      "th_rel_s": null,
+      "la_ms": null,
+      "th_en": null,
+      "cpms_en": null
+    }
+  },
+  "propstrips": {
+    "AID3": {
+      "propstrip_exists": false,
+      "prot_props": {}
+    },
+    "AID4": {
+      "propstrip_exists": false,
+      "prot_props": {}
+    },
+    "AID5": {
+      "propstrip_exists": false,
+      "prot_props": {}
+    },
+    "AID6": {
+      "propstrip_exists": false,
+      "prot_props": {}
+    },
+    "AID7": {
+      "propstrip_exists": false,
+      "prot_props": {}
+    },
+    "AID8": {
+      "propstrip_exists": true,
+      "prot_props": {
+        "64004": {
+          "uint32": 1
+        },
+        "64003": {
+          "path": "/System/Library/Audio/Tunings/AID8/DSP/Strips/aid8-aufx-spp3-appl.plist",
+          "exists": true,
+          "keys": [
+            "Thermal_SafeTlimTimeMin",
+            "Disp_PeakDecayTime_s",
+            "EnableDisplacementControl",
+            "Version",
+            "NumChannels",
+            "Thermal_GainAttackTime_s",
+            "EnableCPMSControl",
+            "Thermal_LookaheadDelay_ms",
+            "Thermal_GainReleaseTime_s",
+            "Disp_PeakAttackTime_s",
+            "EnableCPMSClosedLoopControl",
+            "Thermal_AmbientTemp",
+            "Thermal_SafeTlimOffset",
+            "ChannelSpecificParams",
+            "Thermal_SafeTlim",
+            "Disp_FBIntegrationTime_s"
+          ],
+          "NumChannels": 6
+        }
+      },
+      "box_name": "SpeakerProtect"
+    },
+    "AID9": {
+      "propstrip_exists": true,
+      "prot_props": {
+        "64004": {
+          "uint32": 1
+        },
+        "64003": {
+          "path": "/System/Library/Audio/Tunings/AID9/DSP/Strips/aid9-aufx-spp3-appl.plist",
+          "exists": true,
+          "keys": [
+            "Thermal_SafeTlimTimeMin",
+            "Disp_PeakDecayTime_s",
+            "EnableDisplacementControl",
+            "Version",
+            "NumChannels",
+            "Thermal_GainAttackTime_s",
+            "EnableCPMSControl",
+            "Thermal_LookaheadDelay_ms",
+            "Thermal_GainReleaseTime_s",
+            "Disp_PeakAttackTime_s",
+            "EnableCPMSClosedLoopControl",
+            "Thermal_AmbientTemp",
+            "Thermal_SafeTlimOffset",
+            "ChannelSpecificParams",
+            "Thermal_SafeTlim",
+            "Disp_FBIntegrationTime_s"
+          ],
+          "NumChannels": 6
+        }
+      },
+      "box_name": "SpeakerProtect"
+    },
+    "AID10": {
+      "propstrip_exists": false,
+      "prot_props": {}
+    },
+    "AID12": {
+      "propstrip_exists": false,
+      "prot_props": {}
+    },
+    "AID13": {
+      "propstrip_exists": true,
+      "prot_props": {
+        "64004": {
+          "uint32": 1
+        },
+        "64007": {
+          "uint32": 2
+        },
+        "64003": {
+          "path": "/System/Library/Audio/Tunings/AID13/DSP/Strips/aid13-aufx-spp3-appl.plist",
+          "exists": true,
+          "keys": [
+            "Thermal_SafeTlimTimeMin",
+            "Disp_PeakDecayTime_s",
+            "EnableDisplacementControl",
+            "Version",
+            "NumChannels",
+            "Thermal_GainAttackTime_s",
+            "EnableCPMSControl",
+            "Thermal_LookaheadDelay_ms",
+            "Thermal_GainReleaseTime_s",
+            "Disp_PeakAttackTime_s",
+            "EnableCPMSClosedLoopControl",
+            "Thermal_AmbientTemp",
+            "Thermal_SafeTlimOffset",
+            "ChannelSpecificParams",
+            "Thermal_SafeTlim",
+            "Disp_FBIntegrationTime_s"
+          ],
+          "NumChannels": 4
+        }
+      },
+      "box_name": "SpeakerProtect"
+    },
+    "AID14": {
+      "propstrip_exists": true,
+      "prot_props": {
+        "64004": {
+          "uint32": 1
+        },
+        "64003": {
+          "path": "/System/Library/Audio/Tunings/AID14/DSP/Strips/aid14-aufx-spp3-appl.plist",
+          "exists": true,
+          "keys": [
+            "Disp_PeakDecayTime_s",
+            "EnableDisplacementControl",
+            "Thermal_SafeTlimTimeMin",
+            "Version",
+            "NumChannels",
+            "Thermal_GainAttackTime_s",
+            "EnableCPMSControl",
+            "Thermal_LookaheadDelay_ms",
+            "Thermal_GainReleaseTime_s",
+            "Disp_PeakAttackTime_s",
+            "EnableCPMSClosedLoopControl",
+            "Thermal_AmbientTemp",
+            "Thermal_SafeTlimOffset",
+            "ChannelSpecificParams",
+            "Thermal_SafeTlim",
+            "Disp_FBIntegrationTime_s"
+          ],
+          "NumChannels": 6
+        }
+      },
+      "box_name": "SpeakerProtect"
+    },
+    "AID15": {
+      "propstrip_exists": true,
+      "prot_props": {
+        "64004": {
+          "uint32": 1
+        },
+        "64003": {
+          "path": "/System/Library/Audio/Tunings/AID15/DSP/Strips/aid15-aufx-spp3-appl.plist",
+          "exists": true,
+          "keys": [
+            "Disp_PeakDecayTime_s",
+            "EnableDisplacementControl",
+            "Thermal_SafeTlimTimeMin",
+            "Version",
+            "NumChannels",
+            "Thermal_GainAttackTime_s",
+            "EnableCPMSControl",
+            "Thermal_LookaheadDelay_ms",
+            "Thermal_GainReleaseTime_s",
+            "Disp_PeakAttackTime_s",
+            "EnableCPMSClosedLoopControl",
+            "Thermal_AmbientTemp",
+            "Thermal_SafeTlimOffset",
+            "ChannelSpecificParams",
+            "Thermal_SafeTlim",
+            "Disp_FBIntegrationTime_s"
+          ],
+          "NumChannels": 6
+        }
+      },
+      "box_name": "SpeakerProtect"
+    },
+    "AID18": {
+      "propstrip_exists": false,
+      "prot_props": {}
+    },
+    "AID19": {
+      "propstrip_exists": false,
+      "prot_props": {}
+    },
+    "AID20": {
+      "propstrip_exists": true,
+      "prot_props": {
+        "64004": {
+          "uint32": 1
+        },
+        "64007": {
+          "uint32": 2
+        },
+        "64003": {
+          "path": "/System/Library/Audio/Tunings/AID20/DSP/Strips/aid20-aufx-spp3-appl.plist",
+          "exists": true,
+          "keys": [
+            "Disp_PeakDecayTime_s",
+            "EnableDisplacementControl",
+            "Thermal_SafeTlimTimeMin",
+            "Version",
+            "NumChannels",
+            "Thermal_GainAttackTime_s",
+            "EnableCPMSControl",
+            "Thermal_LookaheadDelay_ms",
+            "Thermal_GainReleaseTime_s",
+            "Disp_PeakAttackTime_s",
+            "EnableCPMSClosedLoopControl",
+            "Thermal_AmbientTemp",
+            "Thermal_SafeTlimOffset",
+            "ChannelSpecificParams",
+            "Thermal_SafeTlim",
+            "Disp_FBIntegrationTime_s"
+          ],
+          "NumChannels": 4
+        }
+      },
+      "box_name": "SpeakerProtect"
+    },
+    "AID21": {
+      "propstrip_exists": true,
+      "prot_props": {
+        "64004": {
+          "uint32": 1
+        },
+        "64007": {
+          "uint32": 2
+        },
+        "64003": {
+          "path": "/System/Library/Audio/Tunings/AID21/DSP/Strips/aid21-aufx-spp3-appl.plist",
+          "exists": true,
+          "keys": [
+            "Disp_PeakDecayTime_s",
+            "EnableDisplacementControl",
+            "Thermal_SafeTlimTimeMin",
+            "Version",
+            "NumChannels",
+            "Thermal_GainAttackTime_s",
+            "EnableCPMSControl",
+            "Thermal_LookaheadDelay_ms",
+            "Thermal_GainReleaseTime_s",
+            "Disp_PeakAttackTime_s",
+            "EnableCPMSClosedLoopControl",
+            "Thermal_AmbientTemp",
+            "Thermal_SafeTlimOffset",
+            "ChannelSpecificParams",
+            "Thermal_SafeTlim",
+            "Disp_FBIntegrationTime_s"
+          ],
+          "NumChannels": 6
+        }
+      },
+      "box_name": "SpeakerProtect"
+    },
+    "AID22": {
+      "propstrip_exists": false,
+      "prot_props": {}
+    },
+    "AID23": {
+      "propstrip_exists": false,
+      "prot_props": {}
+    },
+    "AID24": {
+      "propstrip_exists": true,
+      "prot_props": {
+        "64004": {
+          "uint32": 1
+        },
+        "64007": {
+          "uint32": 2
+        },
+        "64003": {
+          "path": "/System/Library/Audio/Tunings/AID24/DSP/Strips/aid24-aufx-spp3-appl.plist",
+          "exists": true,
+          "keys": [
+            "Disp_PeakDecayTime_s",
+            "EnableDisplacementControl",
+            "Thermal_SafeTlimTimeMin",
+            "Version",
+            "NumChannels",
+            "Thermal_GainAttackTime_s",
+            "EnableCPMSControl",
+            "Thermal_LookaheadDelay_ms",
+            "Thermal_GainReleaseTime_s",
+            "Disp_PeakAttackTime_s",
+            "EnableCPMSClosedLoopControl",
+            "Thermal_AmbientTemp",
+            "Thermal_SafeTlimOffset",
+            "ChannelSpecificParams",
+            "Thermal_SafeTlim",
+            "Disp_FBIntegrationTime_s"
+          ],
+          "NumChannels": 6
+        }
+      },
+      "box_name": "SpeakerProtect"
+    },
+    "AID25": {
+      "propstrip_exists": false,
+      "prot_props": {}
+    },
+    "AID26": {
+      "propstrip_exists": false,
+      "prot_props": {}
+    },
+    "AID27": {
+      "propstrip_exists": true,
+      "prot_props": {
+        "64004": {
+          "uint32": 1
+        },
+        "64007": {
+          "uint32": 2
+        },
+        "64003": {
+          "path": "/System/Library/Audio/Tunings/AID27/DSP/Strips/aid27-aufx-spp3-appl.plist",
+          "exists": true,
+          "keys": [
+            "Disp_PeakDecayTime_s",
+            "EnableDisplacementControl",
+            "Thermal_SafeTlimTimeMin",
+            "Version",
+            "NumChannels",
+            "Thermal_GainAttackTime_s",
+            "EnableCPMSControl",
+            "Thermal_LookaheadDelay_ms",
+            "Thermal_GainReleaseTime_s",
+            "Disp_PeakAttackTime_s",
+            "EnableCPMSClosedLoopControl",
+            "Thermal_AmbientTemp",
+            "Thermal_SafeTlimOffset",
+            "ChannelSpecificParams",
+            "Thermal_SafeTlim",
+            "Disp_FBIntegrationTime_s"
+          ],
+          "NumChannels": 6
+        }
+      },
+      "box_name": "SpeakerProtect"
+    },
+    "AID28": {
+      "propstrip_exists": true,
+      "prot_props": {
+        "64004": {
+          "uint32": 1
+        },
+        "64007": {
+          "uint32": 2
+        },
+        "64003": {
+          "path": "/System/Library/Audio/Tunings/AID28/DSP/Strips/aid28-aufx-spp3-appl.plist",
+          "exists": true,
+          "keys": [
+            "Disp_PeakDecayTime_s",
+            "EnableDisplacementControl",
+            "Thermal_SafeTlimTimeMin",
+            "Version",
+            "NumChannels",
+            "Thermal_GainAttackTime_s",
+            "EnableCPMSControl",
+            "Thermal_LookaheadDelay_ms",
+            "Thermal_GainReleaseTime_s",
+            "Disp_PeakAttackTime_s",
+            "EnableCPMSClosedLoopControl",
+            "Thermal_AmbientTemp",
+            "Thermal_SafeTlimOffset",
+            "ChannelSpecificParams",
+            "Thermal_SafeTlim",
+            "Disp_FBIntegrationTime_s"
+          ],
+          "NumChannels": 6
+        }
+      },
+      "box_name": "SpeakerProtect"
+    },
+    "AID29": {
+      "propstrip_exists": true,
+      "prot_props": {
+        "64004": {
+          "uint32": 1
+        },
+        "64007": {
+          "uint32": 2
+        },
+        "64003": {
+          "path": "/System/Library/Audio/Tunings/AID29/DSP/Strips/aid29-aufx-spp3-appl.plist",
+          "exists": true,
+          "keys": [
+            "Disp_PeakDecayTime_s",
+            "EnableDisplacementControl",
+            "Thermal_SafeTlimTimeMin",
+            "Version",
+            "NumChannels",
+            "Thermal_GainAttackTime_s",
+            "EnableCPMSControl",
+            "Thermal_LookaheadDelay_ms",
+            "Thermal_GainReleaseTime_s",
+            "Disp_PeakAttackTime_s",
+            "EnableCPMSClosedLoopControl",
+            "Thermal_AmbientTemp",
+            "Thermal_SafeTlimOffset",
+            "ChannelSpecificParams",
+            "Thermal_SafeTlim",
+            "Disp_FBIntegrationTime_s"
+          ],
+          "NumChannels": 6
+        }
+      },
+      "box_name": "SpeakerProtect"
+    },
+    "AID30": {
+      "propstrip_exists": true,
+      "prot_props": {
+        "64004": {
+          "uint32": 1
+        },
+        "64007": {
+          "uint32": 2
+        },
+        "64003": {
+          "path": "/System/Library/Audio/Tunings/AID30/DSP/Strips/aid30-aufx-spp3-appl.plist",
+          "exists": true,
+          "keys": [
+            "Disp_PeakDecayTime_s",
+            "EnableDisplacementControl",
+            "Thermal_SafeTlimTimeMin",
+            "Version",
+            "NumChannels",
+            "Thermal_GainAttackTime_s",
+            "EnableCPMSControl",
+            "Thermal_LookaheadDelay_ms",
+            "Thermal_GainReleaseTime_s",
+            "Disp_PeakAttackTime_s",
+            "EnableCPMSClosedLoopControl",
+            "Thermal_AmbientTemp",
+            "Thermal_SafeTlimOffset",
+            "ChannelSpecificParams",
+            "Thermal_SafeTlim",
+            "Disp_FBIntegrationTime_s"
+          ],
+          "NumChannels": 6
+        }
+      },
+      "box_name": "SpeakerProtect"
+    },
+    "AID31": {
+      "propstrip_exists": false,
+      "prot_props": {}
+    },
+    "AID32": {
+      "propstrip_exists": false,
+      "prot_props": {}
+    },
+    "AID33": {
+      "propstrip_exists": false,
+      "prot_props": {}
+    },
+    "AID34": {
+      "propstrip_exists": true,
+      "prot_props": {
+        "64004": {
+          "uint32": 1
+        },
+        "64007": {
+          "uint32": 2
+        },
+        "64003": {
+          "path": "/System/Library/Audio/Tunings/AID34/DSP/Strips/aid34-aufx-spp3-appl.plist",
+          "exists": true,
+          "keys": [
+            "Disp_PeakDecayTime_s",
+            "EnableDisplacementControl",
+            "Thermal_SafeTlimTimeMin",
+            "Version",
+            "NumChannels",
+            "Thermal_GainAttackTime_s",
+            "EnableCPMSControl",
+            "Thermal_LookaheadDelay_ms",
+            "Thermal_GainReleaseTime_s",
+            "Disp_PeakAttackTime_s",
+            "EnableCPMSClosedLoopControl",
+            "Thermal_AmbientTemp",
+            "Thermal_SafeTlimOffset",
+            "ChannelSpecificParams",
+            "Thermal_SafeTlim",
+            "Disp_FBIntegrationTime_s"
+          ],
+          "NumChannels": 6
+        }
+      },
+      "box_name": "SpeakerProtect"
+    },
+    "AID35": {
+      "propstrip_exists": true,
+      "prot_props": {
+        "64004": {
+          "uint32": 1
+        },
+        "64007": {
+          "uint32": 2
+        },
+        "64003": {
+          "path": "/System/Library/Audio/Tunings/AID35/DSP/Strips/aid35-aufx-spp3-appl.plist",
+          "exists": true,
+          "keys": [
+            "Disp_PeakDecayTime_s",
+            "EnableDisplacementControl",
+            "Thermal_SafeTlimTimeMin",
+            "Version",
+            "NumChannels",
+            "Thermal_GainAttackTime_s",
+            "EnableCPMSControl",
+            "Thermal_LookaheadDelay_ms",
+            "Thermal_GainReleaseTime_s",
+            "Disp_PeakAttackTime_s",
+            "EnableCPMSClosedLoopControl",
+            "Thermal_AmbientTemp",
+            "Thermal_SafeTlimOffset",
+            "ChannelSpecificParams",
+            "Thermal_SafeTlim",
+            "Disp_FBIntegrationTime_s"
+          ],
+          "NumChannels": 6
+        }
+      },
+      "box_name": "SpeakerProtect"
+    },
+    "AID36": {
+      "propstrip_exists": false,
+      "prot_props": {}
+    },
+    "AID37": {
+      "propstrip_exists": true,
+      "prot_props": {
+        "6632": {
+          "path": "/System/Library/Audio/Tunings/AID37/DSP/Strips/aid37-aufx-flow-appl.plist",
+          "exists": true,
+          "keys": [
+            "Acoustic ID",
+            "ChannelData"
+          ]
+        },
+        "64004": {
+          "uint32": 1
+        }
+      },
+      "box_name": "LSM"
+    },
+    "AID38": {
+      "propstrip_exists": true,
+      "prot_props": {
+        "64004": {
+          "uint32": 1
+        },
+        "64007": {
+          "uint32": 2
+        },
+        "64003": {
+          "path": "/System/Library/Audio/Tunings/AID38/DSP/Strips/aid38-aufx-spp3-appl.plist",
+          "exists": true,
+          "keys": [
+            "Disp_PeakDecayTime_s",
+            "EnableDisplacementControl",
+            "Thermal_SafeTlimTimeMin",
+            "Version",
+            "NumChannels",
+            "Thermal_GainAttackTime_s",
+            "EnableCPMSControl",
+            "Thermal_LookaheadDelay_ms",
+            "Thermal_GainReleaseTime_s",
+            "Disp_PeakAttackTime_s",
+            "EnableCPMSClosedLoopControl",
+            "Thermal_AmbientTemp",
+            "Thermal_SafeTlimOffset",
+            "ChannelSpecificParams",
+            "Thermal_SafeTlim",
+            "Disp_FBIntegrationTime_s"
+          ],
+          "NumChannels": 6
+        }
+      },
+      "box_name": "SpeakerProtect"
+    },
+    "AID39": {
+      "propstrip_exists": true,
+      "prot_props": {
+        "64004": {
+          "uint32": 1
+        },
+        "64007": {
+          "uint32": 2
+        },
+        "64003": {
+          "path": "/System/Library/Audio/Tunings/AID39/DSP/Strips/aid39-aufx-spp3-appl.plist",
+          "exists": true,
+          "keys": [
+            "Disp_PeakDecayTime_s",
+            "EnableDisplacementControl",
+            "Thermal_SafeTlimTimeMin",
+            "Version",
+            "NumChannels",
+            "Thermal_GainAttackTime_s",
+            "EnableCPMSControl",
+            "Thermal_LookaheadDelay_ms",
+            "Thermal_GainReleaseTime_s",
+            "Disp_PeakAttackTime_s",
+            "EnableCPMSClosedLoopControl",
+            "Thermal_AmbientTemp",
+            "Thermal_SafeTlimOffset",
+            "ChannelSpecificParams",
+            "Thermal_SafeTlim",
+            "Disp_FBIntegrationTime_s"
+          ],
+          "NumChannels": 6
+        }
+      },
+      "box_name": "SpeakerProtect"
+    },
+    "AID40": {
+      "propstrip_exists": true,
+      "prot_props": {
+        "64004": {
+          "uint32": 1
+        },
+        "64007": {
+          "uint32": 2
+        },
+        "64003": {
+          "path": "/System/Library/Audio/Tunings/AID40/DSP/Strips/aid40-aufx-spp3-appl.plist",
+          "exists": true,
+          "keys": [
+            "Disp_PeakDecayTime_s",
+            "EnableDisplacementControl",
+            "Thermal_SafeTlimTimeMin",
+            "Version",
+            "NumChannels",
+            "Thermal_GainAttackTime_s",
+            "EnableCPMSControl",
+            "Thermal_LookaheadDelay_ms",
+            "Thermal_GainReleaseTime_s",
+            "Disp_PeakAttackTime_s",
+            "EnableCPMSClosedLoopControl",
+            "Thermal_AmbientTemp",
+            "Thermal_SafeTlimOffset",
+            "ChannelSpecificParams",
+            "Thermal_SafeTlim",
+            "Disp_FBIntegrationTime_s"
+          ],
+          "NumChannels": 6
+        }
+      },
+      "box_name": "SpeakerProtect"
+    },
+    "AID41": {
+      "propstrip_exists": true,
+      "prot_props": {
+        "64004": {
+          "uint32": 1
+        },
+        "64007": {
+          "uint32": 2
+        },
+        "64003": {
+          "path": "/System/Library/Audio/Tunings/AID41/DSP/Strips/aid41-aufx-spp3-appl.plist",
+          "exists": true,
+          "keys": [
+            "Disp_PeakDecayTime_s",
+            "EnableDisplacementControl",
+            "Thermal_SafeTlimTimeMin",
+            "Version",
+            "NumChannels",
+            "Thermal_GainAttackTime_s",
+            "EnableCPMSControl",
+            "Thermal_LookaheadDelay_ms",
+            "Thermal_GainReleaseTime_s",
+            "Disp_PeakAttackTime_s",
+            "EnableCPMSClosedLoopControl",
+            "Thermal_AmbientTemp",
+            "Thermal_SafeTlimOffset",
+            "ChannelSpecificParams",
+            "Thermal_SafeTlim",
+            "Disp_FBIntegrationTime_s"
+          ],
+          "NumChannels": 6
+        }
+      },
+      "box_name": "SpeakerProtect"
+    },
+    "AID42": {
+      "propstrip_exists": true,
+      "prot_props": {
+        "6632": {
+          "path": "/System/Library/Audio/Tunings/AID42/DSP/Strips/aid42-aufx-flow-appl.plist",
+          "exists": true,
+          "keys": [
+            "Acoustic ID",
+            "ChannelData"
+          ]
+        },
+        "64004": {
+          "uint32": 1
+        }
+      },
+      "box_name": "LSM"
+    },
+    "AID43": {
+      "propstrip_exists": true,
+      "prot_props": {
+        "64004": {
+          "uint32": 1
+        },
+        "64007": {
+          "uint32": 2
+        },
+        "64003": {
+          "path": "/System/Library/Audio/Tunings/AID43/DSP/Strips/aid43-aufx-spp3-appl.plist",
+          "exists": true,
+          "keys": [
+            "Disp_PeakDecayTime_s",
+            "EnableDisplacementControl",
+            "Thermal_SafeTlimTimeMin",
+            "Version",
+            "NumChannels",
+            "Thermal_GainAttackTime_s",
+            "EnableCPMSControl",
+            "Thermal_LookaheadDelay_ms",
+            "Thermal_GainReleaseTime_s",
+            "Disp_PeakAttackTime_s",
+            "EnableCPMSClosedLoopControl",
+            "Thermal_AmbientTemp",
+            "Thermal_SafeTlimOffset",
+            "ChannelSpecificParams",
+            "Thermal_SafeTlim",
+            "Disp_FBIntegrationTime_s"
+          ],
+          "NumChannels": 6
+        }
+      },
+      "box_name": "SpeakerProtect"
+    },
+    "AID44": {
+      "propstrip_exists": true,
+      "prot_props": {
+        "6632": {
+          "path": "/System/Library/Audio/Tunings/AID44/DSP/Strips/aid44-aufx-flow-appl.plist",
+          "exists": true,
+          "keys": [
+            "AcousticID",
+            "ChannelData"
+          ]
+        },
+        "64004": {
+          "uint32": 0
+        }
+      },
+      "box_name": "LSM"
+    },
+    "AID47": {
+      "propstrip_exists": false,
+      "prot_props": {}
+    },
+    "AID48": {
+      "propstrip_exists": false,
+      "prot_props": {}
+    }
+  }
+}

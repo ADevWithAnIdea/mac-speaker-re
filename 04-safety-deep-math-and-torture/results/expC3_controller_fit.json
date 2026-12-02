@@ -1,0 +1,67 @@
+{
+  "best_params": {
+    "k_rpar": 0.45503,
+    "p_bias": 0.85945,
+    "k_soft": 0.30923,
+    "k_hard_rate": 30.49507,
+    "t_off": 8.02508,
+    "c_hr": 0.89527,
+    "c_rel": 2.88147,
+    "g_hard_drop": 0.12609
+  },
+  "overall_rmse_db": 0.7812,
+  "per_dataset": {
+    "AID37_W_m6_base": {
+      "rmse_db": 0.9548,
+      "mae_db": 0.7399
+    },
+    "AID37_W_m3_base": {
+      "rmse_db": 0.4103,
+      "mae_db": 0.1997
+    },
+    "AID37_W_0_base": {
+      "rmse_db": 0.986,
+      "mae_db": 0.7047
+    },
+    "AID37_W_m6_SR1": {
+      "rmse_db": 0.5668,
+      "mae_db": 0.303
+    },
+    "AID37_W_m6_SR20": {
+      "rmse_db": 0.3558,
+      "mae_db": 0.2189
+    },
+    "AID37_W_m6_HR0": {
+      "rmse_db": 1.0479,
+      "mae_db": 0.7224
+    },
+    "AID37_W_m6_HR10": {
+      "rmse_db": 0.5287,
+      "mae_db": 0.3651
+    },
+    "AID37_W_m6_S100": {
+      "rmse_db": 1.5354,
+      "mae_db": 1.4537
+    },
+    "AID37_W_m6_H150": {
+      "rmse_db": 0.8463,
+      "mae_db": 0.765
+    },
+    "AID37_T_m12_base": {
+      "rmse_db": 0.3194,
+      "mae_db": 0.2332
+    },
+    "AID37_T_m6_base": {
+      "rmse_db": 0.8246,
+      "mae_db": 0.5964
+    },
+    "AID44_S_m3_base": {
+      "rmse_db": 0.2434,
+      "mae_db": 0.1701
+    },
+    "AID44_S_0_base": {
+      "rmse_db": 0.3767,
+      "mae_db": 0.2465
+    }
+  }
+}

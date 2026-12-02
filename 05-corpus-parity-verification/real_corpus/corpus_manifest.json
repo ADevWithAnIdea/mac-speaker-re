@@ -1,0 +1,352 @@
+[
+  {
+    "id": "00_08",
+    "genre": "sqam",
+    "source_url": "https://raw.githubusercontent.com/pardeyke/amaf/main/SQAM_FLAC_00s9l4/08.flac",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/00_08.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -19.66,
+    "peak_dbfs": -1.16
+  },
+  {
+    "id": "01_16",
+    "genre": "sqam",
+    "source_url": "https://raw.githubusercontent.com/pardeyke/amaf/main/SQAM_FLAC_00s9l4/16.flac",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/01_16.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -15.62,
+    "peak_dbfs": -2.53
+  },
+  {
+    "id": "02_27",
+    "genre": "sqam",
+    "source_url": "https://raw.githubusercontent.com/pardeyke/amaf/main/SQAM_FLAC_00s9l4/27.flac",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/02_27.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -31.22,
+    "peak_dbfs": 1.21
+  },
+  {
+    "id": "03_32",
+    "genre": "sqam",
+    "source_url": "https://raw.githubusercontent.com/pardeyke/amaf/main/SQAM_FLAC_00s9l4/32.flac",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/03_32.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -31.88,
+    "peak_dbfs": -6.99
+  },
+  {
+    "id": "04_35",
+    "genre": "sqam",
+    "source_url": "https://raw.githubusercontent.com/pardeyke/amaf/main/SQAM_FLAC_00s9l4/35.flac",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/04_35.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -24.18,
+    "peak_dbfs": -2.9
+  },
+  {
+    "id": "05_39",
+    "genre": "sqam",
+    "source_url": "https://raw.githubusercontent.com/pardeyke/amaf/main/SQAM_FLAC_00s9l4/39.flac",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/05_39.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -20.88,
+    "peak_dbfs": -0.87
+  },
+  {
+    "id": "06_40",
+    "genre": "sqam",
+    "source_url": "https://raw.githubusercontent.com/pardeyke/amaf/main/SQAM_FLAC_00s9l4/40.flac",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/06_40.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -30.93,
+    "peak_dbfs": -11.31
+  },
+  {
+    "id": "07_42",
+    "genre": "sqam",
+    "source_url": "https://raw.githubusercontent.com/pardeyke/amaf/main/SQAM_FLAC_00s9l4/42.flac",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/07_42.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -26.32,
+    "peak_dbfs": -10.29
+  },
+  {
+    "id": "08_44",
+    "genre": "sqam",
+    "source_url": "https://raw.githubusercontent.com/pardeyke/amaf/main/SQAM_FLAC_00s9l4/44.flac",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/08_44.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -22.33,
+    "peak_dbfs": -6.93
+  },
+  {
+    "id": "09_49",
+    "genre": "sqam",
+    "source_url": "https://raw.githubusercontent.com/pardeyke/amaf/main/SQAM_FLAC_00s9l4/49.flac",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/09_49.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -22.93,
+    "peak_dbfs": -4.61
+  },
+  {
+    "id": "10_50",
+    "genre": "sqam",
+    "source_url": "https://raw.githubusercontent.com/pardeyke/amaf/main/SQAM_FLAC_00s9l4/50.flac",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/10_50.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -21.88,
+    "peak_dbfs": -3.57
+  },
+  {
+    "id": "11_51",
+    "genre": "sqam",
+    "source_url": "https://raw.githubusercontent.com/pardeyke/amaf/main/SQAM_FLAC_00s9l4/51.flac",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/11_51.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -21.24,
+    "peak_dbfs": -3.07
+  },
+  {
+    "id": "12_54",
+    "genre": "sqam",
+    "source_url": "https://raw.githubusercontent.com/pardeyke/amaf/main/SQAM_FLAC_00s9l4/54.flac",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/12_54.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -24.49,
+    "peak_dbfs": -3.71
+  },
+  {
+    "id": "13_60",
+    "genre": "sqam",
+    "source_url": "https://raw.githubusercontent.com/pardeyke/amaf/main/SQAM_FLAC_00s9l4/60.flac",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/13_60.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -23.04,
+    "peak_dbfs": -1.87
+  },
+  {
+    "id": "14_65",
+    "genre": "sqam",
+    "source_url": "https://raw.githubusercontent.com/pardeyke/amaf/main/SQAM_FLAC_00s9l4/65.flac",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/14_65.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -15.19,
+    "peak_dbfs": -0.84
+  },
+  {
+    "id": "15_69",
+    "genre": "sqam",
+    "source_url": "https://raw.githubusercontent.com/pardeyke/amaf/main/SQAM_FLAC_00s9l4/69.flac",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/15_69.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -24.71,
+    "peak_dbfs": -4.44
+  },
+  {
+    "id": "16_70",
+    "genre": "sqam",
+    "source_url": "https://raw.githubusercontent.com/pardeyke/amaf/main/SQAM_FLAC_00s9l4/70.flac",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/16_70.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -23.36,
+    "peak_dbfs": -4.02
+  },
+  {
+    "id": "17_electronic_techno_1_cantigasAntigas_sao_LANG_cantigasAntigas_sao_LANGremix_VAud",
+    "genre": "electronic_techno",
+    "source_url": "https://archive.org/download/cantigasAntigas_sao_LANGremix_VAud/cantigasAntigas_sao_LANGremix_VAud.mp3",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/17_electronic_techno_1_cantigasAntigas_sao_LANG_cantigasAntigas_sao_LANGremix_VAud.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -22.76,
+    "peak_dbfs": -5.43
+  },
+  {
+    "id": "18_electronic_techno_2_camix05_01-Opa-Nakurilah",
+    "genre": "electronic_techno",
+    "source_url": "https://archive.org/download/camix05/01-Opa-Nakurilah.mp3",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/18_electronic_techno_2_camix05_01-Opa-Nakurilah.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -9.75,
+    "peak_dbfs": 0.8
+  },
+  {
+    "id": "19_electronic_dub_bass_1_gt370BoxingDaySpecial_1.ConsistencyNature-ShareMyShivers",
+    "genre": "electronic_dub_bass",
+    "source_url": "https://archive.org/download/gt370BoxingDaySpecial/1.ConsistencyNature-ShareMyShivers.mp3",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/19_electronic_dub_bass_1_gt370BoxingDaySpecial_1.ConsistencyNature-ShareMyShivers.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -12.86,
+    "peak_dbfs": 0.0
+  },
+  {
+    "id": "20_electronic_dub_bass_2_gt119NoSmile-Suicidemech_4.PieceOfShit",
+    "genre": "electronic_dub_bass",
+    "source_url": "https://archive.org/download/gt119NoSmile-Suicidemechanical/4.PieceOfShit.mp3",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/20_electronic_dub_bass_2_gt119NoSmile-Suicidemech_4.PieceOfShit.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -11.61,
+    "peak_dbfs": -0.14
+  },
+  {
+    "id": "21_rock_indie_1_TheeNoiseExplosion-TheeN_01ISlippedOnTheFloorDoneKilledMyself",
+    "genre": "rock_indie",
+    "source_url": "https://archive.org/download/TheeNoiseExplosion-TheeNoiseExplosionzp007/01ISlippedOnTheFloorDoneKilledMyself.mp3",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/21_rock_indie_1_TheeNoiseExplosion-TheeN_01ISlippedOnTheFloorDoneKilledMyself.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -15.41,
+    "peak_dbfs": -2.97
+  },
+  {
+    "id": "22_rock_indie_2_C.o.n.e.j.o-Paz_01_Paz",
+    "genre": "rock_indie",
+    "source_url": "https://archive.org/download/C.o.n.e.j.o-Paz/01_Paz.mp3",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/22_rock_indie_2_C.o.n.e.j.o-Paz_01_Paz.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -10.53,
+    "peak_dbfs": 0.15
+  },
+  {
+    "id": "23_jazz_fusion_1_DuassBoot01_01",
+    "genre": "jazz_fusion",
+    "source_url": "https://archive.org/download/DuassBoot01/01.flac",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/23_jazz_fusion_1_DuassBoot01_01.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -13.2,
+    "peak_dbfs": -0.51
+  },
+  {
+    "id": "24_jazz_fusion_2_FW158_FW158-01_SmilesOfVenus",
+    "genre": "jazz_fusion",
+    "source_url": "https://archive.org/download/FW158/FW158-01_SmilesOfVenus.mp3",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/24_jazz_fusion_2_FW158_FW158-01_SmilesOfVenus.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -8.78,
+    "peak_dbfs": 1.27
+  },
+  {
+    "id": "25_hiphop_beats_1_innocent-darkness-embers_01_-_Ember_1",
+    "genre": "hiphop_beats",
+    "source_url": "https://archive.org/download/innocent-darkness-embers-of-the-underworld/01%20-%20Ember%201.mp3",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/25_hiphop_beats_1_innocent-darkness-embers_01_-_Ember_1.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -15.83,
+    "peak_dbfs": -4.71
+  },
+  {
+    "id": "26_hiphop_beats_2_camomille042_Cam42a-presetsEP-presets_xerxes",
+    "genre": "hiphop_beats",
+    "source_url": "https://archive.org/download/camomille042/Cam42a-presetsEP-presets_xerxes.mp3",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/26_hiphop_beats_2_camomille042_Cam42a-presetsEP-presets_xerxes.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -19.03,
+    "peak_dbfs": 0.12
+  },
+  {
+    "id": "27_classical_piano_orch_1_bash-fu-march_bash-fu-march",
+    "genre": "classical_piano_orch",
+    "source_url": "https://archive.org/download/bash-fu-march/bash-fu-march.mp3",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/27_classical_piano_orch_1_bash-fu-march_bash-fu-march.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -12.95,
+    "peak_dbfs": -0.05
+  },
+  {
+    "id": "28_classical_piano_orch_2_ca158_r_01_Novamente",
+    "genre": "classical_piano_orch",
+    "source_url": "https://archive.org/download/ca158_r/01_Novamente.mp3",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/28_classical_piano_orch_2_ca158_r_01_Novamente.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -9.43,
+    "peak_dbfs": 0.22
+  },
+  {
+    "id": "29_acoustic_folk_1_Mam157-BellMonks-0111Jan_01ColdWinds",
+    "genre": "acoustic_folk",
+    "source_url": "https://archive.org/download/Mam157-BellMonks-0111January/01ColdWinds.mp3",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/29_acoustic_folk_1_Mam157-BellMonks-0111Jan_01ColdWinds.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -11.65,
+    "peak_dbfs": 0.13
+  },
+  {
+    "id": "30_acoustic_folk_2_inautumnalfog_chapter_II_01_Munarheim_-_Herbst",
+    "genre": "acoustic_folk",
+    "source_url": "https://archive.org/download/inautumnalfog_chapter_II/01_Munarheim_-_Herbst.mp3",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/30_acoustic_folk_2_inautumnalfog_chapter_II_01_Munarheim_-_Herbst.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -11.12,
+    "peak_dbfs": -0.06
+  },
+  {
+    "id": "31_speech_librivox_1_trial_and_triumph_2004_l_trialandtriumph_01_harper",
+    "genre": "speech_librivox",
+    "source_url": "https://archive.org/download/trial_and_triumph_2004_librivox/trialandtriumph_01_harper.mp3",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/31_speech_librivox_1_trial_and_triumph_2004_l_trialandtriumph_01_harper.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -24.0,
+    "peak_dbfs": -12.77
+  },
+  {
+    "id": "32_speech_librivox_2_tribuneofnovascotia_1405_tribuneofnovascotia_01_grant",
+    "genre": "speech_librivox",
+    "source_url": "https://archive.org/download/tribuneofnovascotia_1405_librivox/tribuneofnovascotia_01_grant.mp3",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/32_speech_librivox_2_tribuneofnovascotia_1405_tribuneofnovascotia_01_grant.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -24.75,
+    "peak_dbfs": -7.35
+  },
+  {
+    "id": "33_ambient_cinema_1_Mam157-BellMonks-0111Jan_01ColdWinds",
+    "genre": "ambient_cinema",
+    "source_url": "https://archive.org/download/Mam157-BellMonks-0111January/01ColdWinds.mp3",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/33_ambient_cinema_1_Mam157-BellMonks-0111Jan_01ColdWinds.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -11.65,
+    "peak_dbfs": 0.13
+  },
+  {
+    "id": "34_ambient_cinema_2_x-stendell-burning-dark-_01_-_Rind",
+    "genre": "ambient_cinema",
+    "source_url": "https://archive.org/download/x-stendell-burning-dark-ep/01%20-%20Rind.mp3",
+    "f32_path": "/Users/user/gravity/audio_investigation/real_corpus/f32_48k/34_ambient_cinema_2_x-stendell-burning-dark-_01_-_Rind.f32",
+    "frames": 960000,
+    "duration_s": 20.0,
+    "rms_dbfs": -11.89,
+    "peak_dbfs": 0.01
+  }
+]

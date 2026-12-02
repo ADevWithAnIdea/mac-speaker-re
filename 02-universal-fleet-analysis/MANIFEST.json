@@ -1,0 +1,262 @@
+{
+  "generated_utc": "2026-12-01T11:16:09.542647+00:00",
+  "clean_room_attestation": "100% clean-room discovery across all 41 AID* speaker tuning directories in /System/Library/Audio/Tunings/. Derived strictly from tuning data files (.dspg, .austrip, .propstrip, .plist), public AudioUnit C API parameter metadata (kAudioUnitProperty_ParameterList / ParameterInfo), and black-box AudioUnitRender input/output audio measurements. Zero Apple binary inspection, disassembly, decompilation, or symbol/string dumping.",
+  "environment": {
+    "os": "macOS 27.2.1 (26B131)",
+    "arch": "arm64",
+    "sample_rate_hz": 48000,
+    "block_size_frames": 512
+  },
+  "code_and_host": [
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/survey_fleet.py",
+      "relpath": "survey_fleet.py",
+      "bytes": 9740,
+      "sha256": "902041df98eabd520358249c80bdf9066688f0c4d915c1d018ecf1e094210332"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/dspg_compiler.py",
+      "relpath": "dspg_compiler.py",
+      "bytes": 12412,
+      "sha256": "b1b8c4f30e17e9ca3c285f362b26b0d5b53aa0c18fd7b5136ed3ba7c9a50c540"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/universal_host.m",
+      "relpath": "universal_host.m",
+      "bytes": 34424,
+      "sha256": "db814b194dc496103b4495e4fa9b5286588b5b8f8c004affb20fb8ff013d809d"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/universal_host",
+      "relpath": "universal_host",
+      "bytes": 71952,
+      "sha256": "8369152fb8f14f1619afbebfc934aa9edd180df89e9e5fd566e418288850728b"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/introspect_fleet.py",
+      "relpath": "introspect_fleet.py",
+      "bytes": 7595,
+      "sha256": "8f7a23e4d6a9f42ed713e9cc01a1db79ee5911f205ca1774f927e583e8cefc15"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/universal_engine.py",
+      "relpath": "universal_engine.py",
+      "bytes": 48087,
+      "sha256": "ecfb2ecd66aabd72bcd74138e1ff34e8f7e5c4ee97ad49ff530ab0c6c927fbef"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/benchmark_fleet.py",
+      "relpath": "benchmark_fleet.py",
+      "bytes": 7312,
+      "sha256": "8fcadb724a770c9059443da60b0601d84bb4ed39e6d8ccfacf5a2ad451b8e5c2"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/analysis_fleet_breakdown.py",
+      "relpath": "analysis_fleet_breakdown.py",
+      "bytes": 5939,
+      "sha256": "c2abc2e126d35692ff93c28db68ca86cef9b1cbb7ab6f62e66367246d4faa67f"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/make_universal_manifest.py",
+      "relpath": "make_universal_manifest.py",
+      "bytes": 7330,
+      "sha256": "3ccf42b858e949000265dc7b5922773d2fb0551ac7ec4df438266bc5a9709eb0"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/probes/01_decode_all_fleet_primitives.py",
+      "relpath": "probes/01_decode_all_fleet_primitives.py",
+      "bytes": 12452,
+      "sha256": "45273a2820eb99284453e6003e19fa743bb243ca552f4c59a12d041d195a58c9"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/probes/02_derive_exact_closed_forms.py",
+      "relpath": "probes/02_derive_exact_closed_forms.py",
+      "bytes": 12185,
+      "sha256": "7af162327ad989ae0271965482706a4550b58f401965c713eeb8fa3341ac5cfc"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/probes/03_verify_xtc_vareq_tone_vb_lsm.py",
+      "relpath": "probes/03_verify_xtc_vareq_tone_vb_lsm.py",
+      "bytes": 11811,
+      "sha256": "65dec25a3245c1cadc3deaca74ea68d95f0ed84bf80874bd8f32c9d135f4432a"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/probes/04_nail_xtc_vareq_vbdry_spp3.py",
+      "relpath": "probes/04_nail_xtc_vareq_vbdry_spp3.py",
+      "bytes": 11322,
+      "sha256": "df6a2c3af7af08a6c35fff25a4dd7d8fc93e9dda7b633a12e43d1d47265bacd4"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/UNIVERSAL_ANALYSIS.md",
+      "relpath": "UNIVERSAL_ANALYSIS.md",
+      "bytes": 18589,
+      "sha256": "05e31c9e51421812469418d1ed077f2015e78c5db875b714d512be01b37c3839"
+    }
+  ],
+  "raw_results_and_logs": [
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/results/fleet_survey.json",
+      "relpath": "results/fleet_survey.json",
+      "bytes": 612150,
+      "sha256": "b8297f979ccda927ce312be27f9b0923cbc20891d2b98f862dc5f6b3e725cfb5"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/results/fleet_enums.json",
+      "relpath": "results/fleet_enums.json",
+      "bytes": 43664,
+      "sha256": "56414a347f710c0d48761e7dfc889e46631ccf3da344e051fb261f3896593030"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/results/01_fleet_primitives.json",
+      "relpath": "results/01_fleet_primitives.json",
+      "bytes": 11629,
+      "sha256": "f05613761e39c7a207dbc3488150223a3c04c5ba537496f1fb04b83724c73b30"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/results/02_closed_forms.json",
+      "relpath": "results/02_closed_forms.json",
+      "bytes": 175,
+      "sha256": "3b18a5923d9d373cca61f64b32bc1f476248bb8ece713636b25267f0111d0a99"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/results/fleet_benchmark.json",
+      "relpath": "results/fleet_benchmark.json",
+      "bytes": 27910,
+      "sha256": "050ba7fe8177b36822f46444842c2a4b2f5104134c0aa091e58220da068936fc"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/results/stage_isolated_5archs.json",
+      "relpath": "results/stage_isolated_5archs.json",
+      "bytes": 8654,
+      "sha256": "a3ed317cfac2df5e8750247211ae89b18e8217e0b2835398c2cf5b6c4b6ed598"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/fleet_benchmark_commands.log",
+      "relpath": "fleet_benchmark_commands.log",
+      "bytes": 52719,
+      "sha256": "60c09c1b05e7b2957ace2af40e0d81937f7ec46392d63ff500cdc9c73e45f9ad"
+    }
+  ],
+  "key_captures_sample": [
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/captures/AID37_general/mu_v100_ref.f32",
+      "relpath": "captures/AID37_general/mu_v100_ref.f32",
+      "bytes": 7680000,
+      "sha256": "824dd8c9f21624dce911513816c2e68fdf85dd152db1a86ba8f922303ea0cdf6"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/captures/AID44_general/mu_v100_ref.f32",
+      "relpath": "captures/AID44_general/mu_v100_ref.f32",
+      "bytes": 3840000,
+      "sha256": "05e4634b0bef688c8f7665609c50bf4ce723e82a5719627d84020a1842ea536d"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/captures/AID44_general/sp_v050_ref.f32",
+      "relpath": "captures/AID44_general/sp_v050_ref.f32",
+      "bytes": 3718128,
+      "sha256": "6b420d9faf03ebf2799fa23c4cb0e4bfbbdd67e40271533cc802dd62588439c5"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/captures/AID28_general/mu_v100_ref.f32",
+      "relpath": "captures/AID28_general/mu_v100_ref.f32",
+      "bytes": 11520000,
+      "sha256": "bafe2fe653750d9ae2b791c124200c9e50d9d8e9d7c59adb5118524fa4429612"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/captures/AID21_general/mu_v100_ref.f32",
+      "relpath": "captures/AID21_general/mu_v100_ref.f32",
+      "bytes": 11520000,
+      "sha256": "5634a4b4f4e59e4610412bbfc258eeceb7ff1acf8f065f2390c5237725c171b5"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/captures/AID36_general/mu_v100_ref.f32",
+      "relpath": "captures/AID36_general/mu_v100_ref.f32",
+      "bytes": 1920000,
+      "sha256": "b2484a463c798611bf8cce52468f560cd016fbed1d5ee9d3c0d2e2c539668790"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/captures/AID13_general/sp_v050_ref.f32",
+      "relpath": "captures/AID13_general/sp_v050_ref.f32",
+      "bytes": 7436256,
+      "sha256": "bcc977b95ce512de23c4859796ac94652feba4d80f9e39eeb11586604a7a83e0"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/captures/AID22_general/sp_v050_ref.f32",
+      "relpath": "captures/AID22_general/sp_v050_ref.f32",
+      "bytes": 7436256,
+      "sha256": "4461eecad3faaa5066d99abc95a4d13ea44b36343200adf3be40b70a756cba7f"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/probes/tmst_type_07.f32",
+      "relpath": "probes/tmst_type_07.f32",
+      "bytes": 768000,
+      "sha256": "5317d7c3aa1da5bdb21f7720e104866b1cb35910d40f58214cc05c3020b39885"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/probes/tmst_type_11.f32",
+      "relpath": "probes/tmst_type_11.f32",
+      "bytes": 768000,
+      "sha256": "2b13b3dd14c5f2889b05916c08479e97b40c6244d280400046c01153df4269ca"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/probes/tmst_type_12.f32",
+      "relpath": "probes/tmst_type_12.f32",
+      "bytes": 768000,
+      "sha256": "db7f4ffd6564e801ac2be5f392e4d1bd30bc3bc118c05c4645e634cd4ffa46cf"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/probes/tmst_type_14.f32",
+      "relpath": "probes/tmst_type_14.f32",
+      "bytes": 768000,
+      "sha256": "485637baebbd359e9d899a170479ae28fcd1b00d768f9d7b1771fda56244ee3a"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/probes/tmst_type_17.f32",
+      "relpath": "probes/tmst_type_17.f32",
+      "bytes": 768000,
+      "sha256": "87ac915e3edf78ec45399cae9eca195da40276673ddfcc6880833a5c1b483b2e"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/probes/tmst_type_18.f32",
+      "relpath": "probes/tmst_type_18.f32",
+      "bytes": 768000,
+      "sha256": "08fd26bfe9743d4e211ee64600e0682432de01d96b2dead9eaceb2a634758662"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/probes/xtc_ref_AID8.f32",
+      "relpath": "probes/xtc_ref_AID8.f32",
+      "bytes": 768000,
+      "sha256": "5af856beccb8ecc98b9ff08b6e5c49782e7a6269b742651ece32abfbe5a90941"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/probes/xtc_ref_AID37.f32",
+      "relpath": "probes/xtc_ref_AID37.f32",
+      "bytes": 768000,
+      "sha256": "3b4da54ba78bb5561a64e7bc4551664b81a49b915d01f549fba86be4c8b642a1"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/probes/cfrk_os1_imp.f32",
+      "relpath": "probes/cfrk_os1_imp.f32",
+      "bytes": 768000,
+      "sha256": "92921a288b56b0c8ede08935acb3bb5a9313b51e2277f979d905daac6428bf2d"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/probes/cfrk_os3_imp.f32",
+      "relpath": "probes/cfrk_os3_imp.f32",
+      "bytes": 768000,
+      "sha256": "c5cec65a642b316a034ee1b1ea1ce56f7ed70a5e83f23b38af68508846ffd503"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/universal_analysis/probes/cfrk_flav2_ramp.f32",
+      "relpath": "probes/cfrk_flav2_ramp.f32",
+      "bytes": 384000,
+      "sha256": "61d5b1a7e9c55985e71be8bed45ac9836b040559e45601c6ac556104f3c97a7d"
+    }
+  ],
+  "inventory_counts": {
+    "compiled_graph_plans": 27,
+    "introspected_au_jsons": 27,
+    "fleet_capture_files": 135,
+    "targeted_probe_files": 248
+  }
+}

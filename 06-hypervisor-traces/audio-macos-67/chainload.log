@@ -1,0 +1,183 @@
+Raw mode is the default; for Mach-O mode, specify --macho.
+TTY> Initialized dockchannel UART at 0x388128000
+TTY> Device info:
+TTY>   Model: Mac17,3
+TTY>   Target: J813
+TTY>   Board-ID: 0x24
+TTY>   Chip-ID: 0x8142
+TTY> 
+TTY> CPU init (MIDR: 0x612f0630 smp_id:0x6)...
+TTY>   CPU part: 0x63 rev: 0x20
+TTY>   CPU: M5 Hidra (P core)
+TTY> 
+TTY> boot_args at 0x100066c0000
+TTY>   revision:     3
+TTY>   version:      2
+TTY>   virt_base:    0x5058000
+TTY>   phys_base:    0x10003058000
+TTY>   mem_size:     0x3d95a8000
+TTY>   top_of_kdata: 0x100066d0000
+TTY>   video:
+TTY>     base:       0x103e1e3c000
+TTY>     display:    0x1
+TTY>     stride:     0x2800
+TTY>     width:      2560
+TTY>     height:     1664
+TTY>     depth:      30bpp
+TTY>     density:    1
+TTY>   machine_type: 0
+TTY>   devtree:      0x7dec000
+TTY>   devtree_size: 0x80000
+TTY>   cmdline:      
+TTY>   boot_flags:   0x0
+TTY>   mem_size_act: 0x400000000
+TTY> 
+TTY> 
+TTY> 
+TTY> m1n1 7243b815-dirty
+TTY> Copyright The Asahi Linux Contributors
+TTY> Licensed under the GNU General Public License Version 2
+TTY> 
+TTY> Running in EL2
+TTY> 
+TTY> OS FW version: unknown (mBoot-20457.41.3)
+TTY> System FW version: unknown (mBoot-20457.41.3)
+TTY> Heap base: 0x100066d0000
+TTY> MCC: Unsupported version:mcc,t8142
+TTY> MMU: Initializing...
+TTY> MMU: RAM base: 0x10000000000
+TTY> MMU: Top of normal RAM: 0x103dc600000
+TTY> MMU: Adding Normal-NC mapping at 0x103e1e3c000 (0x3f70000) for framebuffer
+TTY> MMU: Adding Normal-NC mappings at 0x10000000000..0x10000004000 for /chosen/iboot-handoff
+TTY> MMU: Adding Device-nGnRE mapping at 0x1c50000000 (0x4000)
+TTY> MMU: Adding Device-nGnRE mapping at 0x1c60000000 (0x4000)
+TTY> MMU: Adding Device-nGnRE mapping at 0x1c70000000 (0x4000)
+TTY> MMU: Adding Device-nGnRE mapping at 0x1c80000000 (0x4000)
+TTY> MMU: Adding Device-nGnRE mapping at 0x1cb0000000 (0x14000)
+TTY> MMU: SCTLR_EL1: 30d50980 -> 30901085
+TTY> MMU: running with MMU and caches enabled!
+TTY> AIC: Version 3 @ 0x381000000
+TTY> AIC: AIC3 with 1/2 dies, 2400/4096 IRQs, reg_size:40004, config:10000, extintrcfg_stride:04a00, intmaskset_stride:04a00, intmaskclear_stride:04a00
+TTY> Primary WDT register @ 0x3882b0000
+TTY> Primary WDT disabled
+TTY> Secondary WDT register @ 0x3882b8008
+TTY> Secondary WDT disabled
+TTY> pmgr: Cleaning up device states...
+TTY> pmgr: initialized, 387 devices on 1 dies found.
+TTY> pmu: cleared panic counter at /arm-io/nub-spmi0:0e reg f802
+TTY> display: Display is internal
+TTY> display: Display is already initialized (2560x1664)
+TTY> fb init: 2560x1664 (30) [s=2560] @0x103e1e3c000
+TTY> fb console: max rows 48, max cols 64
+TTY> fb: display logo
+TTY> cpufreq: Chip 0x8142 is unsupported
+TTY> Initialization complete.
+TTY> Checking for payloads...
+TTY> Devicetree compatible value: apple,j813
+TTY> Unknown payload at 0x10006008000 (magic: 5b41464b)
+TTY> No valid payload found
+TTY> dart: dart /arm-io/dart-usb0 at 0x402f80000 is a t8110
+TTY> USB0: initialized at 0x100066d4090
+TTY> dart: dart /arm-io/dart-usb1 at 0x40af80000 is a t8110
+TTY> USB1: initialized at 0x100066d4560
+TTY> Running proxy...
+TTY> size mismatch: sizeof(struct midr_part_features) = 20 != 24
+TTY> Heap limit: 0x100101d8000 (128 MiB)
+m1n1 base: 0x10005ee0000
+Fetching ADT (0x00080000 bytes)...
+Total region size: 0x794000 bytes
+Loading kernel image (0x198004 bytes)...
+.......................................
+Copying SEPFW (0x5b4000 bytes)...
+Adjusting addresses in ADT...
+Pushing ADT (507908 bytes)...
+Setting up bootargs...
+Copying stub...
+Entry point: 0x10005ee0800
+Reloading into stub at 0x10010a7c240
+TTY> Preparing to run next stage at 0x10010a7c240...
+Waiting for reconnection... ..................... Connected
+TTY> Initialized dockchannel UART at 0x388128000
+TTY> Device info:
+TTY>   Model: Mac17,3
+TTY>   Target: J813
+TTY>   Board-ID: 0x24
+TTY>   Chip-ID: 0x8142
+TTY> 
+TTY> CPU init (MIDR: 0x612f0630 smp_id:0x6)...
+TTY>   CPU part: 0x63 rev: 0x20
+TTY>   CPU: M5 Hidra (P core)
+TTY> 
+TTY> boot_args at 0x10006670000
+TTY>   revision:     3
+TTY>   version:      2
+TTY>   virt_base:    0x5058000
+TTY>   phys_base:    0x10003058000
+TTY>   mem_size:     0x3d95a8000
+TTY>   top_of_kdata: 0x100066d0000
+TTY>   video:
+TTY>     base:       0x103e1e3c000
+TTY>     display:    0x1
+TTY>     stride:     0x2800
+TTY>     width:      2560
+TTY>     height:     1664
+TTY>     depth:      30bpp
+TTY>     density:    1
+TTY>   machine_type: 0
+TTY>   devtree:      0x7dec000
+TTY>   devtree_size: 0x80000
+TTY>   cmdline:      
+TTY>   boot_flags:   0x0
+TTY>   mem_size_act: 0x400000000
+TTY> 
+TTY> 
+TTY> 
+TTY> m1n1 v1.6.0-163-gebce8918-dirty
+TTY> Copyright The Asahi Linux Contributors
+TTY> Licensed under the GNU General Public License Version 2
+TTY> 
+TTY> Running in EL2
+TTY> 
+TTY> OS FW version: unknown (mBoot-20457.41.3)
+TTY> System FW version: unknown (mBoot-20457.41.3)
+TTY> Heap base: 0x100066d0000
+TTY> MCC: Unsupported version:mcc,t8142
+TTY> MMU: Initializing...
+TTY> MMU: RAM base: 0x10000000000
+TTY> MMU: Top of normal RAM: 0x103dc600000
+TTY> MMU: Unmapping region-id-4 carveout at 0x103dc658000..0x103de678000
+TTY> MMU: Unmapping region-id-2 carveout at 0x103e6bf8000..0x103ffbf8000
+TTY> MMU: Adding Device-nGnRE mapping at 0x1c50000000 (0x4000)
+TTY> MMU: Adding Device-nGnRE mapping at 0x1c60000000 (0x4000)
+TTY> MMU: Adding Device-nGnRE mapping at 0x1c70000000 (0x4000)
+TTY> MMU: Adding Device-nGnRE mapping at 0x1c80000000 (0x4000)
+TTY> MMU: Adding Device-nGnRE mapping at 0x1cb0000000 (0x14000)
+TTY> MMU: SCTLR_EL1: 30900180 -> 30901085
+TTY> MMU: running with MMU and caches enabled!
+TTY> SAPT: Disabling protection at 0x103e1df8000 (0x40000 bytes)
+TTY> AIC: Version 3 @ 0x381000000
+TTY> AIC: AIC3 with 1/2 dies, 2400/4096 IRQs, reg_size:40004, config:10000, extintrcfg_stride:04a00, intmaskset_stride:04a00, intmaskclear_stride:04a00
+TTY> Primary WDT register @ 0x3882b0000
+TTY> Primary WDT disabled
+TTY> Secondary WDT register @ 0x3882b8008
+TTY> Secondary WDT disabled
+TTY> pmgr: Cleaning up device states...
+TTY> pmgr: initialized, 387 devices on 1 dies found.
+TTY> pmu: cleared panic counter at /arm-io/nub-spmi0:0e reg f802
+TTY> display: Display is internal
+TTY> display: Display is already initialized (2560x1664)
+TTY> fb init: 2560x1664 (30) [s=2560] @0x103e1e3c000
+TTY> fb console: max rows 48, max cols 64
+TTY> fb: display logo
+TTY> cpufreq: Chip 0x8142 is unsupported
+TTY> Initialization complete.
+TTY> Checking for payloads...
+TTY> Devicetree compatible value: apple,j813
+TTY> No more payloads at 0x10006078000
+TTY> No valid payload found
+TTY> dart: dart /arm-io/dart-usb0 at 0x402f80000 is a t8110
+TTY> USB0: initialized at 0x100066d4090
+TTY> dart: dart /arm-io/dart-usb1 at 0x40af80000 is a t8110
+TTY> USB1: initialized at 0x100066d4560
+TTY> Running proxy...
+Proxy is alive again

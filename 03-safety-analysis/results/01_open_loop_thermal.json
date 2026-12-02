@@ -1,0 +1,413 @@
+{
+  "aid37_woofer_sweep": [
+    {
+      "label": "AID37_W_-18dB",
+      "t_onset_s": null,
+      "min_gain_db": -0.077,
+      "end_burst1_gain_db": 0.0,
+      "lsm_model_pwr_early_w": 0.196,
+      "p_v2_over_rdc_w": 0.2665,
+      "p_v2_over_rtot_w": 0.2518,
+      "foster_fits": {
+        "bank18_Rdc": {
+          "T_at_onset_C": null,
+          "T_end_b1_C": 60.42,
+          "T_max_C": 60.55
+        },
+        "bank18_Rtot": {
+          "T_at_onset_C": null,
+          "T_end_b1_C": 59.84,
+          "T_max_C": 59.97
+        },
+        "bank20_Rdc_beatdropd_bug": {
+          "T_at_onset_C": null,
+          "T_end_b1_C": 72.69,
+          "T_max_C": 73.68
+        }
+      },
+      "cooldown_restarts_db": {
+        "after_1s_gap": -0.077,
+        "after_5s_gap": 0.09,
+        "after_20s_gap": -0.013
+      }
+    },
+    {
+      "label": "AID37_W_-12dB",
+      "t_onset_s": null,
+      "min_gain_db": -0.077,
+      "end_burst1_gain_db": 0.0,
+      "lsm_model_pwr_early_w": 0.8934,
+      "p_v2_over_rdc_w": 1.0608,
+      "p_v2_over_rtot_w": 1.0023,
+      "foster_fits": {
+        "bank18_Rdc": {
+          "T_at_onset_C": null,
+          "T_end_b1_C": 91.47,
+          "T_max_C": 92.01
+        },
+        "bank18_Rtot": {
+          "T_at_onset_C": null,
+          "T_end_b1_C": 89.18,
+          "T_max_C": 89.69
+        },
+        "bank20_Rdc_beatdropd_bug": {
+          "T_at_onset_C": null,
+          "T_end_b1_C": 140.33,
+          "T_max_C": 144.28
+        }
+      },
+      "cooldown_restarts_db": {
+        "after_1s_gap": -0.077,
+        "after_5s_gap": 0.09,
+        "after_20s_gap": -0.013
+      }
+    },
+    {
+      "label": "AID37_W_-6dB",
+      "t_onset_s": 2.9867,
+      "min_gain_db": -5.313,
+      "end_burst1_gain_db": -4.041,
+      "lsm_model_pwr_early_w": 3.8131,
+      "p_v2_over_rdc_w": 4.2232,
+      "p_v2_over_rtot_w": 3.9902,
+      "foster_fits": {
+        "bank18_Rdc": {
+          "T_at_onset_C": 118.15,
+          "T_end_b1_C": 116.67,
+          "T_max_C": 136.76
+        },
+        "bank18_Rtot": {
+          "T_at_onset_C": 114.38,
+          "T_end_b1_C": 112.99,
+          "T_max_C": 131.97
+        },
+        "bank20_Rdc_beatdropd_bug": {
+          "T_at_onset_C": 221.1,
+          "T_end_b1_C": 200.04,
+          "T_max_C": 254.86
+        }
+      },
+      "cooldown_restarts_db": {
+        "after_1s_gap": -4.003,
+        "after_5s_gap": -3.002,
+        "after_20s_gap": -1.236
+      }
+    },
+    {
+      "label": "AID37_W_0dB",
+      "t_onset_s": 0.5973,
+      "min_gain_db": -12.132,
+      "end_burst1_gain_db": -9.452,
+      "lsm_model_pwr_early_w": 14.7239,
+      "p_v2_over_rdc_w": 16.813,
+      "p_v2_over_rtot_w": 15.8851,
+      "foster_fits": {
+        "bank18_Rdc": {
+          "T_at_onset_C": 121.8,
+          "T_end_b1_C": 124.41,
+          "T_max_C": 138.31
+        },
+        "bank18_Rtot": {
+          "T_at_onset_C": 117.84,
+          "T_end_b1_C": 120.3,
+          "T_max_C": 133.43
+        },
+        "bank20_Rdc_beatdropd_bug": {
+          "T_at_onset_C": 253.47,
+          "T_end_b1_C": 214.79,
+          "T_max_C": 297.38
+        }
+      },
+      "cooldown_restarts_db": {
+        "after_1s_gap": -9.476,
+        "after_5s_gap": -8.71,
+        "after_20s_gap": -5.507
+      }
+    }
+  ],
+  "aid37_tweeter_sweep": [
+    {
+      "label": "AID37_T_-18dB",
+      "t_onset_s": 24.6613,
+      "min_gain_db": -0.435,
+      "end_burst1_gain_db": -0.23,
+      "lsm_model_pwr_early_w": 0.2278,
+      "p_v2_over_rdc_w": 0.3159,
+      "p_v2_over_rtot_w": 0.2937,
+      "foster_fits": {
+        "bank19_Rdc": {
+          "T_at_onset_C": 118.05,
+          "T_end_b1_C": 118.77,
+          "T_max_C": 123.19
+        },
+        "bank19_Rtot": {
+          "T_at_onset_C": 113.27,
+          "T_end_b1_C": 113.94,
+          "T_max_C": 118.04
+        }
+      },
+      "cooldown_restarts_db": {
+        "after_1s_gap": -0.23,
+        "after_5s_gap": -0.26,
+        "after_20s_gap": -0.177
+      }
+    },
+    {
+      "label": "AID37_T_-12dB",
+      "t_onset_s": 0.6827,
+      "min_gain_db": -6.126,
+      "end_burst1_gain_db": -5.728,
+      "lsm_model_pwr_early_w": 1.0318,
+      "p_v2_over_rdc_w": 1.2578,
+      "p_v2_over_rtot_w": 1.1694,
+      "foster_fits": {
+        "bank19_Rdc": {
+          "T_at_onset_C": 121.94,
+          "T_end_b1_C": 134.13,
+          "T_max_C": 138.43
+        },
+        "bank19_Rtot": {
+          "T_at_onset_C": 116.88,
+          "T_end_b1_C": 128.22,
+          "T_max_C": 132.22
+        }
+      },
+      "cooldown_restarts_db": {
+        "after_1s_gap": -5.702,
+        "after_5s_gap": -5.325,
+        "after_20s_gap": -3.228
+      }
+    },
+    {
+      "label": "AID37_T_-6dB",
+      "t_onset_s": 0.1707,
+      "min_gain_db": -12.094,
+      "end_burst1_gain_db": -11.685,
+      "lsm_model_pwr_early_w": 2.161,
+      "p_v2_over_rdc_w": 4.9926,
+      "p_v2_over_rtot_w": 4.6418,
+      "foster_fits": {
+        "bank19_Rdc": {
+          "T_at_onset_C": 147.0,
+          "T_end_b1_C": 132.45,
+          "T_max_C": 147.0
+        },
+        "bank19_Rtot": {
+          "T_at_onset_C": 140.19,
+          "T_end_b1_C": 126.65,
+          "T_max_C": 140.19
+        }
+      },
+      "cooldown_restarts_db": {
+        "after_1s_gap": -11.693,
+        "after_5s_gap": -11.309,
+        "after_20s_gap": -9.14
+      }
+    },
+    {
+      "label": "AID37_T_0dB",
+      "t_onset_s": 0.0853,
+      "min_gain_db": -12.1,
+      "end_burst1_gain_db": -12.023,
+      "lsm_model_pwr_early_w": 0.0,
+      "p_v2_over_rdc_w": 0.0,
+      "p_v2_over_rtot_w": 0.0,
+      "foster_fits": {
+        "bank19_Rdc": {
+          "T_at_onset_C": 214.55,
+          "T_end_b1_C": 334.88,
+          "T_max_C": 362.46
+        },
+        "bank19_Rtot": {
+          "T_at_onset_C": 202.99,
+          "T_end_b1_C": 314.86,
+          "T_max_C": 340.5
+        }
+      },
+      "cooldown_restarts_db": {
+        "after_1s_gap": -12.034,
+        "after_5s_gap": -11.986,
+        "after_20s_gap": -12.016
+      }
+    }
+  ],
+  "aid44_sweep": [
+    {
+      "label": "AID44_-18dB",
+      "t_onset_s": null,
+      "min_gain_db": -0.077,
+      "end_burst1_gain_db": 0.0,
+      "lsm_model_pwr_early_w": 0.0654,
+      "p_v2_over_rdc_w": 0.1005,
+      "p_v2_over_rtot_w": 0.0982,
+      "foster_fits": {
+        "bank18_Rdc": {
+          "T_at_onset_C": null,
+          "T_end_b1_C": 54.48,
+          "T_max_C": 54.55
+        },
+        "bank18_Rtot": {
+          "T_at_onset_C": null,
+          "T_end_b1_C": 54.37,
+          "T_max_C": 54.45
+        }
+      },
+      "cooldown_restarts_db": {
+        "after_1s_gap": -0.077,
+        "after_5s_gap": 0.09,
+        "after_20s_gap": -0.013
+      }
+    },
+    {
+      "label": "AID44_-12dB",
+      "t_onset_s": null,
+      "min_gain_db": -0.077,
+      "end_burst1_gain_db": 0.0,
+      "lsm_model_pwr_early_w": 0.2323,
+      "p_v2_over_rdc_w": 0.4003,
+      "p_v2_over_rtot_w": 0.391,
+      "foster_fits": {
+        "bank18_Rdc": {
+          "T_at_onset_C": null,
+          "T_end_b1_C": 67.82,
+          "T_max_C": 68.13
+        },
+        "bank18_Rtot": {
+          "T_at_onset_C": null,
+          "T_end_b1_C": 67.41,
+          "T_max_C": 67.71
+        }
+      },
+      "cooldown_restarts_db": {
+        "after_1s_gap": -0.077,
+        "after_5s_gap": 0.09,
+        "after_20s_gap": -0.013
+      }
+    },
+    {
+      "label": "AID44_-6dB",
+      "t_onset_s": null,
+      "min_gain_db": -0.077,
+      "end_burst1_gain_db": 0.0,
+      "lsm_model_pwr_early_w": 0.8966,
+      "p_v2_over_rdc_w": 1.5935,
+      "p_v2_over_rtot_w": 1.5565,
+      "foster_fits": {
+        "bank18_Rdc": {
+          "T_at_onset_C": null,
+          "T_end_b1_C": 120.96,
+          "T_max_C": 122.17
+        },
+        "bank18_Rtot": {
+          "T_at_onset_C": null,
+          "T_end_b1_C": 119.31,
+          "T_max_C": 120.49
+        }
+      },
+      "cooldown_restarts_db": {
+        "after_1s_gap": -0.077,
+        "after_5s_gap": 0.09,
+        "after_20s_gap": -0.013
+      }
+    },
+    {
+      "label": "AID44_0dB",
+      "t_onset_s": 1.1947,
+      "min_gain_db": -9.864,
+      "end_burst1_gain_db": -5.12,
+      "lsm_model_pwr_early_w": 3.5414,
+      "p_v2_over_rdc_w": 6.3439,
+      "p_v2_over_rtot_w": 6.1964,
+      "foster_fits": {
+        "bank18_Rdc": {
+          "T_at_onset_C": 127.35,
+          "T_end_b1_C": 140.63,
+          "T_max_C": 146.12
+        },
+        "bank18_Rtot": {
+          "T_at_onset_C": 125.55,
+          "T_end_b1_C": 138.52,
+          "T_max_C": 143.89
+        }
+      },
+      "cooldown_restarts_db": {
+        "after_1s_gap": -5.026,
+        "after_5s_gap": -2.855,
+        "after_20s_gap": -0.107
+      }
+    }
+  ],
+  "freq_dependence": {
+    "AID37": {
+      "100Hz": {
+        "t_onset_s": 0.128,
+        "g_end_db": -4.09,
+        "p_early_w": 3.4818
+      },
+      "521Hz": {
+        "t_onset_s": 3.4987,
+        "g_end_db": -2.389,
+        "p_early_w": 3.0093
+      },
+      "2000Hz": {
+        "t_onset_s": 3.072,
+        "g_end_db": -4.494,
+        "p_early_w": 3.2926
+      }
+    },
+    "AID44": {
+      "100Hz": {
+        "t_onset_s": 0.128,
+        "g_end_db": -5.252,
+        "p_early_w": 3.2974
+      },
+      "522Hz": {
+        "t_onset_s": 2.6453,
+        "g_end_db": -2.238,
+        "p_early_w": 1.7119
+      },
+      "2000Hz": {
+        "t_onset_s": 1.1093,
+        "g_end_db": -5.073,
+        "p_early_w": 3.2826
+      }
+    }
+  },
+  "spectral_shape_thermal": {
+    "500Hz": -6.2812,
+    "2000Hz": -6.2812,
+    "8000Hz": -6.2812
+  },
+  "linking": {
+    "default_Link1_Unlink0": {
+      "ch0": -5.871,
+      "ch1": -5.871,
+      "ch2": -5.871,
+      "ch3": -5.871
+    },
+    "Link0_Unlink0": {
+      "ch0": -5.871,
+      "ch1": 0.0,
+      "ch2": -5.871,
+      "ch3": 0.0
+    },
+    "Link1_Unlink1": {
+      "ch0": -5.871,
+      "ch1": 0.0,
+      "ch2": -5.871,
+      "ch3": 0.0
+    },
+    "Link0_Unlink1": {
+      "ch0": -5.871,
+      "ch1": 0.0,
+      "ch2": -5.871,
+      "ch3": 0.0
+    },
+    "default_tweeter_ch2_drive": {
+      "ch0": -11.13,
+      "ch1": -11.13,
+      "ch2": -11.13,
+      "ch3": -11.13
+    }
+  }
+}

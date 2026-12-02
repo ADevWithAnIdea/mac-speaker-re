@@ -1,0 +1,1921 @@
+{
+  "reps": [
+    {
+      "hash": "ddbe8712e2d8becd",
+      "aid": "AID3",
+      "strip": "builtin_speaker_out_general.austrip",
+      "all_members": [
+        "AID3/builtin_speaker_out_general.austrip"
+      ]
+    },
+    {
+      "hash": "e1382aea45f50a6a",
+      "aid": "AID4",
+      "strip": "builtin_speaker_out_general.austrip",
+      "all_members": [
+        "AID4/builtin_speaker_out_general.austrip"
+      ]
+    },
+    {
+      "hash": "fac4cba26cc43a08",
+      "aid": "AID5",
+      "strip": "builtin_speaker_out_general.austrip",
+      "all_members": [
+        "AID5/builtin_speaker_out_general.austrip",
+        "AID7/builtin_speaker_out_general.austrip"
+      ]
+    },
+    {
+      "hash": "3301d022b2c88ee6",
+      "aid": "AID6",
+      "strip": "builtin_speaker_out_general.austrip",
+      "all_members": [
+        "AID6/builtin_speaker_out_general.austrip",
+        "AID12/builtin_speaker_out_general.austrip"
+      ]
+    },
+    {
+      "hash": "7ecc3330da7d5452",
+      "aid": "AID8",
+      "strip": "builtin_speaker_out_general.austrip",
+      "all_members": [
+        "AID8/builtin_speaker_out_general.austrip",
+        "AID8/builtin_speaker_out_general_3.austrip",
+        "AID14/builtin_speaker_out_general_3.austrip"
+      ]
+    },
+    {
+      "hash": "497d084edbbc26f3",
+      "aid": "AID8",
+      "strip": "builtin_speaker_out_general_0.austrip",
+      "all_members": [
+        "AID8/builtin_speaker_out_general_0.austrip",
+        "AID14/builtin_speaker_out_general.austrip",
+        "AID14/builtin_speaker_out_general_0.austrip"
+      ]
+    },
+    {
+      "hash": "61a110826d7007bb",
+      "aid": "AID9",
+      "strip": "builtin_speaker_out_general.austrip",
+      "all_members": [
+        "AID9/builtin_speaker_out_general.austrip",
+        "AID9/builtin_speaker_out_general_3.austrip",
+        "AID15/builtin_speaker_out_general.austrip",
+        "AID15/builtin_speaker_out_general_3.austrip"
+      ]
+    },
+    {
+      "hash": "f0756f70119108f9",
+      "aid": "AID9",
+      "strip": "builtin_speaker_out_general_0.austrip",
+      "all_members": [
+        "AID9/builtin_speaker_out_general_0.austrip",
+        "AID15/builtin_speaker_out_general_0.austrip"
+      ]
+    },
+    {
+      "hash": "3c0473d7261226e0",
+      "aid": "AID10",
+      "strip": "builtin_speaker_out_general.austrip",
+      "all_members": [
+        "AID10/builtin_speaker_out_general.austrip"
+      ]
+    },
+    {
+      "hash": "de342932ab6147af",
+      "aid": "AID13",
+      "strip": "builtin_speaker_out_general.austrip",
+      "all_members": [
+        "AID13/builtin_speaker_out_general.austrip"
+      ]
+    },
+    {
+      "hash": "a1e124eaf626dfb1",
+      "aid": "AID18",
+      "strip": "builtin_speaker_out_general.austrip",
+      "all_members": [
+        "AID18/builtin_speaker_out_general.austrip"
+      ]
+    },
+    {
+      "hash": "12f79e828d3bbac5",
+      "aid": "AID19",
+      "strip": "builtin_speaker_out_general.austrip",
+      "all_members": [
+        "AID19/builtin_speaker_out_general.austrip",
+        "AID19/builtin_speaker_out_general_0.austrip",
+        "AID19/builtin_speaker_out_general_3.austrip"
+      ]
+    },
+    {
+      "hash": "c6b11821cb44ccd7",
+      "aid": "AID20",
+      "strip": "builtin_speaker_out_general.austrip",
+      "all_members": [
+        "AID20/builtin_speaker_out_general.austrip"
+      ]
+    },
+    {
+      "hash": "2e7f321fb6b5d8e0",
+      "aid": "AID21",
+      "strip": "builtin_speaker_out_general.austrip",
+      "all_members": [
+        "AID21/builtin_speaker_out_general.austrip",
+        "AID21/builtin_speaker_out_general_0.austrip",
+        "AID27/builtin_speaker_out_general.austrip",
+        "AID27/builtin_speaker_out_general_0.austrip",
+        "AID38/builtin_speaker_out_general.austrip",
+        "AID38/builtin_speaker_out_general_0.austrip",
+        "AID43/builtin_speaker_out_general.austrip",
+        "AID43/builtin_speaker_out_general_0.austrip"
+      ]
+    },
+    {
+      "hash": "3566f8b6bd4968ce",
+      "aid": "AID21",
+      "strip": "builtin_speaker_out_general_3.austrip",
+      "all_members": [
+        "AID21/builtin_speaker_out_general_3.austrip",
+        "AID27/builtin_speaker_out_general_3.austrip",
+        "AID38/builtin_speaker_out_general_3.austrip",
+        "AID43/builtin_speaker_out_general_3.austrip"
+      ]
+    },
+    {
+      "hash": "75ee2ba25e9374df",
+      "aid": "AID22",
+      "strip": "builtin_speaker_out_general.austrip",
+      "all_members": [
+        "AID22/builtin_speaker_out_general.austrip",
+        "AID22/builtin_speaker_out_general_0.austrip",
+        "AID22/builtin_speaker_out_general_3.austrip",
+        "AID23/builtin_speaker_out_general.austrip",
+        "AID23/builtin_speaker_out_general_0.austrip",
+        "AID23/builtin_speaker_out_general_3.austrip",
+        "AID31/builtin_speaker_out_general.austrip"
+      ]
+    },
+    {
+      "hash": "ce62bde3d897e080",
+      "aid": "AID24",
+      "strip": "builtin_speaker_out_general.austrip",
+      "all_members": [
+        "AID24/builtin_speaker_out_general.austrip",
+        "AID24/builtin_speaker_out_general_0.austrip",
+        "AID30/builtin_speaker_out_general.austrip",
+        "AID30/builtin_speaker_out_general_0.austrip",
+        "AID39/builtin_speaker_out_general.austrip",
+        "AID39/builtin_speaker_out_general_0.austrip"
+      ]
+    },
+    {
+      "hash": "7c39ba95464d6ffe",
+      "aid": "AID24",
+      "strip": "builtin_speaker_out_general_3.austrip",
+      "all_members": [
+        "AID24/builtin_speaker_out_general_3.austrip",
+        "AID30/builtin_speaker_out_general_3.austrip",
+        "AID39/builtin_speaker_out_general_3.austrip"
+      ]
+    },
+    {
+      "hash": "b9d9002dc7cafe4f",
+      "aid": "AID25",
+      "strip": "builtin_speaker_out_general.austrip",
+      "all_members": [
+        "AID25/builtin_speaker_out_general.austrip",
+        "AID25/builtin_speaker_out_general_0.austrip",
+        "AID25/builtin_speaker_out_general_3.austrip",
+        "AID32/builtin_speaker_out_general.austrip",
+        "AID32/builtin_speaker_out_general_0.austrip",
+        "AID32/builtin_speaker_out_general_3.austrip",
+        "AID33/builtin_speaker_out_general.austrip",
+        "AID33/builtin_speaker_out_general_0.austrip",
+        "AID33/builtin_speaker_out_general_3.austrip",
+        "AID47/builtin_speaker_out_general.austrip",
+        "AID47/builtin_speaker_out_general_0.austrip",
+        "AID47/builtin_speaker_out_general_3.austrip"
+      ]
+    },
+    {
+      "hash": "c2f4f14a85f9213e",
+      "aid": "AID26",
+      "strip": "builtin_speaker_out_general.austrip",
+      "all_members": [
+        "AID26/builtin_speaker_out_general.austrip"
+      ]
+    },
+    {
+      "hash": "cddb800ccc7ad216",
+      "aid": "AID28",
+      "strip": "builtin_speaker_out_general.austrip",
+      "all_members": [
+        "AID28/builtin_speaker_out_general.austrip",
+        "AID28/builtin_speaker_out_general_0.austrip",
+        "AID34/builtin_speaker_out_general.austrip",
+        "AID34/builtin_speaker_out_general_0.austrip",
+        "AID40/builtin_speaker_out_general.austrip",
+        "AID40/builtin_speaker_out_general_0.austrip"
+      ]
+    },
+    {
+      "hash": "4075243af15cf12d",
+      "aid": "AID28",
+      "strip": "builtin_speaker_out_general_3.austrip",
+      "all_members": [
+        "AID28/builtin_speaker_out_general_3.austrip",
+        "AID34/builtin_speaker_out_general_3.austrip",
+        "AID40/builtin_speaker_out_general_3.austrip"
+      ]
+    },
+    {
+      "hash": "723be18b0633e3dd",
+      "aid": "AID29",
+      "strip": "builtin_speaker_out_general.austrip",
+      "all_members": [
+        "AID29/builtin_speaker_out_general.austrip",
+        "AID29/builtin_speaker_out_general_0.austrip",
+        "AID29/builtin_speaker_out_general_3.austrip",
+        "AID35/builtin_speaker_out_general.austrip",
+        "AID35/builtin_speaker_out_general_3.austrip",
+        "AID41/builtin_speaker_out_general.austrip",
+        "AID41/builtin_speaker_out_general_3.austrip"
+      ]
+    },
+    {
+      "hash": "0958e405b99f8943",
+      "aid": "AID35",
+      "strip": "builtin_speaker_out_general_0.austrip",
+      "all_members": [
+        "AID35/builtin_speaker_out_general_0.austrip",
+        "AID41/builtin_speaker_out_general_0.austrip"
+      ]
+    },
+    {
+      "hash": "f36f8da93cb5c30b",
+      "aid": "AID36",
+      "strip": "builtin_speaker_out_general.austrip",
+      "all_members": [
+        "AID36/builtin_speaker_out_general.austrip",
+        "AID36/builtin_speaker_out_general_0.austrip",
+        "AID36/builtin_speaker_out_general_3.austrip",
+        "AID48/builtin_speaker_out_general.austrip",
+        "AID48/builtin_speaker_out_general_0.austrip",
+        "AID48/builtin_speaker_out_general_3.austrip"
+      ]
+    },
+    {
+      "hash": "e00d739a98d7b99d",
+      "aid": "AID37",
+      "strip": "builtin_speaker_out_general.austrip",
+      "all_members": [
+        "AID37/builtin_speaker_out_general.austrip",
+        "AID42/builtin_speaker_out_general.austrip"
+      ]
+    },
+    {
+      "hash": "f032867e7c6287f5",
+      "aid": "AID44",
+      "strip": "builtin_speaker_out_general.austrip",
+      "all_members": [
+        "AID44/builtin_speaker_out_general.austrip"
+      ]
+    }
+  ],
+  "ok": 27,
+  "failed": [],
+  "enums": {
+    "tmst_types": {
+      "0": 29,
+      "1": 533,
+      "2": 12,
+      "3": 42,
+      "4": 65,
+      "7": 2,
+      "9": 43,
+      "11": 51,
+      "12": 60,
+      "14": 2,
+      "15": 15,
+      "17": 1,
+      "18": 1
+    },
+    "tmst_states": {
+      "3": 806,
+      "7": 50
+    },
+    "tmst_dyn_modes": {
+      "0": 837,
+      "1": 7,
+      "3": 11,
+      "6": 1
+    },
+    "cfrk_os_modes": [
+      0,
+      1,
+      3
+    ],
+    "cfrk_flavors": [
+      0,
+      1,
+      2
+    ],
+    "cfrk_algo_vers": [
+      0,
+      1
+    ],
+    "vben_nld_types": [
+      3
+    ],
+    "vben_alc_vals": [
+      0,
+      1
+    ],
+    "vben_comp_vals": [
+      0,
+      1
+    ],
+    "axtc_modes": [
+      [
+        2,
+        1.92,
+        10.38,
+        64
+      ],
+      [
+        2,
+        2,
+        10.48,
+        40
+      ],
+      [
+        2,
+        2,
+        10.48,
+        45.1
+      ],
+      [
+        2,
+        2,
+        10.48,
+        50
+      ],
+      [
+        2,
+        2,
+        10.48,
+        65
+      ],
+      [
+        2,
+        2.48,
+        12,
+        68.6
+      ]
+    ],
+    "mstk_algo_vers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "ldnm_algo_vers": [
+      1,
+      2,
+      3
+    ]
+  },
+  "new_subtypes": {
+    "vrq2": {
+      "from": "AID3_general/VarEQ",
+      "in_ch": 2,
+      "out_ch": 2,
+      "latency_samp": 0,
+      "n_params": 6,
+      "params": [
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 1,
+          "val": 0.17695380747318268,
+          "max": 1,
+          "name": "Max Gain for EQ1",
+          "def": 0.20000000298023224
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 2,
+          "val": 0.396668404340744,
+          "max": 1,
+          "name": "Max Gain for EQ2",
+          "def": 0.5
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 3,
+          "val": 0.6606593728065491,
+          "max": 1,
+          "name": "Max Gain for EQ3",
+          "def": 0.800000011920929
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 4,
+          "val": 0.8872429132461548,
+          "max": 1,
+          "name": "Max Gain for EQ4",
+          "def": 0.8999999761581421
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 5,
+          "val": 1,
+          "max": 1,
+          "name": "Current Gain",
+          "def": 1
+        },
+        {
+          "unit": 0,
+          "min": -96,
+          "id": 7,
+          "val": 0,
+          "max": 12,
+          "name": "PreGain (dB)",
+          "def": 0
+        }
+      ]
+    },
+    "atsp": {
+      "from": "AID3_general/SpeakerProtect",
+      "in_ch": 4,
+      "out_ch": 4,
+      "latency_samp": 0,
+      "n_params": 41,
+      "params": [
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 0,
+          "val": 0,
+          "max": 1,
+          "name": "Bypass",
+          "def": 0
+        },
+        {
+          "unit": 0,
+          "min": 1,
+          "id": 1,
+          "val": 12,
+          "max": 100,
+          "name": "speakerType A: Amplifier sensitivity [V/Fs]",
+          "def": 12
+        },
+        {
+          "unit": 0,
+          "min": 1,
+          "id": 2,
+          "val": 9.699999809265137,
+          "max": 100,
+          "name": "speakerType A: VoiceCoil: DC resistance [Ohms]",
+          "def": 4
+        },
+        {
+          "unit": 0,
+          "min": 1,
+          "id": 3,
+          "val": 38.29999923706055,
+          "max": 100,
+          "name": "speakerType A: VoiceCoil: thermal resistance [C/Watt]",
+          "def": 50
+        },
+        {
+          "unit": 0,
+          "min": 1,
+          "id": 4,
+          "val": 2.799999952316284,
+          "max": 10000,
+          "name": "speakerType A: Voice Coil: thermal time constant [s]",
+          "def": 2
+        },
+        {
+          "unit": 0,
+          "min": 1,
+          "id": 5,
+          "val": 49.099998474121094,
+          "max": 100,
+          "name": "speakerType A: Magnet: thermal resistance  [C/Watt]",
+          "def": 50
+        },
+        {
+          "unit": 0,
+          "min": 1,
+          "id": 6,
+          "val": 79.69999694824219,
+          "max": 10000,
+          "name": "speakerType A: Magnet: thermal time constant [s]",
+          "def": 60
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 7,
+          "val": 50,
+          "max": 100,
+          "name": "speakerType A: Ambient temperature, [C]",
+          "def": 0
+        },
+        {
+          "unit": 0,
+          "min": 50,
+          "id": 8,
+          "val": 130,
+          "max": 200,
+          "name": "speakerType A: Temperature limit [C]",
+          "def": 100
+        },
+        {
+          "unit": 24,
+          "min": 10,
+          "id": 9,
+          "val": 800,
+          "max": 10000,
+          "name": "speakerType A: Attack time",
+          "def": 500
+        },
+        {
+          "unit": 24,
+          "min": 1000,
+          "id": 10,
+          "val": 20000,
+          "max": 100000,
+          "name": "speakerType A: Release time",
+          "def": 30000
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 11,
+          "val": 10,
+          "max": 100,
+          "name": "speakerType A: Temperature hard limit headroom [C]",
+          "def": 10
+        },
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 12,
+          "val": 1,
+          "max": 1,
+          "name": "speakerType A: Gain link",
+          "def": 0
+        },
+        {
+          "unit": 1,
+          "min": 0,
+          "id": 13,
+          "val": 15,
+          "max": 65535,
+          "name": "speakerType A: Audio channel assignment",
+          "def": 65535
+        },
+        {
+          "unit": 0,
+          "min": 1,
+          "id": 14,
+          "val": 12,
+          "max": 100,
+          "name": "speakerType B: Amplifier sensitivity [V/Fs]",
+          "def": 12
+        },
+        {
+          "unit": 0,
+          "min": 1,
+          "id": 15,
+          "val": 9.699999809265137,
+          "max": 100,
+          "name": "speakerType B: VoiceCoil: DC resistance [Ohms]",
+          "def": 4
+        },
+        {
+          "unit": 0,
+          "min": 1,
+          "id": 16,
+          "val": 38.29999923706055,
+          "max": 100,
+          "name": "speakerType B: VoiceCoil: thermal resistance [C/Watt]",
+          "def": 50
+        },
+        {
+          "unit": 0,
+          "min": 1,
+          "id": 17,
+          "val": 2.799999952316284,
+          "max": 10000,
+          "name": "speakerType B: Voice Coil: thermal time constant [s]",
+          "def": 2
+        },
+        {
+          "unit": 0,
+          "min": 1,
+          "id": 18,
+          "val": 49.099998474121094,
+          "max": 100,
+          "name": "speakerType B: Magnet: thermal resistance  [C/Watt]",
+          "def": 50
+        },
+        {
+          "unit": 0,
+          "min": 1,
+          "id": 19,
+          "val": 79.69999694824219,
+          "max": 10000,
+          "name": "speakerType B: Magnet: thermal time constant [s]",
+          "def": 60
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 20,
+          "val": 50,
+          "max": 100,
+          "name": "speakerType B: Ambient temperature, [C]",
+          "def": 0
+        },
+        {
+          "unit": 0,
+          "min": 50,
+          "id": 21,
+          "val": 130,
+          "max": 200,
+          "name": "speakerType B: Temperature limit [C]",
+          "def": 100
+        },
+        {
+          "unit": 24,
+          "min": 10,
+          "id": 22,
+          "val": 800,
+          "max": 10000,
+          "name": "speakerType B: Attack time",
+          "def": 500
+        },
+        {
+          "unit": 24,
+          "min": 1000,
+          "id": 23,
+          "val": 20000,
+          "max": 100000,
+          "name": "speakerType B: Release time",
+          "def": 30000
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 24,
+          "val": 10,
+          "max": 100,
+          "name": "speakerType B: Temperature hard limit headroom [C]",
+          "def": 10
+        },
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 25,
+          "val": 1,
+          "max": 1,
+          "name": "speakerType B: Gain link",
+          "def": 0
+        },
+        {
+          "unit": 1,
+          "min": 0,
+          "id": 26,
+          "val": 0,
+          "max": 65535,
+          "name": "speakerType B: Audio channel assignment",
+          "def": 0
+        },
+        {
+          "unit": 0,
+          "min": 1,
+          "id": 27,
+          "val": 8,
+          "max": 100,
+          "name": "speakerType C: Amplifier sensitivity [V/Fs]",
+          "def": 12
+        },
+        {
+          "unit": 0,
+          "min": 1,
+          "id": 28,
+          "val": 8,
+          "max": 100,
+          "name": "speakerType C: VoiceCoil: DC resistance [Ohms]",
+          "def": 4
+        },
+        {
+          "unit": 0,
+          "min": 1,
+          "id": 29,
+          "val": 50,
+          "max": 100,
+          "name": "speakerType C: VoiceCoil: thermal resistance [C/Watt]",
+          "def": 50
+        },
+        {
+          "unit": 0,
+          "min": 1,
+          "id": 30,
+          "val": 2,
+          "max": 10000,
+          "name": "speakerType C: Voice Coil: thermal time constant [s]",
+          "def": 2
+        },
+        {
+          "unit": 0,
+          "min": 1,
+          "id": 31,
+          "val": 20,
+          "max": 100,
+          "name": "speakerType C: Magnet: thermal resistance  [C/Watt]",
+          "def": 50
+        },
+        {
+          "unit": 0,
+          "min": 1,
+          "id": 32,
+          "val": 30,
+          "max": 10000,
+          "name": "speakerType C: Magnet: thermal time constant [s]",
+          "def": 60
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 33,
+          "val": 50,
+          "max": 100,
+          "name": "speakerType C: Ambient temperature, [C]",
+          "def": 0
+        },
+        {
+          "unit": 0,
+          "min": 50,
+          "id": 34,
+          "val": 100,
+          "max": 200,
+          "name": "speakerType C: Temperature limit [C]",
+          "def": 100
+        },
+        {
+          "unit": 24,
+          "min": 10,
+          "id": 35,
+          "val": 5000,
+          "max": 10000,
+          "name": "speakerType C: Attack time",
+          "def": 500
+        },
+        {
+          "unit": 24,
+          "min": 1000,
+          "id": 36,
+          "val": 30000,
+          "max": 100000,
+          "name": "speakerType C: Release time",
+          "def": 30000
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 37,
+          "val": 10,
+          "max": 100,
+          "name": "speakerType C: Temperature hard limit headroom [C]",
+          "def": 10
+        },
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 38,
+          "val": 0,
+          "max": 1,
+          "name": "speakerType C: Gain link",
+          "def": 0
+        },
+        {
+          "unit": 1,
+          "min": 0,
+          "id": 39,
+          "val": 0,
+          "max": 65535,
+          "name": "speakerType C: Audio channel assignment",
+          "def": 0
+        },
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 40,
+          "val": 1,
+          "max": 1,
+          "name": "Gain link all audio channels",
+          "def": 0
+        }
+      ]
+    },
+    "buzk": {
+      "from": "AID4_general/Buzz",
+      "in_ch": 2,
+      "out_ch": 2,
+      "latency_samp": 720,
+      "n_params": 45,
+      "params": [
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 0,
+          "val": 0,
+          "max": 1,
+          "name": "Bypass",
+          "def": 0
+        },
+        {
+          "unit": 1,
+          "min": 0,
+          "id": 1,
+          "val": 0,
+          "max": 4,
+          "name": "max operation frequency",
+          "def": 0
+        },
+        {
+          "unit": 24,
+          "min": 2,
+          "id": 2,
+          "val": 15,
+          "max": 15,
+          "name": "Lookahead Time",
+          "def": 15
+        },
+        {
+          "unit": 13,
+          "min": -100,
+          "id": 3,
+          "val": -11.520042419433594,
+          "max": 10,
+          "name": "Threshold",
+          "def": -20
+        },
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 4,
+          "val": 0,
+          "max": 1,
+          "name": "Kill",
+          "def": 0
+        },
+        {
+          "unit": 8,
+          "min": 10,
+          "id": 5,
+          "val": 20,
+          "max": 10000,
+          "name": "Frequency",
+          "def": 20
+        },
+        {
+          "unit": 13,
+          "min": -30,
+          "id": 6,
+          "val": 0,
+          "max": 0,
+          "name": "Gain",
+          "def": 0
+        },
+        {
+          "unit": 0,
+          "min": 0.10000000149011612,
+          "id": 7,
+          "val": 1,
+          "max": 100,
+          "name": "Quality",
+          "def": 1
+        },
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 8,
+          "val": 0,
+          "max": 1,
+          "name": "Kill",
+          "def": 0
+        },
+        {
+          "unit": 8,
+          "min": 10,
+          "id": 9,
+          "val": 50,
+          "max": 10000,
+          "name": "Frequency",
+          "def": 50
+        },
+        {
+          "unit": 13,
+          "min": -30,
+          "id": 10,
+          "val": 0,
+          "max": 0,
+          "name": "Gain",
+          "def": 0
+        },
+        {
+          "unit": 0,
+          "min": 0.10000000149011612,
+          "id": 11,
+          "val": 1,
+          "max": 100,
+          "name": "Quality",
+          "def": 1
+        },
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 12,
+          "val": 1,
+          "max": 1,
+          "name": "Kill",
+          "def": 0
+        },
+        {
+          "unit": 8,
+          "min": 10,
+          "id": 13,
+          "val": 96.5654296875,
+          "max": 10000,
+          "name": "Frequency",
+          "def": 100
+        },
+        {
+          "unit": 13,
+          "min": -30,
+          "id": 14,
+          "val": -3.9859619140625,
+          "max": 0,
+          "name": "Gain",
+          "def": 0
+        },
+        {
+          "unit": 0,
+          "min": 0.10000000149011612,
+          "id": 15,
+          "val": 1,
+          "max": 100,
+          "name": "Quality",
+          "def": 1
+        },
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 16,
+          "val": 1,
+          "max": 1,
+          "name": "Kill",
+          "def": 0
+        },
+        {
+          "unit": 8,
+          "min": 10,
+          "id": 17,
+          "val": 346.9603271484375,
+          "max": 10000,
+          "name": "Frequency",
+          "def": 200
+        },
+        {
+          "unit": 13,
+          "min": -30,
+          "id": 18,
+          "val": -8.627189636230469,
+          "max": 0,
+          "name": "Gain",
+          "def": 0
+        },
+        {
+          "unit": 0,
+          "min": 0.10000000149011612,
+          "id": 19,
+          "val": 0.7957400679588318,
+          "max": 100,
+          "name": "Quality",
+          "def": 1
+        },
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 20,
+          "val": 1,
+          "max": 1,
+          "name": "Kill",
+          "def": 0
+        },
+        {
+          "unit": 8,
+          "min": 10,
+          "id": 21,
+          "val": 835.1720581054688,
+          "max": 10000,
+          "name": "Frequency",
+          "def": 500
+        },
+        {
+          "unit": 13,
+          "min": -30,
+          "id": 22,
+          "val": -16.924240112304688,
+          "max": 0,
+          "name": "Gain",
+          "def": 0
+        },
+        {
+          "unit": 0,
+          "min": 0.10000000149011612,
+          "id": 23,
+          "val": 4.262864112854004,
+          "max": 100,
+          "name": "Quality",
+          "def": 1
+        },
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 24,
+          "val": 0,
+          "max": 1,
+          "name": "Kill",
+          "def": 0
+        },
+        {
+          "unit": 8,
+          "min": 10,
+          "id": 25,
+          "val": 1223.4205322265625,
+          "max": 10000,
+          "name": "Frequency",
+          "def": 1000
+        },
+        {
+          "unit": 13,
+          "min": -30,
+          "id": 26,
+          "val": -3.2099075317382812,
+          "max": 0,
+          "name": "Gain",
+          "def": 0
+        },
+        {
+          "unit": 0,
+          "min": 0.10000000149011612,
+          "id": 27,
+          "val": 1.1791127920150757,
+          "max": 100,
+          "name": "Quality",
+          "def": 1
+        },
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 28,
+          "val": 0,
+          "max": 1,
+          "name": "Kill",
+          "def": 0
+        },
+        {
+          "unit": 8,
+          "min": 10,
+          "id": 29,
+          "val": 1976.50048828125,
+          "max": 10000,
+          "name": "Frequency",
+          "def": 2000
+        },
+        {
+          "unit": 13,
+          "min": -30,
+          "id": 30,
+          "val": -6.1893310546875,
+          "max": 0,
+          "name": "Gain",
+          "def": 0
+        },
+        {
+          "unit": 0,
+          "min": 0.10000000149011612,
+          "id": 31,
+          "val": 1,
+          "max": 100,
+          "name": "Quality",
+          "def": 1
+        },
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 32,
+          "val": 0,
+          "max": 1,
+          "name": "Kill",
+          "def": 0
+        },
+        {
+          "unit": 8,
+          "min": 10,
+          "id": 33,
+          "val": 5000,
+          "max": 10000,
+          "name": "Frequency",
+          "def": 5000
+        },
+        {
+          "unit": 13,
+          "min": -30,
+          "id": 34,
+          "val": 0,
+          "max": 0,
+          "name": "Gain",
+          "def": 0
+        },
+        {
+          "unit": 0,
+          "min": 0.10000000149011612,
+          "id": 35,
+          "val": 1,
+          "max": 100,
+          "name": "Quality",
+          "def": 1
+        },
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 36,
+          "val": 0,
+          "max": 1,
+          "name": "Kill",
+          "def": 0
+        },
+        {
+          "unit": 8,
+          "min": 10,
+          "id": 37,
+          "val": 10000,
+          "max": 10000,
+          "name": "Frequency",
+          "def": 10000
+        },
+        {
+          "unit": 13,
+          "min": -30,
+          "id": 38,
+          "val": 0,
+          "max": 0,
+          "name": "Gain",
+          "def": 0
+        },
+        {
+          "unit": 0,
+          "min": 0.10000000149011612,
+          "id": 39,
+          "val": 1,
+          "max": 100,
+          "name": "Quality",
+          "def": 1
+        },
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 40,
+          "val": 0,
+          "max": 1,
+          "name": "Kill",
+          "def": 0
+        },
+        {
+          "unit": 8,
+          "min": 10,
+          "id": 41,
+          "val": 10000,
+          "max": 10000,
+          "name": "Frequency",
+          "def": 10000
+        },
+        {
+          "unit": 13,
+          "min": -30,
+          "id": 42,
+          "val": 0,
+          "max": 0,
+          "name": "Gain",
+          "def": 0
+        },
+        {
+          "unit": 0,
+          "min": 0.10000000149011612,
+          "id": 43,
+          "val": 1,
+          "max": 100,
+          "name": "Quality",
+          "def": 1
+        },
+        {
+          "unit": 1,
+          "min": 0,
+          "id": 44,
+          "val": 0,
+          "max": 3,
+          "name": "Algorithm Version",
+          "def": 0
+        }
+      ]
+    },
+    "cdly": {
+      "from": "AID5_general/Delay",
+      "in_ch": 2,
+      "out_ch": 2,
+      "latency_samp": 6.9599997997283936,
+      "n_params": 2,
+      "params": [
+        {
+          "unit": 24,
+          "min": 0,
+          "id": 0,
+          "val": 0.10400000214576721,
+          "max": 100,
+          "name": "Desired delay in millisecond",
+          "def": 0
+        },
+        {
+          "unit": 24,
+          "min": 0,
+          "id": 1,
+          "val": 0.14499999582767487,
+          "max": 100,
+          "name": "Desired delay in millisecond",
+          "def": 0
+        }
+      ]
+    },
+    "spp3": {
+      "from": "AID8_general/SpeakerProtect",
+      "in_ch": 6,
+      "out_ch": 6,
+      "latency_samp": 0,
+      "n_params": 20,
+      "params": [
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 4,
+          "val": 50,
+          "max": 100,
+          "name": "ambient temperature",
+          "def": 50
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 5,
+          "val": 100,
+          "max": 150,
+          "name": "SafeTlim",
+          "def": 100
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 6,
+          "val": 10,
+          "max": 600,
+          "name": "SafeTlimTimeMin",
+          "def": 600
+        },
+        {
+          "unit": 0,
+          "min": -100,
+          "id": 7,
+          "val": -15,
+          "max": 0,
+          "name": "SafeTlimOffset",
+          "def": 0
+        },
+        {
+          "unit": 4,
+          "min": 9.999999747378752e-05,
+          "id": 2,
+          "val": 4.599999904632568,
+          "max": 1200,
+          "name": "thermal/power control gain attack time",
+          "def": 0.009999999776482582
+        },
+        {
+          "unit": 4,
+          "min": 9.999999747378752e-05,
+          "id": 3,
+          "val": 20,
+          "max": 1200,
+          "name": "thermal/power control gain release time",
+          "def": 1
+        },
+        {
+          "unit": 4,
+          "min": 9.999999974752427e-07,
+          "id": 9,
+          "val": 9.999999747378752e-05,
+          "max": 0.5,
+          "name": "peak attack time",
+          "def": 9.999999747378752e-05
+        },
+        {
+          "unit": 4,
+          "min": 9.999999747378752e-05,
+          "id": 10,
+          "val": 0.009999999776482582,
+          "max": 360,
+          "name": "peak decay time",
+          "def": 0.5
+        },
+        {
+          "unit": 4,
+          "min": 9.999999974752427e-07,
+          "id": 11,
+          "val": 9.999999747378752e-06,
+          "max": 360,
+          "name": "feedback integration time",
+          "def": 9.999999747378752e-06
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 8,
+          "val": 2,
+          "max": 2,
+          "name": "LookaheadDelay_ms",
+          "def": 1
+        },
+        {
+          "unit": 4,
+          "min": 0.10000000149011612,
+          "id": 14,
+          "val": 5,
+          "max": 30,
+          "name": "spk pwr averaging window time",
+          "def": 5
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 16,
+          "val": 0,
+          "max": 20,
+          "name": "measured speaker power",
+          "def": 0
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 15,
+          "val": 0,
+          "max": 20,
+          "name": "modeled speaker power",
+          "def": 0
+        },
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 0,
+          "val": 1,
+          "max": 1,
+          "name": "thermal protection enabled",
+          "def": 1
+        },
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 18,
+          "val": 0,
+          "max": 1,
+          "name": "CPMS power control enabled",
+          "def": 1
+        },
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 19,
+          "val": 0,
+          "max": 1,
+          "name": "CPMS power control closed loop",
+          "def": 0
+        },
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 1,
+          "val": 0,
+          "max": 1,
+          "name": "displacement protection enabled",
+          "def": 1
+        },
+        {
+          "unit": 13,
+          "min": -20,
+          "id": 12,
+          "val": 0,
+          "max": 3.5,
+          "name": "thermal gain",
+          "def": 0
+        },
+        {
+          "unit": 13,
+          "min": -20,
+          "id": 17,
+          "val": 0,
+          "max": 0,
+          "name": "power control gain",
+          "def": 0
+        },
+        {
+          "unit": 13,
+          "min": -12,
+          "id": 13,
+          "val": 0,
+          "max": 4,
+          "name": "displacement gain",
+          "def": -12
+        }
+      ]
+    },
+    "flow": {
+      "from": "AID13_general/AULowFlow",
+      "in_ch": 4,
+      "out_ch": 4,
+      "latency_samp": 256,
+      "n_params": 56,
+      "params": [
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 0,
+          "val": 0,
+          "max": 1,
+          "name": "Bypass",
+          "def": 0
+        },
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 1,
+          "val": 1,
+          "max": 1,
+          "name": "LinkChannelEnergies",
+          "def": 0
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 2,
+          "val": 0,
+          "max": 0,
+          "name": "Version",
+          "def": 0
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 3,
+          "val": 0,
+          "max": 0,
+          "name": "Model (Deprecated)",
+          "def": 0
+        },
+        {
+          "unit": 13,
+          "min": -100,
+          "id": 4,
+          "val": 0,
+          "max": 0,
+          "name": "SystemVolume",
+          "def": 0
+        },
+        {
+          "unit": 1,
+          "min": 3,
+          "id": 5,
+          "val": 0,
+          "max": 5,
+          "name": "Oversampling Ratio",
+          "def": 3
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 6,
+          "val": 0,
+          "max": 0,
+          "name": "GlobalSpare06",
+          "def": 0
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 7,
+          "val": 0,
+          "max": 0,
+          "name": "GlobalSpare07",
+          "def": 0
+        },
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 8,
+          "val": 1,
+          "max": 1,
+          "name": "EnableMitigationBottom",
+          "def": 1
+        },
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 9,
+          "val": 0,
+          "max": 1,
+          "name": "MuteBottom",
+          "def": 0
+        },
+        {
+          "unit": 8,
+          "min": 4000,
+          "id": 10,
+          "val": 5000.0029296875,
+          "max": 12000,
+          "name": "MaskBandMinBottom",
+          "def": 8000
+        },
+        {
+          "unit": 8,
+          "min": 8000,
+          "id": 11,
+          "val": 13999.9990234375,
+          "max": 20000,
+          "name": "MaskBandMaxBottom",
+          "def": 12500
+        },
+        {
+          "unit": 0,
+          "min": 0.0010000000474974513,
+          "id": 12,
+          "val": 0.14999999105930328,
+          "max": 2,
+          "name": "MinVelocityLimitBottom",
+          "def": 0.3499999940395355
+        },
+        {
+          "unit": 13,
+          "min": -10,
+          "id": 13,
+          "val": -3.5,
+          "max": 60,
+          "name": "MinMaskEnergyBottom",
+          "def": 20
+        },
+        {
+          "unit": 0,
+          "min": 0.0010000000474974513,
+          "id": 14,
+          "val": 0.23000001907348633,
+          "max": 2,
+          "name": "MidVelocityLimitBottom",
+          "def": 0.6000000238418579
+        },
+        {
+          "unit": 13,
+          "min": -10,
+          "id": 15,
+          "val": 16.799997329711914,
+          "max": 100,
+          "name": "MidMaskEnergyBottom",
+          "def": 40
+        },
+        {
+          "unit": 0,
+          "min": 0.0010000000474974513,
+          "id": 16,
+          "val": 0.39000001549720764,
+          "max": 2,
+          "name": "HighVelocityLimitBottom",
+          "def": 0.8500000238418579
+        },
+        {
+          "unit": 13,
+          "min": -10,
+          "id": 17,
+          "val": 28.599998474121094,
+          "max": 110,
+          "name": "HighMaskEnergyBottom",
+          "def": 60
+        },
+        {
+          "unit": 13,
+          "min": -10,
+          "id": 18,
+          "val": 35.999996185302734,
+          "max": 120,
+          "name": "MaxMaskEnergyBottom",
+          "def": 88
+        },
+        {
+          "unit": 4,
+          "min": 0,
+          "id": 19,
+          "val": 0,
+          "max": 5,
+          "name": "MaskAttackBottom",
+          "def": 0
+        },
+        {
+          "unit": 4,
+          "min": 0,
+          "id": 20,
+          "val": 0.05000000074505806,
+          "max": 5,
+          "name": "MaskReleaseBottom",
+          "def": 0.5
+        },
+        {
+          "unit": 13,
+          "min": 0,
+          "id": 21,
+          "val": 11.997693061828613,
+          "max": 24,
+          "name": "MaxAttenuationBottom",
+          "def": 24
+        },
+        {
+          "unit": 4,
+          "min": 0,
+          "id": 22,
+          "val": 0.05000000074505806,
+          "max": 5,
+          "name": "ReleaseTimeBottom",
+          "def": 0.10000000149011612
+        },
+        {
+          "unit": 8,
+          "min": 0,
+          "id": 23,
+          "val": 435.00006103515625,
+          "max": 19950,
+          "name": "MinFrequencyBottom",
+          "def": 0
+        },
+        {
+          "unit": 8,
+          "min": 50,
+          "id": 24,
+          "val": 2504.09130859375,
+          "max": 24000,
+          "name": "MaxFrequencyBottom",
+          "def": 24000
+        },
+        {
+          "unit": 13,
+          "min": 0,
+          "id": 25,
+          "val": 11.995706558227539,
+          "max": 24,
+          "name": "MidAttenuationBottom",
+          "def": 0
+        },
+        {
+          "unit": 13,
+          "min": -100,
+          "id": 26,
+          "val": -100,
+          "max": -0.009999999776482582,
+          "name": "MidLevelBottom",
+          "def": -100
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 27,
+          "val": 0,
+          "max": 0,
+          "name": "Spare19Bottom",
+          "def": 0
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 28,
+          "val": 0,
+          "max": 0,
+          "name": "Spare20Bottom",
+          "def": 0
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 29,
+          "val": 0,
+          "max": 0,
+          "name": "Spare21Bottom",
+          "def": 0
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 30,
+          "val": 0,
+          "max": 0,
+          "name": "Spare22Bottom",
+          "def": 0
+        },
+        {
+          "unit": 0,
+          "min": 0,
+          "id": 31,
+          "val": 0,
+          "max": 0,
+          "name": "Spare23Bottom",
+          "def": 0
+        },
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 32,
+          "val": 1,
+          "max": 1,
+          "name": "EnableMitigationTop",
+          "def": 1
+        },
+        {
+          "unit": 2,
+          "min": 0,
+          "id": 33,
+          "val": 0,
+          "max": 1,
+          "name": "MuteTop",
+          "def": 0
+        },
+        {
+          "unit": 8,
+          "min": 4000,
+          "id": 34,
+          "val": 5000.0029296875,
+          "max": 12000,
+          "name": "MaskBandMinTop",
+          "def": 8000
+        },
+        {
+          "unit": 8,
+          "min": 8000,
+          "id": 35,
+          "val": 14033.91796875,
+          "max": 20000,
+          "name": "MaskBandMaxTop",
+          "def": 12500
+        },
+        {
+          "unit": 0,
+          "min": 0.0010000000474974513,
+          "id": 36,
+          "val": 0.14999999105930328,
+          "max": 2,
+          "name": "MinVelocityLimitTop",
+          "def": 0.15000000596046448
+        },
+        {
+          "unit": 13,
+          "min": -10,
+          "id": 37,
+          "val": -3.5,
+          "max": 60,
+          "name": "MinMaskEnergyTop",
+          "def": 20
+        },
+        {
+          "unit": 0,
+          "min": 0.0010000000474974513,
+          "id": 38,
+          "val": 0.23000001907348633,
+          "max": 2,
+          "name": "MidVelocityLimitTop",
+          "def": 0.4000000059604645
+        },
+        {
+          "unit": 13,
+          "min": -10,
+          "id": 39,
+          "val": 16.799997329711914,
+          "max": 100,
+          "name": "MidMaskEnergyTop",
+          "def": 40
+        },
+        {
+          "unit": 0,
+          "min": 0.0010000000474974513,
+          "id": 40,
+          "val": 0.39000001549720764,
+          "max": 2,
+          "name": "HighVelocityLimitTop",
+          "def": 0.6499999761581421
+        },
+        {
+          "unit": 13,
+          "min": -10,
+          "id": 41,
+          "val": 28.599998474121094,
+          "max": 110,
+          "name": "HighMaskEnergyTop",
+          "def": 60
+        },
+        {
+          "unit": 13,
+          "min": -10,
+          "id": 42,
+          "val": 35.999996185302734,
+          "max": 120,
+          "name": "MaxMaskEnergyTop",
+          "def": 90
+        },
+        {
+          "unit": 4,
+          "min": 0,
+          "id": 43,
+          "val": 0,
+          "max": 5,
+          "name": "MaskAttackTop",
+          "def": 0
+        },
+        {
+          "unit": 4,
+          "min": 0,
+          "id": 44,
+          "val": 0.05000000074505806,
+          "max": 5,
+          "name": "MaskReleaseTop",
+          "def": 0.5
+        }
+      ]
+    },
+    "pchr": {
+      "from": "AID44_general/toMS",
+      "in_ch": 2,
+      "out_ch": 2,
+      "latency_samp": 0,
+      "n_params": 4,
+      "params": [
+        {
+          "unit": 14,
+          "min": -10,
+          "id": 0,
+          "val": 1,
+          "max": 10,
+          "name": "In 1 -> Out 1",
+          "def": 0
+        },
+        {
+          "unit": 14,
+          "min": -10,
+          "id": 1,
+          "val": 1,
+          "max": 10,
+          "name": "In 2 -> Out 1",
+          "def": 0
+        },
+        {
+          "unit": 14,
+          "min": -10,
+          "id": 2,
+          "val": 1,
+          "max": 10,
+          "name": "In 1 -> Out 2",
+          "def": 0
+        },
+        {
+          "unit": 14,
+          "min": -10,
+          "id": 3,
+          "val": -1,
+          "max": 10,
+          "name": "In 2 -> Out 2",
+          "def": 0
+        }
+      ]
+    }
+  }
+}

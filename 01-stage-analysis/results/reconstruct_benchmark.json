@@ -1,0 +1,832 @@
+{
+  "stage_isolated": {
+    "speech_v050": {
+      "01_Norm": {
+        "snr_dB": 20.61,
+        "res_dB": -20.61,
+        "oct3_mean_dB": 0.7859,
+        "oct3_max_dB": 0.9216
+      },
+      "02_VirtBass": {
+        "snr_dB": 16.02,
+        "res_dB": -16.02,
+        "oct3_mean_dB": 0.2358,
+        "oct3_max_dB": 2.2032
+      },
+      "03_Tone1": {
+        "snr_dB": 26.93,
+        "res_dB": -26.93,
+        "oct3_mean_dB": 0.191,
+        "oct3_max_dB": 0.6899
+      },
+      "04_XTC": {
+        "snr_dB": 100.04,
+        "res_dB": -100.04,
+        "oct3_mean_dB": 0.0,
+        "oct3_max_dB": 0.0
+      },
+      "05_Tone2": {
+        "snr_dB": 14.24,
+        "res_dB": -14.24,
+        "oct3_mean_dB": 0.5356,
+        "oct3_max_dB": 2.4706
+      },
+      "06_AUVolumeTaper": {
+        "snr_dB": 106.48,
+        "res_dB": -106.48,
+        "oct3_mean_dB": 0.0,
+        "oct3_max_dB": 0.0
+      },
+      "07_Comp": {
+        "snr_dB": 33.94,
+        "res_dB": -33.94,
+        "oct3_mean_dB": 0.0559,
+        "oct3_max_dB": 0.1986
+      },
+      "08_Tone3": {
+        "snr_dB": 84.19,
+        "res_dB": -84.19,
+        "oct3_mean_dB": 0.0002,
+        "oct3_max_dB": 0.0013
+      },
+      "09_ControlFreak": {
+        "snr_dB": 104.62,
+        "res_dB": -104.62,
+        "oct3_mean_dB": 0.0,
+        "oct3_max_dB": 0.0001
+      },
+      "10_LSM": {
+        "snr_dB": 113.39,
+        "res_dB": -113.39,
+        "oct3_mean_dB": 0.0,
+        "oct3_max_dB": 0.0
+      }
+    },
+    "speech_v100": {
+      "01_Norm": {
+        "snr_dB": 20.61,
+        "res_dB": -20.61,
+        "oct3_mean_dB": 0.7859,
+        "oct3_max_dB": 0.9216
+      },
+      "02_VirtBass": {
+        "snr_dB": 16.02,
+        "res_dB": -16.02,
+        "oct3_mean_dB": 0.2358,
+        "oct3_max_dB": 2.2032
+      },
+      "03_Tone1": {
+        "snr_dB": 26.93,
+        "res_dB": -26.93,
+        "oct3_mean_dB": 0.191,
+        "oct3_max_dB": 0.6899
+      },
+      "04_XTC": {
+        "snr_dB": 100.04,
+        "res_dB": -100.04,
+        "oct3_mean_dB": 0.0,
+        "oct3_max_dB": 0.0
+      },
+      "05_Tone2": {
+        "snr_dB": 16.82,
+        "res_dB": -16.82,
+        "oct3_mean_dB": 0.3872,
+        "oct3_max_dB": 1.8961
+      },
+      "06_AUVolumeTaper": {
+        "snr_dB": 343.12,
+        "res_dB": -343.12,
+        "oct3_mean_dB": 0.0,
+        "oct3_max_dB": 0.0
+      },
+      "07_Comp": {
+        "snr_dB": 17.75,
+        "res_dB": -17.75,
+        "oct3_mean_dB": 0.8076,
+        "oct3_max_dB": 1.4021
+      },
+      "08_Tone3": {
+        "snr_dB": 84.3,
+        "res_dB": -84.3,
+        "oct3_mean_dB": 0.0002,
+        "oct3_max_dB": 0.0013
+      },
+      "09_ControlFreak": {
+        "snr_dB": 50.92,
+        "res_dB": -50.92,
+        "oct3_mean_dB": 0.0013,
+        "oct3_max_dB": 0.0112
+      },
+      "10_LSM": {
+        "snr_dB": 113.37,
+        "res_dB": -113.37,
+        "oct3_mean_dB": 0.0,
+        "oct3_max_dB": 0.0
+      }
+    },
+    "music_synth_v050": {
+      "01_Norm": {
+        "snr_dB": 20.31,
+        "res_dB": -20.31,
+        "oct3_mean_dB": 0.4265,
+        "oct3_max_dB": 0.8375
+      },
+      "02_VirtBass": {
+        "snr_dB": 12.5,
+        "res_dB": -12.5,
+        "oct3_mean_dB": 0.2268,
+        "oct3_max_dB": 1.3713
+      },
+      "03_Tone1": {
+        "snr_dB": 36.44,
+        "res_dB": -36.44,
+        "oct3_mean_dB": 0.0438,
+        "oct3_max_dB": 0.2528
+      },
+      "04_XTC": {
+        "snr_dB": 99.19,
+        "res_dB": -99.19,
+        "oct3_mean_dB": 0.0,
+        "oct3_max_dB": 0.0
+      },
+      "05_Tone2": {
+        "snr_dB": 13.11,
+        "res_dB": -13.11,
+        "oct3_mean_dB": 0.3504,
+        "oct3_max_dB": 2.2016
+      },
+      "06_AUVolumeTaper": {
+        "snr_dB": 106.48,
+        "res_dB": -106.48,
+        "oct3_mean_dB": 0.0,
+        "oct3_max_dB": 0.0
+      },
+      "07_Comp": {
+        "snr_dB": 29.87,
+        "res_dB": -29.87,
+        "oct3_mean_dB": 0.1502,
+        "oct3_max_dB": 0.3589
+      },
+      "08_Tone3": {
+        "snr_dB": 83.97,
+        "res_dB": -83.97,
+        "oct3_mean_dB": 0.0003,
+        "oct3_max_dB": 0.013
+      },
+      "09_ControlFreak": {
+        "snr_dB": 77.33,
+        "res_dB": -77.33,
+        "oct3_mean_dB": 0.0001,
+        "oct3_max_dB": 0.0004
+      },
+      "10_LSM": {
+        "snr_dB": 113.13,
+        "res_dB": -113.13,
+        "oct3_mean_dB": 0.0,
+        "oct3_max_dB": 0.0
+      }
+    },
+    "music_synth_v100": {
+      "01_Norm": {
+        "snr_dB": 20.31,
+        "res_dB": -20.31,
+        "oct3_mean_dB": 0.4265,
+        "oct3_max_dB": 0.8375
+      },
+      "02_VirtBass": {
+        "snr_dB": 12.5,
+        "res_dB": -12.5,
+        "oct3_mean_dB": 0.2268,
+        "oct3_max_dB": 1.3713
+      },
+      "03_Tone1": {
+        "snr_dB": 36.44,
+        "res_dB": -36.44,
+        "oct3_mean_dB": 0.0438,
+        "oct3_max_dB": 0.2528
+      },
+      "04_XTC": {
+        "snr_dB": 99.19,
+        "res_dB": -99.19,
+        "oct3_mean_dB": 0.0,
+        "oct3_max_dB": 0.0
+      },
+      "05_Tone2": {
+        "snr_dB": 15.3,
+        "res_dB": -15.3,
+        "oct3_mean_dB": 0.3788,
+        "oct3_max_dB": 1.8976
+      },
+      "06_AUVolumeTaper": {
+        "snr_dB": 340.05,
+        "res_dB": -340.05,
+        "oct3_mean_dB": 0.0,
+        "oct3_max_dB": 0.0
+      },
+      "07_Comp": {
+        "snr_dB": 21.7,
+        "res_dB": -21.7,
+        "oct3_mean_dB": 0.5649,
+        "oct3_max_dB": 1.0223
+      },
+      "08_Tone3": {
+        "snr_dB": 83.91,
+        "res_dB": -83.91,
+        "oct3_mean_dB": 0.0003,
+        "oct3_max_dB": 0.0134
+      },
+      "09_ControlFreak": {
+        "snr_dB": 64.08,
+        "res_dB": -64.08,
+        "oct3_mean_dB": 0.001,
+        "oct3_max_dB": 0.0123
+      },
+      "10_LSM": {
+        "snr_dB": 112.67,
+        "res_dB": -112.67,
+        "oct3_mean_dB": 0.0,
+        "oct3_max_dB": 0.0
+      }
+    },
+    "system_sounds_v050": {
+      "01_Norm": {
+        "snr_dB": 16.7,
+        "res_dB": -16.7,
+        "oct3_mean_dB": 1.1109,
+        "oct3_max_dB": 2.0081
+      },
+      "02_VirtBass": {
+        "snr_dB": 24.13,
+        "res_dB": -24.13,
+        "oct3_mean_dB": 0.1606,
+        "oct3_max_dB": 1.14
+      },
+      "03_Tone1": {
+        "snr_dB": 18.6,
+        "res_dB": -18.6,
+        "oct3_mean_dB": 0.2677,
+        "oct3_max_dB": 1.437
+      },
+      "04_XTC": {
+        "snr_dB": 93.24,
+        "res_dB": -93.24,
+        "oct3_mean_dB": 0.0,
+        "oct3_max_dB": 0.0003
+      },
+      "05_Tone2": {
+        "snr_dB": 11.84,
+        "res_dB": -11.84,
+        "oct3_mean_dB": 0.7677,
+        "oct3_max_dB": 3.6425
+      },
+      "06_AUVolumeTaper": {
+        "snr_dB": 106.48,
+        "res_dB": -106.48,
+        "oct3_mean_dB": 0.0,
+        "oct3_max_dB": 0.0
+      },
+      "07_Comp": {
+        "snr_dB": 28.7,
+        "res_dB": -28.7,
+        "oct3_mean_dB": 0.2694,
+        "oct3_max_dB": 1.3589
+      },
+      "08_Tone3": {
+        "snr_dB": 84.26,
+        "res_dB": -84.26,
+        "oct3_mean_dB": 0.0108,
+        "oct3_max_dB": 0.4962
+      },
+      "09_ControlFreak": {
+        "snr_dB": 106.17,
+        "res_dB": -106.17,
+        "oct3_mean_dB": 0.0,
+        "oct3_max_dB": 0.0
+      },
+      "10_LSM": {
+        "snr_dB": 109.61,
+        "res_dB": -109.61,
+        "oct3_mean_dB": 0.0,
+        "oct3_max_dB": 0.0001
+      }
+    },
+    "system_sounds_v100": {
+      "01_Norm": {
+        "snr_dB": 16.7,
+        "res_dB": -16.7,
+        "oct3_mean_dB": 1.1109,
+        "oct3_max_dB": 2.0081
+      },
+      "02_VirtBass": {
+        "snr_dB": 24.13,
+        "res_dB": -24.13,
+        "oct3_mean_dB": 0.1606,
+        "oct3_max_dB": 1.14
+      },
+      "03_Tone1": {
+        "snr_dB": 18.6,
+        "res_dB": -18.6,
+        "oct3_mean_dB": 0.2677,
+        "oct3_max_dB": 1.437
+      },
+      "04_XTC": {
+        "snr_dB": 93.24,
+        "res_dB": -93.24,
+        "oct3_mean_dB": 0.0,
+        "oct3_max_dB": 0.0003
+      },
+      "05_Tone2": {
+        "snr_dB": 16.97,
+        "res_dB": -16.97,
+        "oct3_mean_dB": 0.6106,
+        "oct3_max_dB": 4.277
+      },
+      "06_AUVolumeTaper": {
+        "snr_dB": 335.95,
+        "res_dB": -335.95,
+        "oct3_mean_dB": 0.0,
+        "oct3_max_dB": 0.0
+      },
+      "07_Comp": {
+        "snr_dB": 20.18,
+        "res_dB": -20.18,
+        "oct3_mean_dB": 0.4694,
+        "oct3_max_dB": 2.3247
+      },
+      "08_Tone3": {
+        "snr_dB": 84.64,
+        "res_dB": -84.64,
+        "oct3_mean_dB": 0.0028,
+        "oct3_max_dB": 0.0648
+      },
+      "09_ControlFreak": {
+        "snr_dB": 37.83,
+        "res_dB": -37.83,
+        "oct3_mean_dB": 0.0536,
+        "oct3_max_dB": 0.8996
+      },
+      "10_LSM": {
+        "snr_dB": 109.19,
+        "res_dB": -109.19,
+        "oct3_mean_dB": 0.0,
+        "oct3_max_dB": 0.0
+      }
+    }
+  },
+  "end_to_end": {
+    "speech_v050": {
+      "01_Norm": {
+        "snr_dB": 20.61,
+        "res_dB": -20.61,
+        "oct3_mean_dB": 0.7859,
+        "oct3_max_dB": 0.9216
+      },
+      "02_VirtBass": {
+        "snr_dB": 16.16,
+        "res_dB": -16.16,
+        "oct3_mean_dB": 0.8149,
+        "oct3_max_dB": 1.5904
+      },
+      "03_Tone1": {
+        "snr_dB": 16.08,
+        "res_dB": -16.08,
+        "oct3_mean_dB": 0.9411,
+        "oct3_max_dB": 1.5584
+      },
+      "04_XTC": {
+        "snr_dB": 16.1,
+        "res_dB": -16.1,
+        "oct3_mean_dB": 0.9426,
+        "oct3_max_dB": 1.5793
+      },
+      "05_Tone2": {
+        "snr_dB": 11.82,
+        "res_dB": -11.82,
+        "oct3_mean_dB": 0.6615,
+        "oct3_max_dB": 1.7187
+      },
+      "06_AUVolumeTaper": {
+        "snr_dB": 11.82,
+        "res_dB": -11.82,
+        "oct3_mean_dB": 0.6615,
+        "oct3_max_dB": 1.7187
+      },
+      "07_Comp": {
+        "snr_dB": 11.68,
+        "res_dB": -11.68,
+        "oct3_mean_dB": 0.671,
+        "oct3_max_dB": 1.8004
+      },
+      "08_Tone3": {
+        "snr_dB": 11.19,
+        "res_dB": -11.19,
+        "oct3_mean_dB": 0.673,
+        "oct3_max_dB": 1.7997
+      },
+      "09_ControlFreak": {
+        "snr_dB": 11.2,
+        "res_dB": -11.2,
+        "oct3_mean_dB": 0.6727,
+        "oct3_max_dB": 1.8008
+      },
+      "10_LSM": {
+        "snr_dB": 11.1,
+        "res_dB": -11.1,
+        "oct3_mean_dB": 0.6665,
+        "oct3_max_dB": 1.8003
+      }
+    },
+    "speech_v100": {
+      "01_Norm": {
+        "snr_dB": 20.61,
+        "res_dB": -20.61,
+        "oct3_mean_dB": 0.7859,
+        "oct3_max_dB": 0.9216
+      },
+      "02_VirtBass": {
+        "snr_dB": 16.16,
+        "res_dB": -16.16,
+        "oct3_mean_dB": 0.8149,
+        "oct3_max_dB": 1.5904
+      },
+      "03_Tone1": {
+        "snr_dB": 16.08,
+        "res_dB": -16.08,
+        "oct3_mean_dB": 0.9411,
+        "oct3_max_dB": 1.5584
+      },
+      "04_XTC": {
+        "snr_dB": 16.1,
+        "res_dB": -16.1,
+        "oct3_mean_dB": 0.9426,
+        "oct3_max_dB": 1.5793
+      },
+      "05_Tone2": {
+        "snr_dB": 13.03,
+        "res_dB": -13.03,
+        "oct3_mean_dB": 0.8879,
+        "oct3_max_dB": 1.4618
+      },
+      "06_AUVolumeTaper": {
+        "snr_dB": 13.03,
+        "res_dB": -13.03,
+        "oct3_mean_dB": 0.8879,
+        "oct3_max_dB": 1.4618
+      },
+      "07_Comp": {
+        "snr_dB": 12.84,
+        "res_dB": -12.84,
+        "oct3_mean_dB": 0.4055,
+        "oct3_max_dB": 0.9142
+      },
+      "08_Tone3": {
+        "snr_dB": 12.03,
+        "res_dB": -12.03,
+        "oct3_mean_dB": 0.4026,
+        "oct3_max_dB": 0.997
+      },
+      "09_ControlFreak": {
+        "snr_dB": 12.04,
+        "res_dB": -12.04,
+        "oct3_mean_dB": 0.4031,
+        "oct3_max_dB": 0.9918
+      },
+      "10_LSM": {
+        "snr_dB": 11.91,
+        "res_dB": -11.91,
+        "oct3_mean_dB": 0.4015,
+        "oct3_max_dB": 0.9696
+      }
+    },
+    "music_synth_v050": {
+      "01_Norm": {
+        "snr_dB": 20.31,
+        "res_dB": -20.31,
+        "oct3_mean_dB": 0.4265,
+        "oct3_max_dB": 0.8375
+      },
+      "02_VirtBass": {
+        "snr_dB": 11.53,
+        "res_dB": -11.53,
+        "oct3_mean_dB": 0.5712,
+        "oct3_max_dB": 1.5833
+      },
+      "03_Tone1": {
+        "snr_dB": 9.85,
+        "res_dB": -9.85,
+        "oct3_mean_dB": 0.5612,
+        "oct3_max_dB": 1.5753
+      },
+      "04_XTC": {
+        "snr_dB": 9.93,
+        "res_dB": -9.93,
+        "oct3_mean_dB": 0.5586,
+        "oct3_max_dB": 1.5756
+      },
+      "05_Tone2": {
+        "snr_dB": 8.48,
+        "res_dB": -8.48,
+        "oct3_mean_dB": 0.7285,
+        "oct3_max_dB": 3.0223
+      },
+      "06_AUVolumeTaper": {
+        "snr_dB": 8.48,
+        "res_dB": -8.48,
+        "oct3_mean_dB": 0.7285,
+        "oct3_max_dB": 3.0223
+      },
+      "07_Comp": {
+        "snr_dB": 8.66,
+        "res_dB": -8.66,
+        "oct3_mean_dB": 0.7657,
+        "oct3_max_dB": 2.8247
+      },
+      "08_Tone3": {
+        "snr_dB": 7.76,
+        "res_dB": -7.76,
+        "oct3_mean_dB": 0.7314,
+        "oct3_max_dB": 2.8301
+      },
+      "09_ControlFreak": {
+        "snr_dB": 7.76,
+        "res_dB": -7.76,
+        "oct3_mean_dB": 0.7311,
+        "oct3_max_dB": 2.8281
+      },
+      "10_LSM": {
+        "snr_dB": 7.62,
+        "res_dB": -7.62,
+        "oct3_mean_dB": 0.7276,
+        "oct3_max_dB": 2.8279
+      }
+    },
+    "music_synth_v100": {
+      "01_Norm": {
+        "snr_dB": 20.31,
+        "res_dB": -20.31,
+        "oct3_mean_dB": 0.4265,
+        "oct3_max_dB": 0.8375
+      },
+      "02_VirtBass": {
+        "snr_dB": 11.53,
+        "res_dB": -11.53,
+        "oct3_mean_dB": 0.5712,
+        "oct3_max_dB": 1.5833
+      },
+      "03_Tone1": {
+        "snr_dB": 9.85,
+        "res_dB": -9.85,
+        "oct3_mean_dB": 0.5612,
+        "oct3_max_dB": 1.5753
+      },
+      "04_XTC": {
+        "snr_dB": 9.93,
+        "res_dB": -9.93,
+        "oct3_mean_dB": 0.5586,
+        "oct3_max_dB": 1.5756
+      },
+      "05_Tone2": {
+        "snr_dB": 9.1,
+        "res_dB": -9.1,
+        "oct3_mean_dB": 0.7828,
+        "oct3_max_dB": 2.7235
+      },
+      "06_AUVolumeTaper": {
+        "snr_dB": 9.1,
+        "res_dB": -9.1,
+        "oct3_mean_dB": 0.7828,
+        "oct3_max_dB": 2.7235
+      },
+      "07_Comp": {
+        "snr_dB": 10.26,
+        "res_dB": -10.26,
+        "oct3_mean_dB": 0.4504,
+        "oct3_max_dB": 1.6236
+      },
+      "08_Tone3": {
+        "snr_dB": 8.48,
+        "res_dB": -8.48,
+        "oct3_mean_dB": 0.4009,
+        "oct3_max_dB": 1.6272
+      },
+      "09_ControlFreak": {
+        "snr_dB": 8.48,
+        "res_dB": -8.48,
+        "oct3_mean_dB": 0.4017,
+        "oct3_max_dB": 1.6242
+      },
+      "10_LSM": {
+        "snr_dB": 8.21,
+        "res_dB": -8.21,
+        "oct3_mean_dB": 0.4096,
+        "oct3_max_dB": 1.6244
+      }
+    },
+    "system_sounds_v050": {
+      "01_Norm": {
+        "snr_dB": 16.7,
+        "res_dB": -16.7,
+        "oct3_mean_dB": 1.1109,
+        "oct3_max_dB": 2.0081
+      },
+      "02_VirtBass": {
+        "snr_dB": 16.32,
+        "res_dB": -16.32,
+        "oct3_mean_dB": 1.1317,
+        "oct3_max_dB": 2.4298
+      },
+      "03_Tone1": {
+        "snr_dB": 14.87,
+        "res_dB": -14.87,
+        "oct3_mean_dB": 1.3157,
+        "oct3_max_dB": 2.4138
+      },
+      "04_XTC": {
+        "snr_dB": 14.74,
+        "res_dB": -14.74,
+        "oct3_mean_dB": 1.3437,
+        "oct3_max_dB": 2.4368
+      },
+      "05_Tone2": {
+        "snr_dB": 11.02,
+        "res_dB": -11.02,
+        "oct3_mean_dB": 1.3965,
+        "oct3_max_dB": 3.5789
+      },
+      "06_AUVolumeTaper": {
+        "snr_dB": 11.02,
+        "res_dB": -11.02,
+        "oct3_mean_dB": 1.3965,
+        "oct3_max_dB": 3.5789
+      },
+      "07_Comp": {
+        "snr_dB": 11.2,
+        "res_dB": -11.2,
+        "oct3_mean_dB": 1.3736,
+        "oct3_max_dB": 3.0465
+      },
+      "08_Tone3": {
+        "snr_dB": 11.03,
+        "res_dB": -11.03,
+        "oct3_mean_dB": 1.2581,
+        "oct3_max_dB": 3.0474
+      },
+      "09_ControlFreak": {
+        "snr_dB": 11.04,
+        "res_dB": -11.04,
+        "oct3_mean_dB": 1.2475,
+        "oct3_max_dB": 2.9456
+      },
+      "10_LSM": {
+        "snr_dB": 11.1,
+        "res_dB": -11.1,
+        "oct3_mean_dB": 1.2598,
+        "oct3_max_dB": 2.9667
+      }
+    },
+    "system_sounds_v100": {
+      "01_Norm": {
+        "snr_dB": 16.7,
+        "res_dB": -16.7,
+        "oct3_mean_dB": 1.1109,
+        "oct3_max_dB": 2.0081
+      },
+      "02_VirtBass": {
+        "snr_dB": 16.32,
+        "res_dB": -16.32,
+        "oct3_mean_dB": 1.1317,
+        "oct3_max_dB": 2.4298
+      },
+      "03_Tone1": {
+        "snr_dB": 14.87,
+        "res_dB": -14.87,
+        "oct3_mean_dB": 1.3157,
+        "oct3_max_dB": 2.4138
+      },
+      "04_XTC": {
+        "snr_dB": 14.74,
+        "res_dB": -14.74,
+        "oct3_mean_dB": 1.3437,
+        "oct3_max_dB": 2.4368
+      },
+      "05_Tone2": {
+        "snr_dB": 13.24,
+        "res_dB": -13.24,
+        "oct3_mean_dB": 1.4263,
+        "oct3_max_dB": 5.2096
+      },
+      "06_AUVolumeTaper": {
+        "snr_dB": 13.24,
+        "res_dB": -13.24,
+        "oct3_mean_dB": 1.4263,
+        "oct3_max_dB": 5.2096
+      },
+      "07_Comp": {
+        "snr_dB": 14.58,
+        "res_dB": -14.58,
+        "oct3_mean_dB": 0.6873,
+        "oct3_max_dB": 1.4287
+      },
+      "08_Tone3": {
+        "snr_dB": 13.69,
+        "res_dB": -13.69,
+        "oct3_mean_dB": 0.7475,
+        "oct3_max_dB": 2.5059
+      },
+      "09_ControlFreak": {
+        "snr_dB": 13.72,
+        "res_dB": -13.72,
+        "oct3_mean_dB": 0.7048,
+        "oct3_max_dB": 1.3942
+      },
+      "10_LSM": {
+        "snr_dB": 13.27,
+        "res_dB": -13.27,
+        "oct3_mean_dB": 0.7036,
+        "oct3_max_dB": 1.3583
+      }
+    }
+  },
+  "aggregate": {
+    "01_Norm": {
+      "iso_mean_snr_dB": 19.21,
+      "iso_mean_oct3_dB": 0.7744,
+      "iso_worst_oct3_dB": 2.0081,
+      "e2e_mean_snr_dB": 19.21,
+      "e2e_mean_oct3_dB": 0.7744,
+      "e2e_worst_oct3_dB": 2.0081
+    },
+    "02_VirtBass": {
+      "iso_mean_snr_dB": 17.55,
+      "iso_mean_oct3_dB": 0.2077,
+      "iso_worst_oct3_dB": 2.2032,
+      "e2e_mean_snr_dB": 14.67,
+      "e2e_mean_oct3_dB": 0.8393,
+      "e2e_worst_oct3_dB": 2.4298
+    },
+    "03_Tone1": {
+      "iso_mean_snr_dB": 27.32,
+      "iso_mean_oct3_dB": 0.1675,
+      "iso_worst_oct3_dB": 1.437,
+      "e2e_mean_snr_dB": 13.6,
+      "e2e_mean_oct3_dB": 0.9393,
+      "e2e_worst_oct3_dB": 2.4138
+    },
+    "04_XTC": {
+      "iso_mean_snr_dB": 97.49,
+      "iso_mean_oct3_dB": 0.0,
+      "iso_worst_oct3_dB": 0.0003,
+      "e2e_mean_snr_dB": 13.59,
+      "e2e_mean_oct3_dB": 0.9483,
+      "e2e_worst_oct3_dB": 2.4368
+    },
+    "05_Tone2": {
+      "iso_mean_snr_dB": 14.71,
+      "iso_mean_oct3_dB": 0.505,
+      "iso_worst_oct3_dB": 4.277,
+      "e2e_mean_snr_dB": 11.12,
+      "e2e_mean_oct3_dB": 0.9806,
+      "e2e_worst_oct3_dB": 5.2096
+    },
+    "06_AUVolumeTaper": {
+      "iso_mean_snr_dB": 223.09,
+      "iso_mean_oct3_dB": 0.0,
+      "iso_worst_oct3_dB": 0.0,
+      "e2e_mean_snr_dB": 11.12,
+      "e2e_mean_oct3_dB": 0.9806,
+      "e2e_worst_oct3_dB": 5.2096
+    },
+    "07_Comp": {
+      "iso_mean_snr_dB": 25.36,
+      "iso_mean_oct3_dB": 0.3862,
+      "iso_worst_oct3_dB": 2.3247,
+      "e2e_mean_snr_dB": 11.54,
+      "e2e_mean_oct3_dB": 0.7256,
+      "e2e_worst_oct3_dB": 3.0465
+    },
+    "08_Tone3": {
+      "iso_mean_snr_dB": 84.21,
+      "iso_mean_oct3_dB": 0.0024,
+      "iso_worst_oct3_dB": 0.4962,
+      "e2e_mean_snr_dB": 10.7,
+      "e2e_mean_oct3_dB": 0.7022,
+      "e2e_worst_oct3_dB": 3.0474
+    },
+    "09_ControlFreak": {
+      "iso_mean_snr_dB": 73.49,
+      "iso_mean_oct3_dB": 0.0093,
+      "iso_worst_oct3_dB": 0.8996,
+      "e2e_mean_snr_dB": 10.71,
+      "e2e_mean_oct3_dB": 0.6935,
+      "e2e_worst_oct3_dB": 2.9456
+    },
+    "10_LSM": {
+      "iso_mean_snr_dB": 111.89,
+      "iso_mean_oct3_dB": 0.0,
+      "iso_worst_oct3_dB": 0.0001,
+      "e2e_mean_snr_dB": 10.54,
+      "e2e_mean_oct3_dB": 0.6948,
+      "e2e_worst_oct3_dB": 2.9667
+    }
+  }
+}

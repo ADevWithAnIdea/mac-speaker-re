@@ -1,0 +1,43 @@
+# Compiled binaries & build artifacts
+*.o
+*.a
+*.dylib
+*.so
+*.pyc
+__pycache__/
+target/
+01-stage-analysis/host
+02-universal-fleet-analysis/universal_host
+03-safety-analysis/safety_host
+04-safety-deep-math-and-torture/safety_host_deep
+04-safety-deep-math-and-torture/torture_macos
+
+# Raw multi-GB audio captures & generated stimuli (reproducible via scripts)
+*.f32
+*.wav
+*.mp3
+*.flac
+*.npz
+captures/
+isolated/
+probes_deep/
+stimuli/
+raw/
+f32_48k/
+parity_outputs/
+worst_artifacts/
+
+# Proprietary Apple tuning data & parameter dumps (NEVER commit)
+*.plist
+*.dspg
+*.austrip
+*.propstrip
+AID*.json
+fleet_configs/
+introspect/
+introspect*.txt
+plans/
+IODeviceTree*.txt
+
+# OS clutter
+.DS_Store

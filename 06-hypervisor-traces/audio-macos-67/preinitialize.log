@@ -1,0 +1,27 @@
+TTY> Heap limit: 0x10010398000 (128 MiB)
+m1n1 base: 0x10005ee0000
+Fetching ADT (0x00080000 bytes)...
+PREINITIALIZED_BASE 0x10005ee0000
+TTY> Starting secondary CPUs...
+TTY> Starting CPU 0 (0:0:0)...   Started.
+TTY> Starting CPU 1 (0:0:1)...   Started.
+TTY> Starting CPU 2 (0:0:2)...   Started.
+TTY> Starting CPU 3 (0:0:3)...   Started.
+TTY> Starting CPU 4 (0:0:4)...   Started.
+TTY> Starting CPU 5 (0:0:5)...   Started.
+TTY> Starting CPU 7 (0:1:1)...   Started.
+TTY> Starting CPU 8 (0:1:2)...   Started.
+TTY> Starting CPU 9 (0:1:3)...   Started.
+TTY> HV: secondary CPU 0 host MMU initialized
+TTY> HV: secondary CPU 1 host MMU initialized
+TTY> HV: secondary CPU 2 host MMU initialized
+TTY> HV: secondary CPU 3 host MMU initialized
+TTY> HV: secondary CPU 4 host MMU initialized
+TTY> HV: secondary CPU 5 host MMU initialized
+TTY> HV: secondary CPU 7 host MMU initialized
+TTY> HV: secondary CPU 8 host MMU initialized
+TTY> HV: secondary CPU 9 host MMU initialized
+TTY> HV: Initializing for 42-bit PA range
+TTY> HV: SME enabled (CPTR_EL2=3300000)
+TTY> HV: ECV enabled
+PREINITIALIZED_DONE

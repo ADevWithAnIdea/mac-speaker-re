@@ -1,0 +1,1914 @@
+{
+  "total_aids": 41,
+  "by_subtype": {
+    "lsm2": [
+      "AID37",
+      "AID42",
+      "AID44"
+    ],
+    "spp3": [
+      "AID8",
+      "AID9",
+      "AID13",
+      "AID14",
+      "AID15",
+      "AID20",
+      "AID21",
+      "AID24",
+      "AID27",
+      "AID28",
+      "AID29",
+      "AID30",
+      "AID34",
+      "AID35",
+      "AID38",
+      "AID39",
+      "AID40",
+      "AID41",
+      "AID43"
+    ],
+    "atsp": [
+      "AID3",
+      "AID4",
+      "AID5",
+      "AID6",
+      "AID7",
+      "AID10",
+      "AID12",
+      "AID18",
+      "AID19",
+      "AID22",
+      "AID23",
+      "AID25",
+      "AID26",
+      "AID31",
+      "AID32",
+      "AID33",
+      "AID36",
+      "AID47",
+      "AID48"
+    ]
+  },
+  "fleet": [
+    {
+      "aid": "AID3",
+      "displayname": "SpeakerProtect",
+      "subtype": "atsp",
+      "has_sysid": false,
+      "init_ch_ok": null,
+      "n_params": 0
+    },
+    {
+      "aid": "AID4",
+      "displayname": "SpeakerProtect",
+      "subtype": "atsp",
+      "has_sysid": false,
+      "init_ch_ok": null,
+      "n_params": 0
+    },
+    {
+      "aid": "AID5",
+      "displayname": "SpeakerProtect",
+      "subtype": "atsp",
+      "has_sysid": false,
+      "init_ch_ok": null,
+      "n_params": 0
+    },
+    {
+      "aid": "AID6",
+      "displayname": "SpeakerProtection",
+      "subtype": "atsp",
+      "has_sysid": false,
+      "init_ch_ok": null,
+      "n_params": 0
+    },
+    {
+      "aid": "AID7",
+      "displayname": "SpeakerProtect",
+      "subtype": "atsp",
+      "has_sysid": false,
+      "init_ch_ok": null,
+      "n_params": 0
+    },
+    {
+      "aid": "AID8",
+      "displayname": "SpeakerProtect",
+      "subtype": "spp3",
+      "has_sysid": false,
+      "init_ch_ok": 6,
+      "n_params": 20,
+      "latency_ms": 0.0,
+      "latency_samp": 0.0,
+      "generic": {
+        "n_params": 20,
+        "key_params": {}
+      }
+    },
+    {
+      "aid": "AID9",
+      "displayname": "SpeakerProtect",
+      "subtype": "spp3",
+      "has_sysid": false,
+      "init_ch_ok": 6,
+      "n_params": 20,
+      "latency_ms": 0.0,
+      "latency_samp": 0.0,
+      "generic": {
+        "n_params": 20,
+        "key_params": {}
+      }
+    },
+    {
+      "aid": "AID10",
+      "displayname": "SpeakerProtection",
+      "subtype": "atsp",
+      "has_sysid": false,
+      "init_ch_ok": null,
+      "n_params": 0
+    },
+    {
+      "aid": "AID12",
+      "displayname": "SpeakerProtection",
+      "subtype": "atsp",
+      "has_sysid": false,
+      "init_ch_ok": null,
+      "n_params": 0
+    },
+    {
+      "aid": "AID13",
+      "displayname": "SpeakerProtect",
+      "subtype": "spp3",
+      "has_sysid": false,
+      "init_ch_ok": 4,
+      "n_params": 20,
+      "latency_ms": 0.0,
+      "latency_samp": 0.0,
+      "generic": {
+        "n_params": 20,
+        "key_params": {}
+      }
+    },
+    {
+      "aid": "AID14",
+      "displayname": "SpeakerProtect",
+      "subtype": "spp3",
+      "has_sysid": false,
+      "init_ch_ok": 6,
+      "n_params": 20,
+      "latency_ms": 0.0,
+      "latency_samp": 0.0,
+      "generic": {
+        "n_params": 20,
+        "key_params": {}
+      }
+    },
+    {
+      "aid": "AID15",
+      "displayname": "SpeakerProtect",
+      "subtype": "spp3",
+      "has_sysid": false,
+      "init_ch_ok": 6,
+      "n_params": 20,
+      "latency_ms": 0.0,
+      "latency_samp": 0.0,
+      "generic": {
+        "n_params": 20,
+        "key_params": {}
+      }
+    },
+    {
+      "aid": "AID18",
+      "displayname": "SpeakerProtect",
+      "subtype": "atsp",
+      "has_sysid": false,
+      "init_ch_ok": null,
+      "n_params": 0
+    },
+    {
+      "aid": "AID19",
+      "displayname": "SpeakerProtect",
+      "subtype": "atsp",
+      "has_sysid": false,
+      "init_ch_ok": null,
+      "n_params": 0
+    },
+    {
+      "aid": "AID20",
+      "displayname": "SpeakerProtect",
+      "subtype": "spp3",
+      "has_sysid": false,
+      "init_ch_ok": 4,
+      "n_params": 20,
+      "latency_ms": 0.0,
+      "latency_samp": 0.0,
+      "generic": {
+        "n_params": 20,
+        "key_params": {}
+      }
+    },
+    {
+      "aid": "AID21",
+      "displayname": "SpeakerProtect",
+      "subtype": "spp3",
+      "has_sysid": false,
+      "init_ch_ok": 6,
+      "n_params": 20,
+      "latency_ms": 0.0,
+      "latency_samp": 0.0,
+      "generic": {
+        "n_params": 20,
+        "key_params": {}
+      }
+    },
+    {
+      "aid": "AID22",
+      "displayname": "SpeakerProtect",
+      "subtype": "atsp",
+      "has_sysid": false,
+      "init_ch_ok": null,
+      "n_params": 0
+    },
+    {
+      "aid": "AID23",
+      "displayname": "SpeakerProtect",
+      "subtype": "atsp",
+      "has_sysid": false,
+      "init_ch_ok": null,
+      "n_params": 0
+    },
+    {
+      "aid": "AID24",
+      "displayname": "SpeakerProtect",
+      "subtype": "spp3",
+      "has_sysid": false,
+      "init_ch_ok": 6,
+      "n_params": 20,
+      "latency_ms": 0.0,
+      "latency_samp": 0.0,
+      "generic": {
+        "n_params": 20,
+        "key_params": {}
+      }
+    },
+    {
+      "aid": "AID25",
+      "displayname": "SpeakerProtection",
+      "subtype": "atsp",
+      "has_sysid": false,
+      "init_ch_ok": null,
+      "n_params": 0
+    },
+    {
+      "aid": "AID26",
+      "displayname": "SpeakerProtection",
+      "subtype": "atsp",
+      "has_sysid": false,
+      "init_ch_ok": null,
+      "n_params": 0
+    },
+    {
+      "aid": "AID27",
+      "displayname": "SpeakerProtect",
+      "subtype": "spp3",
+      "has_sysid": false,
+      "init_ch_ok": 6,
+      "n_params": 20,
+      "latency_ms": 0.0,
+      "latency_samp": 0.0,
+      "generic": {
+        "n_params": 20,
+        "key_params": {}
+      }
+    },
+    {
+      "aid": "AID28",
+      "displayname": "SpeakerProtect",
+      "subtype": "spp3",
+      "has_sysid": false,
+      "init_ch_ok": 6,
+      "n_params": 20,
+      "latency_ms": 0.0,
+      "latency_samp": 0.0,
+      "generic": {
+        "n_params": 20,
+        "key_params": {}
+      }
+    },
+    {
+      "aid": "AID29",
+      "displayname": "SpeakerProtect",
+      "subtype": "spp3",
+      "has_sysid": false,
+      "init_ch_ok": 6,
+      "n_params": 20,
+      "latency_ms": 0.0,
+      "latency_samp": 0.0,
+      "generic": {
+        "n_params": 20,
+        "key_params": {}
+      }
+    },
+    {
+      "aid": "AID30",
+      "displayname": "SpeakerProtect",
+      "subtype": "spp3",
+      "has_sysid": false,
+      "init_ch_ok": 6,
+      "n_params": 20,
+      "latency_ms": 0.0,
+      "latency_samp": 0.0,
+      "generic": {
+        "n_params": 20,
+        "key_params": {}
+      }
+    },
+    {
+      "aid": "AID31",
+      "displayname": "SpeakerProtect",
+      "subtype": "atsp",
+      "has_sysid": false,
+      "init_ch_ok": null,
+      "n_params": 0
+    },
+    {
+      "aid": "AID32",
+      "displayname": "SpeakerProtection",
+      "subtype": "atsp",
+      "has_sysid": false,
+      "init_ch_ok": null,
+      "n_params": 0
+    },
+    {
+      "aid": "AID33",
+      "displayname": "SpeakerProtection",
+      "subtype": "atsp",
+      "has_sysid": false,
+      "init_ch_ok": null,
+      "n_params": 0
+    },
+    {
+      "aid": "AID34",
+      "displayname": "SpeakerProtect",
+      "subtype": "spp3",
+      "has_sysid": false,
+      "init_ch_ok": 6,
+      "n_params": 20,
+      "latency_ms": 0.0,
+      "latency_samp": 0.0,
+      "generic": {
+        "n_params": 20,
+        "key_params": {}
+      }
+    },
+    {
+      "aid": "AID35",
+      "displayname": "SpeakerProtect",
+      "subtype": "spp3",
+      "has_sysid": false,
+      "init_ch_ok": 6,
+      "n_params": 20,
+      "latency_ms": 0.0,
+      "latency_samp": 0.0,
+      "generic": {
+        "n_params": 20,
+        "key_params": {}
+      }
+    },
+    {
+      "aid": "AID36",
+      "displayname": "SpeakerProtection",
+      "subtype": "atsp",
+      "has_sysid": false,
+      "init_ch_ok": null,
+      "n_params": 0
+    },
+    {
+      "aid": "AID37",
+      "displayname": "LSM",
+      "subtype": "lsm2",
+      "has_sysid": true,
+      "init_ch_ok": 6,
+      "n_params": 1329,
+      "latency_ms": 0.0,
+      "latency_samp": 0.0,
+      "lsm2": {
+        "enable_cl": 1,
+        "slow_rel_ms": 100000,
+        "ctrl_peak": 1,
+        "ctrl_disp": 0,
+        "ctrl_vel": 1,
+        "ctrl_pwr": 0,
+        "ctrl_temp": 1,
+        "num_systems": 2,
+        "link_slow": 1,
+        "comp_res": 1,
+        "use_fast_pk": 0,
+        "unlink_temp": 0,
+        "pwr_hard_w": [
+          100,
+          10,
+          2.8154,
+          2.5
+        ],
+        "th_banks": {
+          "type0_hi18": {
+            "r_vc": 32.1,
+            "tau_vc": 4.7,
+            "r_mag": 20,
+            "tau_mag": 66.5,
+            "tamb": 50,
+            "alpha20": 0.0037,
+            "n_par": 1
+          },
+          "type1_hi19": {
+            "r_vc": 140,
+            "tau_vc": 1.47,
+            "r_mag": 200,
+            "tau_mag": 52,
+            "tamb": 50,
+            "alpha20": 0.00371,
+            "n_par": 1
+          },
+          "type2_hi20": {
+            "r_vc": 54.22,
+            "tau_vc": 2.79,
+            "r_mag": 53.61,
+            "tau_mag": 33.64,
+            "tamb": 20,
+            "alpha20": 0.003415,
+            "n_par": 1
+          }
+        },
+        "mech_banks": {
+          "type0_hi15": {
+            "rdc": 4.2112,
+            "bl": 0.7775,
+            "mms_g": 0.756,
+            "rms": 0.8043,
+            "kms": 8109.35,
+            "f0_hz": 521.3
+          },
+          "type1_hi16": {
+            "rdc": 3.5459,
+            "bl": 0.213,
+            "mms_g": 0.042,
+            "rms": 0.0966,
+            "kms": 8875.04,
+            "f0_hz": 2313.6
+          },
+          "type2_hi17": {
+            "rdc": 8,
+            "bl": 1,
+            "mms_g": 0.2,
+            "rms": 0.4,
+            "kms": 2500,
+            "f0_hz": 562.7
+          }
+        },
+        "channels": [
+          {
+            "ch": 0,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 11.9,
+            "rpar": 0.246,
+            "xmax_mm": 0.4,
+            "thard": 135.0,
+            "tsoft": 120.0,
+            "vlim0": 0.0456,
+            "vlim1": 0.0971,
+            "vlim2": 0.2031,
+            "bands": [
+              160.0,
+              400.0,
+              600.0,
+              900.0,
+              2000.0
+            ],
+            "max_vel_att": 11,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 5.0,
+            "bw_enum": 1,
+            "sys_num": 0
+          },
+          {
+            "ch": 1,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 11.9,
+            "rpar": 0.178,
+            "xmax_mm": 0.378,
+            "thard": 135.0,
+            "tsoft": 120.0,
+            "vlim0": 0.0456,
+            "vlim1": 0.0971,
+            "vlim2": 0.2031,
+            "bands": [
+              160.0,
+              400.0,
+              600.0,
+              900.0,
+              2000.0
+            ],
+            "max_vel_att": 11,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 5.0,
+            "bw_enum": 1,
+            "sys_num": 1
+          },
+          {
+            "ch": 2,
+            "spkr_type": 1,
+            "tuning": 1,
+            "vfs": 11.89,
+            "rpar": 0.268,
+            "xmax_mm": 0.4,
+            "thard": 135.0,
+            "tsoft": 120.0,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 12,
+            "headroom": 5.0,
+            "bw_enum": 2,
+            "sys_num": 0
+          },
+          {
+            "ch": 3,
+            "spkr_type": 1,
+            "tuning": 1,
+            "vfs": 11.9,
+            "rpar": 0.19,
+            "xmax_mm": 0.3756,
+            "thard": 135.0,
+            "tsoft": 120.0,
+            "vlim0": 0.228,
+            "vlim1": 0.32,
+            "vlim2": 0.7229,
+            "bands": [
+              70.8,
+              229.8,
+              607.8,
+              960.7,
+              1950
+            ],
+            "max_vel_att": 10,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 5.0,
+            "bw_enum": 2,
+            "sys_num": 1
+          },
+          {
+            "ch": 4,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 12.2,
+            "rpar": 0.192,
+            "xmax_mm": 0.4,
+            "thard": 105.0,
+            "tsoft": 80,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 12,
+            "headroom": 10.0,
+            "bw_enum": 2,
+            "sys_num": 2
+          },
+          {
+            "ch": 5,
+            "spkr_type": 1,
+            "tuning": 0,
+            "vfs": 12.2,
+            "rpar": 0.118,
+            "xmax_mm": 0.3842,
+            "thard": 120.0,
+            "tsoft": 80,
+            "vlim0": 0.228,
+            "vlim1": 0.32,
+            "vlim2": 0.7229,
+            "bands": [
+              66.0,
+              256.1,
+              562.9,
+              1200,
+              1950
+            ],
+            "max_vel_att": 10,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 10.0,
+            "bw_enum": 1,
+            "sys_num": 2
+          },
+          {
+            "ch": 6,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 12.2,
+            "rpar": 0.272,
+            "xmax_mm": 0.4,
+            "thard": 105.0,
+            "tsoft": 80.0,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 12,
+            "headroom": 10.03,
+            "bw_enum": 2,
+            "sys_num": 3
+          },
+          {
+            "ch": 7,
+            "spkr_type": 1,
+            "tuning": 0,
+            "vfs": 12.2,
+            "rpar": 0.08,
+            "xmax_mm": 0.38,
+            "thard": 120.0,
+            "tsoft": 80,
+            "vlim0": 0.228,
+            "vlim1": 0.32,
+            "vlim2": 0.7229,
+            "bands": [
+              67.5,
+              236.3,
+              759.4,
+              1254.9,
+              2171.4
+            ],
+            "max_vel_att": 10,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 10.01,
+            "bw_enum": 1,
+            "sys_num": 3
+          }
+        ]
+      },
+      "active_ch_inferred": 8
+    },
+    {
+      "aid": "AID38",
+      "displayname": "SpeakerProtect",
+      "subtype": "spp3",
+      "has_sysid": false,
+      "init_ch_ok": 6,
+      "n_params": 20,
+      "latency_ms": 0.0,
+      "latency_samp": 0.0,
+      "generic": {
+        "n_params": 20,
+        "key_params": {}
+      }
+    },
+    {
+      "aid": "AID39",
+      "displayname": "SpeakerProtect",
+      "subtype": "spp3",
+      "has_sysid": false,
+      "init_ch_ok": 6,
+      "n_params": 20,
+      "latency_ms": 0.0,
+      "latency_samp": 0.0,
+      "generic": {
+        "n_params": 20,
+        "key_params": {}
+      }
+    },
+    {
+      "aid": "AID40",
+      "displayname": "SpeakerProtect",
+      "subtype": "spp3",
+      "has_sysid": false,
+      "init_ch_ok": 6,
+      "n_params": 20,
+      "latency_ms": 0.0,
+      "latency_samp": 0.0,
+      "generic": {
+        "n_params": 20,
+        "key_params": {}
+      }
+    },
+    {
+      "aid": "AID41",
+      "displayname": "SpeakerProtect",
+      "subtype": "spp3",
+      "has_sysid": false,
+      "init_ch_ok": 6,
+      "n_params": 20,
+      "latency_ms": 0.0,
+      "latency_samp": 0.0,
+      "generic": {
+        "n_params": 20,
+        "key_params": {}
+      }
+    },
+    {
+      "aid": "AID42",
+      "displayname": "LSM",
+      "subtype": "lsm2",
+      "has_sysid": true,
+      "init_ch_ok": 6,
+      "n_params": 1329,
+      "latency_ms": 0.0,
+      "latency_samp": 0.0,
+      "lsm2": {
+        "enable_cl": 1,
+        "slow_rel_ms": 100000,
+        "ctrl_peak": 1,
+        "ctrl_disp": 0,
+        "ctrl_vel": 1,
+        "ctrl_pwr": 0,
+        "ctrl_temp": 1,
+        "num_systems": 2,
+        "link_slow": 1,
+        "comp_res": 1,
+        "use_fast_pk": 0,
+        "unlink_temp": 0,
+        "pwr_hard_w": [
+          100,
+          10,
+          2.8154,
+          2.5
+        ],
+        "th_banks": {
+          "type0_hi18": {
+            "r_vc": 32.1,
+            "tau_vc": 4.7,
+            "r_mag": 20,
+            "tau_mag": 66.5,
+            "tamb": 50,
+            "alpha20": 0.0037,
+            "n_par": 1
+          },
+          "type1_hi19": {
+            "r_vc": 140,
+            "tau_vc": 1.47,
+            "r_mag": 200,
+            "tau_mag": 52,
+            "tamb": 50,
+            "alpha20": 0.00371,
+            "n_par": 1
+          },
+          "type2_hi20": {
+            "r_vc": 54.22,
+            "tau_vc": 2.79,
+            "r_mag": 53.61,
+            "tau_mag": 33.64,
+            "tamb": 20,
+            "alpha20": 0.003415,
+            "n_par": 1
+          }
+        },
+        "mech_banks": {
+          "type0_hi15": {
+            "rdc": 4.2112,
+            "bl": 0.7775,
+            "mms_g": 0.756,
+            "rms": 0.8043,
+            "kms": 8109.35,
+            "f0_hz": 521.3
+          },
+          "type1_hi16": {
+            "rdc": 3.5459,
+            "bl": 0.213,
+            "mms_g": 0.042,
+            "rms": 0.0966,
+            "kms": 8875.04,
+            "f0_hz": 2313.6
+          },
+          "type2_hi17": {
+            "rdc": 8,
+            "bl": 1,
+            "mms_g": 0.2,
+            "rms": 0.4,
+            "kms": 2500,
+            "f0_hz": 562.7
+          }
+        },
+        "channels": [
+          {
+            "ch": 0,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 11.9,
+            "rpar": 0.246,
+            "xmax_mm": 0.4,
+            "thard": 135.0,
+            "tsoft": 120.0,
+            "vlim0": 0.0456,
+            "vlim1": 0.0971,
+            "vlim2": 0.2031,
+            "bands": [
+              160.0,
+              400.0,
+              600.0,
+              900.0,
+              2000.0
+            ],
+            "max_vel_att": 11,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 5.0,
+            "bw_enum": 1,
+            "sys_num": 0
+          },
+          {
+            "ch": 1,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 11.9,
+            "rpar": 0.178,
+            "xmax_mm": 0.378,
+            "thard": 135.0,
+            "tsoft": 120.0,
+            "vlim0": 0.0456,
+            "vlim1": 0.0971,
+            "vlim2": 0.2031,
+            "bands": [
+              160.0,
+              400.0,
+              600.0,
+              900.0,
+              2000.0
+            ],
+            "max_vel_att": 11,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 5.0,
+            "bw_enum": 1,
+            "sys_num": 1
+          },
+          {
+            "ch": 2,
+            "spkr_type": 1,
+            "tuning": 1,
+            "vfs": 11.89,
+            "rpar": 0.268,
+            "xmax_mm": 0.4,
+            "thard": 135.0,
+            "tsoft": 120.0,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 12,
+            "headroom": 5.0,
+            "bw_enum": 2,
+            "sys_num": 0
+          },
+          {
+            "ch": 3,
+            "spkr_type": 1,
+            "tuning": 1,
+            "vfs": 11.9,
+            "rpar": 0.19,
+            "xmax_mm": 0.3756,
+            "thard": 135.0,
+            "tsoft": 120.0,
+            "vlim0": 0.228,
+            "vlim1": 0.32,
+            "vlim2": 0.7229,
+            "bands": [
+              70.8,
+              229.8,
+              607.8,
+              960.7,
+              1950
+            ],
+            "max_vel_att": 10,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 5.0,
+            "bw_enum": 2,
+            "sys_num": 1
+          },
+          {
+            "ch": 4,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 12.2,
+            "rpar": 0.192,
+            "xmax_mm": 0.4,
+            "thard": 105.0,
+            "tsoft": 80,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 12,
+            "headroom": 10.0,
+            "bw_enum": 2,
+            "sys_num": 2
+          },
+          {
+            "ch": 5,
+            "spkr_type": 1,
+            "tuning": 0,
+            "vfs": 12.2,
+            "rpar": 0.118,
+            "xmax_mm": 0.3842,
+            "thard": 120.0,
+            "tsoft": 80,
+            "vlim0": 0.228,
+            "vlim1": 0.32,
+            "vlim2": 0.7229,
+            "bands": [
+              66.0,
+              256.1,
+              562.9,
+              1200,
+              1950
+            ],
+            "max_vel_att": 10,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 10.0,
+            "bw_enum": 1,
+            "sys_num": 2
+          },
+          {
+            "ch": 6,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 12.2,
+            "rpar": 0.272,
+            "xmax_mm": 0.4,
+            "thard": 105.0,
+            "tsoft": 80.0,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 12,
+            "headroom": 10.03,
+            "bw_enum": 2,
+            "sys_num": 3
+          },
+          {
+            "ch": 7,
+            "spkr_type": 1,
+            "tuning": 0,
+            "vfs": 12.2,
+            "rpar": 0.08,
+            "xmax_mm": 0.38,
+            "thard": 120.0,
+            "tsoft": 80,
+            "vlim0": 0.228,
+            "vlim1": 0.32,
+            "vlim2": 0.7229,
+            "bands": [
+              67.5,
+              236.3,
+              759.4,
+              1254.9,
+              2171.4
+            ],
+            "max_vel_att": 10,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 10.01,
+            "bw_enum": 1,
+            "sys_num": 3
+          }
+        ]
+      },
+      "active_ch_inferred": 8
+    },
+    {
+      "aid": "AID43",
+      "displayname": "SpeakerProtect",
+      "subtype": "spp3",
+      "has_sysid": false,
+      "init_ch_ok": 6,
+      "n_params": 20,
+      "latency_ms": 0.0,
+      "latency_samp": 0.0,
+      "generic": {
+        "n_params": 20,
+        "key_params": {}
+      }
+    },
+    {
+      "aid": "AID44",
+      "displayname": "LSM",
+      "subtype": "lsm2",
+      "has_sysid": false,
+      "init_ch_ok": 6,
+      "n_params": 1329,
+      "latency_ms": 0.0,
+      "latency_samp": 0.0,
+      "lsm2": {
+        "enable_cl": 0,
+        "slow_rel_ms": 20000,
+        "ctrl_peak": 1,
+        "ctrl_disp": 1,
+        "ctrl_vel": 1,
+        "ctrl_pwr": 1,
+        "ctrl_temp": 1,
+        "num_systems": 0,
+        "link_slow": 1,
+        "comp_res": 0,
+        "use_fast_pk": 0,
+        "unlink_temp": 0,
+        "pwr_hard_w": [
+          100,
+          10,
+          2.8154,
+          2.5
+        ],
+        "th_banks": {
+          "type0_hi18": {
+            "r_vc": 38,
+            "tau_vc": 3.3,
+            "r_mag": 26,
+            "tau_mag": 100,
+            "tamb": 50,
+            "alpha20": 0.003415,
+            "n_par": 1
+          },
+          "type1_hi19": {
+            "r_vc": 54.22,
+            "tau_vc": 2.79,
+            "r_mag": 53.61,
+            "tau_mag": 33.64,
+            "tamb": 20,
+            "alpha20": 0.003415,
+            "n_par": 1
+          },
+          "type2_hi20": {
+            "r_vc": 54.22,
+            "tau_vc": 2.79,
+            "r_mag": 53.61,
+            "tau_mag": 33.64,
+            "tamb": 20,
+            "alpha20": 0.003415,
+            "n_par": 1
+          }
+        },
+        "mech_banks": {
+          "type0_hi15": {
+            "rdc": 4.2,
+            "bl": 0.74,
+            "mms_g": 0.16,
+            "rms": 0.14,
+            "kms": 1720,
+            "f0_hz": 521.8
+          },
+          "type1_hi16": {
+            "rdc": 8,
+            "bl": 1,
+            "mms_g": 0.2,
+            "rms": 0.4,
+            "kms": 2500,
+            "f0_hz": 562.7
+          },
+          "type2_hi17": {
+            "rdc": 8,
+            "bl": 1,
+            "mms_g": 0.2,
+            "rms": 0.4,
+            "kms": 2500,
+            "f0_hz": 562.7
+          }
+        },
+        "channels": [
+          {
+            "ch": 0,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 7.3,
+            "rpar": 0.1,
+            "xmax_mm": 0.565,
+            "thard": 135,
+            "tsoft": 120,
+            "vlim0": 0.6001,
+            "vlim1": 0.7021,
+            "vlim2": 1.0975,
+            "bands": [
+              62.2,
+              292.8,
+              650.0,
+              1634.0,
+              4953.2
+            ],
+            "max_vel_att": 20,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 5,
+            "bw_enum": 0,
+            "sys_num": 0
+          },
+          {
+            "ch": 1,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 7.33,
+            "rpar": 0.1,
+            "xmax_mm": 0.565,
+            "thard": 135,
+            "tsoft": 120.0,
+            "vlim0": 0.6001,
+            "vlim1": 0.7021,
+            "vlim2": 1.0975,
+            "bands": [
+              62.2,
+              292.8,
+              650.0,
+              1600,
+              5000.0
+            ],
+            "max_vel_att": 20,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 5.0,
+            "bw_enum": 0,
+            "sys_num": 0
+          },
+          {
+            "ch": 2,
+            "spkr_type": 0,
+            "tuning": 1,
+            "vfs": 9,
+            "rpar": 0.1,
+            "xmax_mm": 0.4,
+            "thard": 140,
+            "tsoft": 100,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 36,
+            "headroom": 10,
+            "bw_enum": 0,
+            "sys_num": 0
+          },
+          {
+            "ch": 3,
+            "spkr_type": 0,
+            "tuning": 1,
+            "vfs": 9,
+            "rpar": 0.1,
+            "xmax_mm": 0.4,
+            "thard": 140,
+            "tsoft": 100,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 36,
+            "headroom": 10,
+            "bw_enum": 0,
+            "sys_num": 0
+          },
+          {
+            "ch": 4,
+            "spkr_type": 0,
+            "tuning": 1,
+            "vfs": 9,
+            "rpar": 0.1,
+            "xmax_mm": 0.4,
+            "thard": 140,
+            "tsoft": 100,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 36,
+            "headroom": 10,
+            "bw_enum": 0,
+            "sys_num": 0
+          },
+          {
+            "ch": 5,
+            "spkr_type": 0,
+            "tuning": 1,
+            "vfs": 9,
+            "rpar": 0.1,
+            "xmax_mm": 0.4,
+            "thard": 140,
+            "tsoft": 100,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 36,
+            "headroom": 10,
+            "bw_enum": 0,
+            "sys_num": 0
+          },
+          {
+            "ch": 6,
+            "spkr_type": 0,
+            "tuning": 1,
+            "vfs": 9,
+            "rpar": 0.1,
+            "xmax_mm": 0.4,
+            "thard": 140,
+            "tsoft": 100,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 36,
+            "headroom": 10,
+            "bw_enum": 0,
+            "sys_num": 0
+          },
+          {
+            "ch": 7,
+            "spkr_type": 0,
+            "tuning": 1,
+            "vfs": 9,
+            "rpar": 0.1,
+            "xmax_mm": 0.4,
+            "thard": 140,
+            "tsoft": 100,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 36,
+            "headroom": 10,
+            "bw_enum": 0,
+            "sys_num": 0
+          }
+        ]
+      },
+      "active_ch_inferred": 2
+    },
+    {
+      "aid": "AID47",
+      "displayname": "SpeakerProtection",
+      "subtype": "atsp",
+      "has_sysid": false,
+      "init_ch_ok": null,
+      "n_params": 0
+    },
+    {
+      "aid": "AID48",
+      "displayname": "SpeakerProtection",
+      "subtype": "atsp",
+      "has_sysid": false,
+      "init_ch_ok": null,
+      "n_params": 0
+    }
+  ],
+  "deep_probes": {
+    "AID42_lsm2_6ch": {
+      "aid": "AID42",
+      "subtype": "lsm2",
+      "nch": 6,
+      "bus_probe": "[BUS_PROBE] PROT (pre-init): in_buses=1 out_buses=1 latency=0.000000s (0.0 samp) tail=0.000000s\n  in[0]: st=0 sr=44100.0 ch=2 flags=0x29 bits=32\n  out[0]: st=0 sr=44100.0 ch=2 flags=0x29 bits=32\n  prop 6630: st=0 size=2208 writable=1\n[BUS_PROBE] LSM (post-init): in_buses=1 out_buses=1 latency=0.007333s (352.0 samp) tail=0.007333s\n  in[0]: st=0 sr=48000.0 ch=6 flags=0x29 bits=32\n  out[0]: st=0 sr=48000.0 ch=6 flags=0x29 bits=32\n  prop 6630: st=0 size=2208 writable=1\n[BUS_PROBE] SysID (pre-init): in_buses=1 out_buses=1 latency=0.000000s (0.0 samp) tail=0.000000s\n  in[0]: st=0 sr=44100.0 ch=2 flags=0x29 bits=32\n  out[0]: st=0 sr=44100.0 ch=2 flags=0x29 bits=32\n  prop 6630: st=0 size=2208 writable=0\n[PROP_RELAY] AudioUnitAddPropertyListener(SysID, 6630) st=0\n[BUS_PROBE] SysID (post-init): in_buses=1 out_buses=1 latency=0.000000s (0.0 samp) tail=0.001000s\n  in[0]: st=0 sr=48000.0 ch=12 flags=0x29 bits=32\n  out[0]: st=0 sr=48000.0 ch=12 flags=0x29 bits=32\n  prop 6630: st=0 size=2208 writable=0",
+      "n_params": 1329,
+      "summary": {
+        "enable_cl": 1,
+        "slow_rel_ms": 100000,
+        "ctrl_peak": 1,
+        "ctrl_disp": 0,
+        "ctrl_vel": 1,
+        "ctrl_pwr": 0,
+        "ctrl_temp": 1,
+        "num_systems": 2,
+        "link_slow": 1,
+        "comp_res": 1,
+        "use_fast_pk": 0,
+        "unlink_temp": 0,
+        "pwr_hard_w": [
+          100,
+          10,
+          2.8154,
+          2.5
+        ],
+        "th_banks": {
+          "type0_hi18": {
+            "r_vc": 32.1,
+            "tau_vc": 4.7,
+            "r_mag": 20,
+            "tau_mag": 66.5,
+            "tamb": 50,
+            "alpha20": 0.0037,
+            "n_par": 1
+          },
+          "type1_hi19": {
+            "r_vc": 140,
+            "tau_vc": 1.47,
+            "r_mag": 200,
+            "tau_mag": 52,
+            "tamb": 50,
+            "alpha20": 0.00371,
+            "n_par": 1
+          },
+          "type2_hi20": {
+            "r_vc": 54.22,
+            "tau_vc": 2.79,
+            "r_mag": 53.61,
+            "tau_mag": 33.64,
+            "tamb": 20,
+            "alpha20": 0.003415,
+            "n_par": 1
+          }
+        },
+        "mech_banks": {
+          "type0_hi15": {
+            "rdc": 4.2112,
+            "bl": 0.7775,
+            "mms_g": 0.756,
+            "rms": 0.8043,
+            "kms": 8109.35,
+            "f0_hz": 521.3
+          },
+          "type1_hi16": {
+            "rdc": 3.5459,
+            "bl": 0.213,
+            "mms_g": 0.042,
+            "rms": 0.0966,
+            "kms": 8875.04,
+            "f0_hz": 2313.6
+          },
+          "type2_hi17": {
+            "rdc": 8,
+            "bl": 1,
+            "mms_g": 0.2,
+            "rms": 0.4,
+            "kms": 2500,
+            "f0_hz": 562.7
+          }
+        },
+        "channels": [
+          {
+            "ch": 0,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 11.9,
+            "rpar": 0.246,
+            "xmax_mm": 0.4,
+            "thard": 135.0,
+            "tsoft": 120.0,
+            "vlim0": 0.0456,
+            "vlim1": 0.0971,
+            "vlim2": 0.2031,
+            "bands": [
+              160.0,
+              400.0,
+              600.0,
+              900.0,
+              2000.0
+            ],
+            "max_vel_att": 11,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 5.0,
+            "bw_enum": 1,
+            "sys_num": 0
+          },
+          {
+            "ch": 1,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 11.9,
+            "rpar": 0.178,
+            "xmax_mm": 0.378,
+            "thard": 135.0,
+            "tsoft": 120.0,
+            "vlim0": 0.0456,
+            "vlim1": 0.0971,
+            "vlim2": 0.2031,
+            "bands": [
+              160.0,
+              400.0,
+              600.0,
+              900.0,
+              2000.0
+            ],
+            "max_vel_att": 11,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 5.0,
+            "bw_enum": 1,
+            "sys_num": 1
+          },
+          {
+            "ch": 2,
+            "spkr_type": 1,
+            "tuning": 1,
+            "vfs": 11.89,
+            "rpar": 0.268,
+            "xmax_mm": 0.4,
+            "thard": 135.0,
+            "tsoft": 120.0,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 12,
+            "headroom": 5.0,
+            "bw_enum": 2,
+            "sys_num": 0
+          },
+          {
+            "ch": 3,
+            "spkr_type": 1,
+            "tuning": 1,
+            "vfs": 11.9,
+            "rpar": 0.19,
+            "xmax_mm": 0.3756,
+            "thard": 135.0,
+            "tsoft": 120.0,
+            "vlim0": 0.228,
+            "vlim1": 0.32,
+            "vlim2": 0.7229,
+            "bands": [
+              70.8,
+              229.8,
+              607.8,
+              960.7,
+              1950
+            ],
+            "max_vel_att": 10,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 5.0,
+            "bw_enum": 2,
+            "sys_num": 1
+          },
+          {
+            "ch": 4,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 12.2,
+            "rpar": 0.192,
+            "xmax_mm": 0.4,
+            "thard": 105.0,
+            "tsoft": 80,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 12,
+            "headroom": 10.0,
+            "bw_enum": 2,
+            "sys_num": 2
+          },
+          {
+            "ch": 5,
+            "spkr_type": 1,
+            "tuning": 0,
+            "vfs": 12.2,
+            "rpar": 0.118,
+            "xmax_mm": 0.3842,
+            "thard": 120.0,
+            "tsoft": 80,
+            "vlim0": 0.228,
+            "vlim1": 0.32,
+            "vlim2": 0.7229,
+            "bands": [
+              66.0,
+              256.1,
+              562.9,
+              1200,
+              1950
+            ],
+            "max_vel_att": 10,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 10.0,
+            "bw_enum": 1,
+            "sys_num": 2
+          },
+          {
+            "ch": 6,
+            "spkr_type": 0,
+            "tuning": 0,
+            "vfs": 12.2,
+            "rpar": 0.272,
+            "xmax_mm": 0.4,
+            "thard": 105.0,
+            "tsoft": 80.0,
+            "vlim0": 0.2,
+            "vlim1": 0.25,
+            "vlim2": 0.35,
+            "bands": [
+              150,
+              450,
+              750,
+              1200,
+              1950
+            ],
+            "max_vel_att": 36,
+            "ign_lo": 0,
+            "ign_hi": 0,
+            "max_temp_att": 12,
+            "headroom": 10.03,
+            "bw_enum": 2,
+            "sys_num": 3
+          },
+          {
+            "ch": 7,
+            "spkr_type": 1,
+            "tuning": 0,
+            "vfs": 12.2,
+            "rpar": 0.08,
+            "xmax_mm": 0.38,
+            "thard": 120.0,
+            "tsoft": 80,
+            "vlim0": 0.228,
+            "vlim1": 0.32,
+            "vlim2": 0.7229,
+            "bands": [
+              67.5,
+              236.3,
+              759.4,
+              1254.9,
+              2171.4
+            ],
+            "max_vel_att": 10,
+            "ign_lo": 1,
+            "ign_hi": 1,
+            "max_temp_att": 12,
+            "headroom": 10.01,
+            "bw_enum": 1,
+            "sys_num": 3
+          }
+        ]
+      },
+      "thermal_tests": {
+        "drv_ch0_link1": {
+          "onset_s": 0.128,
+          "end_gains_db": [
+            -2.04,
+            -0.08,
+            -0.08,
+            -0.08,
+            -0.08,
+            -0.08
+          ]
+        },
+        "drv_ch0_link0": {
+          "onset_s": 0.128,
+          "end_gains_db": [
+            -2.04,
+            -0.08,
+            -0.08,
+            -0.08,
+            -0.08,
+            -0.08
+          ]
+        },
+        "drv_ch2_link0": {
+          "onset_s": 1.237,
+          "end_gains_db": [
+            -0.08,
+            -0.08,
+            -2.09,
+            -0.08,
+            -0.08,
+            -0.08
+          ]
+        },
+        "drv_ch4_link0": {
+          "onset_s": 0.128,
+          "end_gains_db": [
+            -0.08,
+            -0.08,
+            -0.08,
+            -0.08,
+            -2.04,
+            -0.08
+          ]
+        }
+      },
+      "vel_ch0_521Hz_gains_db": [
+        -12.871,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "AID35_spp3_6ch": {
+      "aid": "AID35",
+      "subtype": "spp3",
+      "nch": 6,
+      "bus_probe": "[BUS_PROBE] PROT (pre-init): in_buses=2 out_buses=1 latency=0.000000s (0.0 samp) tail=0.000000s\n  in[0]: st=0 sr=44100.0 ch=1 flags=0x29 bits=32\n  in[1]: st=0 sr=44100.0 ch=2 flags=0x9 bits=32\n  out[0]: st=0 sr=44100.0 ch=1 flags=0x29 bits=32\n  prop 6630: st=-10879 size=0 writable=0\n[BUS_PROBE] LSM (post-init): in_buses=2 out_buses=1 latency=0.000000s (0.0 samp) tail=0.000000s\n  in[0]: st=0 sr=48000.0 ch=6 flags=0x29 bits=32\n  in[1]: st=0 sr=48000.0 ch=12 flags=0x9 bits=32\n  out[0]: st=0 sr=48000.0 ch=6 flags=0x29 bits=32\n  prop 6630: st=-10879 size=0 writable=0",
+      "n_params": 20,
+      "sample_params": [
+        {
+          "id": 4,
+          "name": "ambient temperature",
+          "val": 50
+        },
+        {
+          "id": 5,
+          "name": "SafeTlim",
+          "val": 100
+        },
+        {
+          "id": 6,
+          "name": "SafeTlimTimeMin",
+          "val": 10
+        },
+        {
+          "id": 7,
+          "name": "SafeTlimOffset",
+          "val": -15
+        },
+        {
+          "id": 2,
+          "name": "thermal/power control gain attack time",
+          "val": 4.6
+        },
+        {
+          "id": 3,
+          "name": "thermal/power control gain release time",
+          "val": 20
+        },
+        {
+          "id": 9,
+          "name": "peak attack time",
+          "val": 0.0001
+        },
+        {
+          "id": 10,
+          "name": "peak decay time",
+          "val": 0.01
+        },
+        {
+          "id": 11,
+          "name": "feedback integration time",
+          "val": 1e-05
+        },
+        {
+          "id": 8,
+          "name": "LookaheadDelay_ms",
+          "val": 2
+        },
+        {
+          "id": 14,
+          "name": "spk pwr averaging window time",
+          "val": 5
+        },
+        {
+          "id": 16,
+          "name": "measured speaker power",
+          "val": 0
+        },
+        {
+          "id": 15,
+          "name": "modeled speaker power",
+          "val": 0
+        },
+        {
+          "id": 0,
+          "name": "thermal protection enabled",
+          "val": 1
+        },
+        {
+          "id": 18,
+          "name": "CPMS power control enabled",
+          "val": 0
+        },
+        {
+          "id": 19,
+          "name": "CPMS power control closed loop",
+          "val": 0
+        },
+        {
+          "id": 1,
+          "name": "displacement protection enabled",
+          "val": 0
+        },
+        {
+          "id": 12,
+          "name": "thermal gain",
+          "val": 0
+        },
+        {
+          "id": 17,
+          "name": "power control gain",
+          "val": 0
+        },
+        {
+          "id": 13,
+          "name": "displacement gain",
+          "val": 0
+        }
+      ],
+      "probe_100Hz_0p9": {
+        "g_early": [
+          -0.16,
+          -0.16,
+          -0.16,
+          -0.16,
+          0.0,
+          0.0
+        ],
+        "g_15s": [
+          -8.16,
+          -8.16,
+          -8.16,
+          -8.16,
+          0.0,
+          0.0
+        ]
+      },
+      "probe_500Hz_0p7": {
+        "g_early": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "g_15s": [
+          -5.82,
+          -5.82,
+          -5.82,
+          -5.82,
+          0.0,
+          0.0
+        ]
+      },
+      "probe_1kHz_0p7": {
+        "g_early": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "g_15s": [
+          -5.82,
+          -5.82,
+          -5.82,
+          -5.82,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "AID36_atsp_2ch": {
+      "aid": "AID36",
+      "subtype": "atsp",
+      "nch": 2,
+      "bus_probe": "",
+      "n_params": 0,
+      "sample_params": [],
+      "probe_100Hz_0p9_err": "*** Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: 'data parameter is nil'\n*** First throw call stack:\n(\n\t0   CoreFoundation                      0x000000018b4657b0 __",
+      "probe_500Hz_0p7_err": "*** Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: 'data parameter is nil'\n*** First throw call stack:\n(\n\t0   CoreFoundation                      0x000000018b4657b0 __",
+      "probe_1kHz_0p7_err": "*** Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: 'data parameter is nil'\n*** First throw call stack:\n(\n\t0   CoreFoundation                      0x000000018b4657b0 __"
+    }
+  }
+}

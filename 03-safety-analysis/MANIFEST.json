@@ -1,0 +1,831 @@
+{
+  "generated_utc": "2026-12-01T12:01:56Z",
+  "scope": "Clean-room black-box characterization of macOS AULoudspeakerManagerV2 (lsm2) and AULoudspeakerSystemID (lsid) on AID37 and AID44, plus side-by-side comparison vs beatdropd SafetyEngine.",
+  "clean_room_attestation": "100% black-box AudioUnitRender I/O + public AudioUnit parameter/property metadata + Apple tuning plist data files + open-source beatdropd Rust binary. Zero Apple binary disassembly, decompilation, or symbol/string inspection.",
+  "reproduction_commands": [
+    "clang -O2 -Wall -Wextra -fobjc-arc -framework AudioToolbox -framework Foundation -framework CoreFoundation /Users/user/gravity/audio_investigation/safety_analysis/safety_host.m -o /Users/user/gravity/audio_investigation/safety_analysis/safety_host",
+    "/Users/user/gravity/audio_investigation/safety_analysis/safety_host -a AID37 -B -Y -I /Users/user/gravity/audio_investigation/safety_analysis/results/aid37_lsm_params.json -J /Users/user/gravity/audio_investigation/safety_analysis/results/aid37_sysid_params.json",
+    "/Users/user/gravity/audio_investigation/safety_analysis/safety_host -a AID44 -B -I /Users/user/gravity/audio_investigation/safety_analysis/results/aid44_lsm_params.json",
+    "/Users/user/gravity/bootloader-exclaves-neo/.venv/bin/python3 /Users/user/gravity/audio_investigation/safety_analysis/probes/00_inspect_tunings.py",
+    "/Users/user/gravity/bootloader-exclaves-neo/.venv/bin/python3 /Users/user/gravity/audio_investigation/safety_analysis/probes/01_open_loop_thermal.py",
+    "/Users/user/gravity/bootloader-exclaves-neo/.venv/bin/python3 /Users/user/gravity/audio_investigation/safety_analysis/probes/01b_fit_exact_thermal_law.py",
+    "/Users/user/gravity/bootloader-exclaves-neo/.venv/bin/python3 /Users/user/gravity/audio_investigation/safety_analysis/probes/02_mechanical_and_power.py",
+    "/Users/user/gravity/bootloader-exclaves-neo/.venv/bin/python3 /Users/user/gravity/audio_investigation/safety_analysis/probes/02b_exact_release_and_masking.py",
+    "/Users/user/gravity/bootloader-exclaves-neo/.venv/bin/python3 /Users/user/gravity/audio_investigation/safety_analysis/probes/04_closed_loop_vi.py",
+    "/Users/user/gravity/bootloader-exclaves-neo/.venv/bin/python3 /Users/user/gravity/audio_investigation/safety_analysis/probes/05_benchmark_lsm_vs_beatdropd.py",
+    "/Users/user/gravity/bootloader-exclaves-neo/.venv/bin/python3 /Users/user/gravity/audio_investigation/safety_analysis/probes/05b_thermal_stress_compare.py"
+  ],
+  "file_count": 135,
+  "files": [
+    {
+      "path": "SAFETY_ANALYSIS.md",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/SAFETY_ANALYSIS.md",
+      "bytes": 23897,
+      "sha256": "6c59a31f842f01c08396c1608331daf6df923ae2f28abef2301d936a49cf3b4e"
+    },
+    {
+      "path": "make_safety_manifest.py",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/make_safety_manifest.py",
+      "bytes": 7589,
+      "sha256": "5925c78e091a780fdf0e86de87bf6ec00058c29268b364c113218221d8091953"
+    },
+    {
+      "path": "safety_host",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/safety_host",
+      "bytes": 71432,
+      "sha256": "60dd7646c223c06af466e95c97db1b668cce6985660d9fa2dd4ab27175fef650"
+    },
+    {
+      "path": "safety_host.m",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/safety_host.m",
+      "bytes": 29247,
+      "sha256": "d1e764451721ce2eabc92a08b62d50cdc4d18718a73edadb2803bee51d8c578b"
+    },
+    {
+      "path": "captures/01_aid37_t_-12dB.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_aid37_t_-12dB.csv",
+      "bytes": 199752,
+      "sha256": "fead313e53165f64f14af720565376d565351b97e01415f89589ac919565de3d"
+    },
+    {
+      "path": "captures/01_aid37_t_-18dB.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_aid37_t_-18dB.csv",
+      "bytes": 203541,
+      "sha256": "ab4d438f483b1965fc9ea4a1178fb6b2b6991386904d80935a46b28a86ac4ea8"
+    },
+    {
+      "path": "captures/01_aid37_t_-6dB.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_aid37_t_-6dB.csv",
+      "bytes": 202855,
+      "sha256": "c77adea3488dac86625049011470fae7f6c7140c0e9bc3c4f203918958055626"
+    },
+    {
+      "path": "captures/01_aid37_t_0dB.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_aid37_t_0dB.csv",
+      "bytes": 200080,
+      "sha256": "dceaa5f61b31d9d9f3c57545e132f3638a4bb8a6d5a9e0db7c0b8492423a4cec"
+    },
+    {
+      "path": "captures/01_aid37_w_-12dB.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_aid37_w_-12dB.csv",
+      "bytes": 199603,
+      "sha256": "0aadded6f94f4e64d115a476785b9029ab42059b5947c1fef43d79c5358e8bef"
+    },
+    {
+      "path": "captures/01_aid37_w_-18dB.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_aid37_w_-18dB.csv",
+      "bytes": 205407,
+      "sha256": "5b228262834399af2ef46f3397547ad9fd2378cb1e01b48c5ba2f296a8a2aba5"
+    },
+    {
+      "path": "captures/01_aid37_w_-6dB.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_aid37_w_-6dB.csv",
+      "bytes": 199898,
+      "sha256": "316da56c9154b2f7b571a0849574e3cd77bbc52df14b8046a95f77923a3966b2"
+    },
+    {
+      "path": "captures/01_aid37_w_0dB.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_aid37_w_0dB.csv",
+      "bytes": 200741,
+      "sha256": "6111369713f5d58317e04479d8a3e5e82d1378d896462c7bab6ab2ddccafc763"
+    },
+    {
+      "path": "captures/01_aid44_-12dB.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_aid44_-12dB.csv",
+      "bytes": 150857,
+      "sha256": "3702f2c821586e936ea9b5de23d1f6cb494c79505ce5478e4850a1473325d237"
+    },
+    {
+      "path": "captures/01_aid44_-18dB.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_aid44_-18dB.csv",
+      "bytes": 154314,
+      "sha256": "42ae01a725fe2584ab14b3bbc218fdfbbb8bd2f3d5609c1a37b8928fc1de3755"
+    },
+    {
+      "path": "captures/01_aid44_-6dB.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_aid44_-6dB.csv",
+      "bytes": 146910,
+      "sha256": "62644350423127337d3eb6de74e1b0177cfaf00b40f7797d93c7e52d492af771"
+    },
+    {
+      "path": "captures/01_aid44_0dB.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_aid44_0dB.csv",
+      "bytes": 148513,
+      "sha256": "2018e1a559d8fdedd16294739f76dd44cbbc571422f5900fe553b66ec95686a9"
+    },
+    {
+      "path": "captures/01_fdep_AID37_100Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_fdep_AID37_100Hz.csv",
+      "bytes": 54190,
+      "sha256": "7ab86f7b7fa0e164d93d76daedcb932b1bae7aeb71ddd438880bb390d27c0b21"
+    },
+    {
+      "path": "captures/01_fdep_AID37_2000Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_fdep_AID37_2000Hz.csv",
+      "bytes": 54309,
+      "sha256": "25ea343014bad1ff1b6d55dcec391ea7935ccdbf29438a300ec0478cd1c970bd"
+    },
+    {
+      "path": "captures/01_fdep_AID37_521Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_fdep_AID37_521Hz.csv",
+      "bytes": 54112,
+      "sha256": "38ba03810683d32f7b09f3bf3850d8e86a824b966cc2153770eb60878a9f3f53"
+    },
+    {
+      "path": "captures/01_fdep_AID44_100Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_fdep_AID44_100Hz.csv",
+      "bytes": 40998,
+      "sha256": "f5ec995dfd667130d5820fec47a059a144207d8db9ff00fbbf20758011796bbb"
+    },
+    {
+      "path": "captures/01_fdep_AID44_2000Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_fdep_AID44_2000Hz.csv",
+      "bytes": 41046,
+      "sha256": "818f9e5197546c872f12e48a442fa9076dc5254d32f02a1e1f8ddde18cbc630d"
+    },
+    {
+      "path": "captures/01_fdep_AID44_522Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_fdep_AID44_522Hz.csv",
+      "bytes": 41005,
+      "sha256": "80e7760ceb1438194ff87af6bf2baf682e20711fc278d477e4569d2db4b12ad2"
+    },
+    {
+      "path": "captures/01_link_Link0_Unlink0.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_link_Link0_Unlink0.csv",
+      "bytes": 72752,
+      "sha256": "72ea583947882b598ee1171c82ca97118674be93ebc7b5ed15a88a99fb97f685"
+    },
+    {
+      "path": "captures/01_link_Link0_Unlink1.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_link_Link0_Unlink1.csv",
+      "bytes": 72752,
+      "sha256": "72ea583947882b598ee1171c82ca97118674be93ebc7b5ed15a88a99fb97f685"
+    },
+    {
+      "path": "captures/01_link_Link1_Unlink1.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_link_Link1_Unlink1.csv",
+      "bytes": 72752,
+      "sha256": "72ea583947882b598ee1171c82ca97118674be93ebc7b5ed15a88a99fb97f685"
+    },
+    {
+      "path": "captures/01_link_default_Link1_Unlink0.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_link_default_Link1_Unlink0.csv",
+      "bytes": 72927,
+      "sha256": "63e1a8e3932993d38da1c866c45dffb75e6f13799d5f32ab3ba0153706d679be"
+    },
+    {
+      "path": "captures/01_link_tweeter_drive.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_link_tweeter_drive.csv",
+      "bytes": 76431,
+      "sha256": "9f2ee3da5336118cbb032d5bae742676ae5b627ddcc6e6970a4acb62701e9b87"
+    },
+    {
+      "path": "captures/01_spectral_thermal.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01_spectral_thermal.csv",
+      "bytes": 13788,
+      "sha256": "3c3250e5e9a6c436a80673a3627658caed972e54c2eda4063d66c90a57cdd974"
+    },
+    {
+      "path": "captures/01b_sens_SlowRel_1s.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01b_sens_SlowRel_1s.csv",
+      "bytes": 70157,
+      "sha256": "d4fb4fbcc1f12c76175bbbefae7df0b30cb950e2e114d6ea55f34a8130bf212e"
+    },
+    {
+      "path": "captures/01b_sens_SlowRel_5s.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01b_sens_SlowRel_5s.csv",
+      "bytes": 70159,
+      "sha256": "98bfd3e146eab9f6d67a8b0ac98b4dea8c29b41382e510c5cf22d8a3a46ac256"
+    },
+    {
+      "path": "captures/01b_sens_Soft100_H135_HR5.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01b_sens_Soft100_H135_HR5.csv",
+      "bytes": 70192,
+      "sha256": "cfb1371e49de5b996a14d1f85adbccf20685d13e15ef2d282e455c7577c90468"
+    },
+    {
+      "path": "captures/01b_sens_Soft120_H135_HR0.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01b_sens_Soft120_H135_HR0.csv",
+      "bytes": 70205,
+      "sha256": "07629a4cc9dd7e7e004fe5ee329eecdaa672034041569d834c0cf6bf1344e953"
+    },
+    {
+      "path": "captures/01b_sens_Soft120_H135_HR20.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01b_sens_Soft120_H135_HR20.csv",
+      "bytes": 70201,
+      "sha256": "9805b512917bf2bf3a475d8a6dee6736889372fb212cbff5c227c7a346da466f"
+    },
+    {
+      "path": "captures/01b_sens_Soft120_H150_HR5.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01b_sens_Soft120_H150_HR5.csv",
+      "bytes": 70172,
+      "sha256": "1e16295d87af543f5771b184b7e0f33f803170e5ac86fb6e42fc86d4821b0d0c"
+    },
+    {
+      "path": "captures/01b_sens_baseline_S120_H135_HR5_Rel100s.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/01b_sens_baseline_S120_H135_HR5_Rel100s.csv",
+      "bytes": 70221,
+      "sha256": "d6584287de6af4f8afcc1d1446af51457aff17e13d3f99358cbcdd51637fe7c4"
+    },
+    {
+      "path": "captures/02_disp_AID37_1000Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_disp_AID37_1000Hz.csv",
+      "bytes": 13508,
+      "sha256": "95f4523ba10958f9d62cd72c489a2e60e5e06f9a5fdf7e83328eba5b921bac0b"
+    },
+    {
+      "path": "captures/02_disp_AID37_120Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_disp_AID37_120Hz.csv",
+      "bytes": 13536,
+      "sha256": "3e6fc2f290814d4d8ba20aa8fe86607db47b9afba6be2a994b1ebe9292555f38"
+    },
+    {
+      "path": "captures/02_disp_AID37_200Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_disp_AID37_200Hz.csv",
+      "bytes": 13550,
+      "sha256": "0c65b4275cf2de0b57c22d8a60d7946e2ca0f39132d0a5f4c02f81eb024a3c16"
+    },
+    {
+      "path": "captures/02_disp_AID37_500Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_disp_AID37_500Hz.csv",
+      "bytes": 13573,
+      "sha256": "535f27d08d3e43f7d4e6d6efe660928c80be5599e56945135f2527570afeaa0b"
+    },
+    {
+      "path": "captures/02_disp_AID37_50Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_disp_AID37_50Hz.csv",
+      "bytes": 13528,
+      "sha256": "328f259141db2b0fa3984c8ca420397618efce0208274559178f5d0910e41e88"
+    },
+    {
+      "path": "captures/02_disp_AID37_80Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_disp_AID37_80Hz.csv",
+      "bytes": 13526,
+      "sha256": "9e3762bddf1d02561318944f67e692171aea2c2391947a8b79e10793c2664d99"
+    },
+    {
+      "path": "captures/02_disp_AID44_1000Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_disp_AID44_1000Hz.csv",
+      "bytes": 9537,
+      "sha256": "8d91502cf42fcb95aee8322e4f37f3415f75a189bba3c77b04e9e75cd5c89bbd"
+    },
+    {
+      "path": "captures/02_disp_AID44_120Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_disp_AID44_120Hz.csv",
+      "bytes": 9589,
+      "sha256": "70691bdcc6f46323e2d817fc8465cd13c71c799f490e528a9db3a9790569834e"
+    },
+    {
+      "path": "captures/02_disp_AID44_200Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_disp_AID44_200Hz.csv",
+      "bytes": 9630,
+      "sha256": "d92d4ca33a58e1a71045f9040900d1166f3444c53d33df762a8dda0550bee929"
+    },
+    {
+      "path": "captures/02_disp_AID44_500Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_disp_AID44_500Hz.csv",
+      "bytes": 9706,
+      "sha256": "f20cf7d4ec9a9e9d7a62b6a6d9098f0108ffcb90c392e81af78818b553dda5b1"
+    },
+    {
+      "path": "captures/02_disp_AID44_50Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_disp_AID44_50Hz.csv",
+      "bytes": 9598,
+      "sha256": "44d74a3083b1c1b1bfea9ef357b7b67cebb66c290bc40d1d4092713ff58272e0"
+    },
+    {
+      "path": "captures/02_disp_AID44_80Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_disp_AID44_80Hz.csv",
+      "bytes": 9608,
+      "sha256": "bfb179d2bc79b8f920acf8027835f1f25b1e62bbc7d7b55216662d62ee38c474"
+    },
+    {
+      "path": "captures/02_disp_dual_AID37.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_disp_dual_AID37.csv",
+      "bytes": 36789,
+      "sha256": "8ebee4acd0ad9188fae90971b3b3ecdc45c56036cd59bc0a186612110a82cd48"
+    },
+    {
+      "path": "captures/02_disp_dual_AID44.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_disp_dual_AID44.csv",
+      "bytes": 22378,
+      "sha256": "4bdbc46d46c5da804b9585eb1632298bbdf931f6a80ec987313656e3312d91ba"
+    },
+    {
+      "path": "captures/02_disp_rel_AID37.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_disp_rel_AID37.csv",
+      "bytes": 36656,
+      "sha256": "77a37fb0ce237f04393a76565c0d61a7e7e060fe72652ff624e415ead9c2a177"
+    },
+    {
+      "path": "captures/02_disp_rel_AID44.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_disp_rel_AID44.csv",
+      "bytes": 22309,
+      "sha256": "fc76efd88b045ccc2b217c34c7100d062719683aa300363267ecea59541f1327"
+    },
+    {
+      "path": "captures/02_pk_AID37_AmpLim0.5.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_pk_AID37_AmpLim0.5.csv",
+      "bytes": 34835,
+      "sha256": "634c727a5f46775622550397873ca0a16609f2c80b7b19dfea2cbeb329f41674"
+    },
+    {
+      "path": "captures/02_pk_AID37_UseFastPeak1_Rel1ms.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_pk_AID37_UseFastPeak1_Rel1ms.csv",
+      "bytes": 34746,
+      "sha256": "468ece33b172c52959fe9a62ee62f019294cdabfa733f0226b7a12d7b3170ea3"
+    },
+    {
+      "path": "captures/02_pk_AID37_default_peak_UseFast0.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_pk_AID37_default_peak_UseFast0.csv",
+      "bytes": 34755,
+      "sha256": "72ce9042ba7adb05806db98fdbb661a793c77dac91257cd47dacc3b07684ff74"
+    },
+    {
+      "path": "captures/02_vel_AID37_1200Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_vel_AID37_1200Hz.csv",
+      "bytes": 13714,
+      "sha256": "7bab4f846ee3241e43568a3a36e33f0fd1fd5c363e844dbb332da0e2ec87adbb"
+    },
+    {
+      "path": "captures/02_vel_AID37_150Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_vel_AID37_150Hz.csv",
+      "bytes": 13541,
+      "sha256": "0e0e0613f9d29083d707dc6b3fa27bc8054135b01b3a32711d256172fd61d636"
+    },
+    {
+      "path": "captures/02_vel_AID37_2500Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_vel_AID37_2500Hz.csv",
+      "bytes": 13608,
+      "sha256": "d0e806d6f0ea27f9afbe8e33897871683233372ef522e2afa31b56e18fe21074"
+    },
+    {
+      "path": "captures/02_vel_AID37_250Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_vel_AID37_250Hz.csv",
+      "bytes": 13599,
+      "sha256": "2d1d4686d1274cd75b6db1c96de812c6d5ac9c9b428e6ce8a92268f4f2a43941"
+    },
+    {
+      "path": "captures/02_vel_AID37_400Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_vel_AID37_400Hz.csv",
+      "bytes": 13770,
+      "sha256": "7e9c764beb57b3696016e4a2ee5d731419dea558b6a63ffdf04474dcbad203b1"
+    },
+    {
+      "path": "captures/02_vel_AID37_520Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_vel_AID37_520Hz.csv",
+      "bytes": 13993,
+      "sha256": "ea586901c495685bc0d24a37d0f1d9f7f9cc97dc4e1a12f2deb1f334dc070b94"
+    },
+    {
+      "path": "captures/02_vel_AID37_750Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_vel_AID37_750Hz.csv",
+      "bytes": 14014,
+      "sha256": "d7adb52155c7387087bf6f1ccde33842df2a0d3161fd16d22b35a0a8f802604c"
+    },
+    {
+      "path": "captures/02_vel_AID37_80Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_vel_AID37_80Hz.csv",
+      "bytes": 13530,
+      "sha256": "f7c5fc101aea031e7474482373f314e382881b6eb71703c5aaade81c7b895e64"
+    },
+    {
+      "path": "captures/02_vel_AID44_1200Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_vel_AID44_1200Hz.csv",
+      "bytes": 9726,
+      "sha256": "27e2322ad7acc80d7ab03a06877c7bf928ca6f833e7aa475a3329b8b7e65760e"
+    },
+    {
+      "path": "captures/02_vel_AID44_150Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_vel_AID44_150Hz.csv",
+      "bytes": 9552,
+      "sha256": "2382af90e4e63550ae900f10cbe68004f87711a2cb9547ccaf8bc1ce54179e2d"
+    },
+    {
+      "path": "captures/02_vel_AID44_2500Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_vel_AID44_2500Hz.csv",
+      "bytes": 9672,
+      "sha256": "6384a7b1601e26da32c9a0c9f2cbd3e5cf9dba0df3e3ee83c95e34597b706093"
+    },
+    {
+      "path": "captures/02_vel_AID44_250Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_vel_AID44_250Hz.csv",
+      "bytes": 9720,
+      "sha256": "14b2ba84222e80181514e2d47f6a9430eb380abbb8e36f6879c8c5aed3edb06e"
+    },
+    {
+      "path": "captures/02_vel_AID44_400Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_vel_AID44_400Hz.csv",
+      "bytes": 9849,
+      "sha256": "cfd9758ecdb1350bd7ff7e2182a08fc76f4409766990f755932dca4942195099"
+    },
+    {
+      "path": "captures/02_vel_AID44_520Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_vel_AID44_520Hz.csv",
+      "bytes": 10203,
+      "sha256": "2e2b12c46272a187a0ae64b9f391933ccb1fe0d8fa25f365654f9d929f19ba8c"
+    },
+    {
+      "path": "captures/02_vel_AID44_750Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_vel_AID44_750Hz.csv",
+      "bytes": 9840,
+      "sha256": "93e9e6d6c5ede5710cd6cc258039c960eb0239b8d4a2406e4dce73a5c60328f5"
+    },
+    {
+      "path": "captures/02_vel_AID44_80Hz.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_vel_AID44_80Hz.csv",
+      "bytes": 9610,
+      "sha256": "1150c88d6604c35cd947a7940149341bdb0aabd9b1ea08fd0cdc37490393aa36"
+    },
+    {
+      "path": "captures/02_vel_dual_AID37_mask_10kHz_m20dB.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_vel_dual_AID37_mask_10kHz_m20dB.csv",
+      "bytes": 42402,
+      "sha256": "935e6839215cd839178fb030043b3149dec89d4c6807eb0c8bac2c58e5fa506f"
+    },
+    {
+      "path": "captures/02_vel_dual_AID37_mask_10kHz_m6dB.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_vel_dual_AID37_mask_10kHz_m6dB.csv",
+      "bytes": 42019,
+      "sha256": "a0acc22db52c968fcac0915f1f4472e36d7284342b95c9de4d05df5a2369a288"
+    },
+    {
+      "path": "captures/02_vel_dual_AID37_unmasked.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_vel_dual_AID37_unmasked.csv",
+      "bytes": 42517,
+      "sha256": "e457e0f245bc13180d8e825b34d16ec131b1a4c2d00e71cdc45ff915438ed6d3"
+    },
+    {
+      "path": "captures/02_vel_dual_AID44_mask_10kHz_m20dB.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_vel_dual_AID44_mask_10kHz_m20dB.csv",
+      "bytes": 26119,
+      "sha256": "c883f54d842c9f29f24c44d680c987e8bca18160ff10ad32326784bfe7898059"
+    },
+    {
+      "path": "captures/02_vel_dual_AID44_mask_10kHz_m6dB.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_vel_dual_AID44_mask_10kHz_m6dB.csv",
+      "bytes": 25711,
+      "sha256": "3dcce4f9a745aa94938f221e7c4d0a3dbd6649f105b5e36dfa38823f03a31d4a"
+    },
+    {
+      "path": "captures/02_vel_dual_AID44_unmasked.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/02_vel_dual_AID44_unmasked.csv",
+      "bytes": 26359,
+      "sha256": "4bf4a04f6105c1e5031540bcef760475b88e8aea9d147cc694cbe57ca23ed3c8"
+    },
+    {
+      "path": "captures/03_pwr_AID37_-12dB.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/03_pwr_AID37_-12dB.csv",
+      "bytes": 47957,
+      "sha256": "badf48b7bc004bb262d43356e2a44280ea3e1a113aa30905b6725b6d90b498f2"
+    },
+    {
+      "path": "captures/03_pwr_AID37_-6dB.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/03_pwr_AID37_-6dB.csv",
+      "bytes": 47956,
+      "sha256": "63add106cf81a50942f6d72a5449c5b2e12b62e0717d46aef4baf544c70c4d53"
+    },
+    {
+      "path": "captures/03_pwr_AID37_0dB.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/03_pwr_AID37_0dB.csv",
+      "bytes": 47970,
+      "sha256": "1863a6ef678d2d0499de4701e3cb6adcfe6a8cf58be084a3c2ba3da7996a41b4"
+    },
+    {
+      "path": "captures/03_pwr_AID44_-12dB.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/03_pwr_AID44_-12dB.csv",
+      "bytes": 37107,
+      "sha256": "6749e1111f1dd9ba6ed7604bb57278df82191a2d03d595c23d1a8344c8adf360"
+    },
+    {
+      "path": "captures/03_pwr_AID44_-3dB.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/03_pwr_AID44_-3dB.csv",
+      "bytes": 36133,
+      "sha256": "9af53e61515c69f831acd210bb9f228c26b51feb94bfe376ef8802be3a0a37d2"
+    },
+    {
+      "path": "captures/03_pwr_AID44_-6dB.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/03_pwr_AID44_-6dB.csv",
+      "bytes": 36458,
+      "sha256": "4494ed5f416726c4d8c45fbc247f3a980038335f1839ad337a4d882b36a9c3d2"
+    },
+    {
+      "path": "captures/03_pwr_AID44_0dB.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/03_pwr_AID44_0dB.csv",
+      "bytes": 36503,
+      "sha256": "3c4de1c87aed95aca80bc49ff00a9985acd970d7317771608b34cfac13e721e7"
+    },
+    {
+      "path": "captures/04_layout_IIII_VVVV.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04_layout_IIII_VVVV.csv",
+      "bytes": 7889,
+      "sha256": "934cf5bd5650d996ac1024d88b4ab5120b5a1b5294cc267a615b4c7d35b12618"
+    },
+    {
+      "path": "captures/04_layout_IV_pairs.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04_layout_IV_pairs.csv",
+      "bytes": 8383,
+      "sha256": "001f3f6e88e97814832fd9be7d32bc9fe8904dfd74d63f93ac36e17141c05e0f"
+    },
+    {
+      "path": "captures/04_layout_VI_pairs.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04_layout_VI_pairs.csv",
+      "bytes": 8383,
+      "sha256": "001f3f6e88e97814832fd9be7d32bc9fe8904dfd74d63f93ac36e17141c05e0f"
+    },
+    {
+      "path": "captures/04_layout_VVVV_IIII.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04_layout_VVVV_IIII.csv",
+      "bytes": 7889,
+      "sha256": "934cf5bd5650d996ac1024d88b4ab5120b5a1b5294cc267a615b4c7d35b12618"
+    },
+    {
+      "path": "captures/04_layout_rel_IIII_VVVV.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04_layout_rel_IIII_VVVV.csv",
+      "bytes": 8003,
+      "sha256": "38ecce57a20c8aab0958c4245bddf7d013ff367072c2f9767bccfeae2793aceb"
+    },
+    {
+      "path": "captures/04_layout_rel_IV_pairs.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04_layout_rel_IV_pairs.csv",
+      "bytes": 8497,
+      "sha256": "554af38cfedf8c7579561c385f4d03c86f7f0b21e4e545d2fe5843b6f5dcdd78"
+    },
+    {
+      "path": "captures/04_layout_rel_VI_pairs.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04_layout_rel_VI_pairs.csv",
+      "bytes": 8491,
+      "sha256": "08401d17701910a6198e9bba1e85079f91bee7b47b94d1bd8964c4c8e6e455df"
+    },
+    {
+      "path": "captures/04_layout_rel_VVVV_IIII.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04_layout_rel_VVVV_IIII.csv",
+      "bytes": 8003,
+      "sha256": "38ecce57a20c8aab0958c4245bddf7d013ff367072c2f9767bccfeae2793aceb"
+    },
+    {
+      "path": "captures/04a_IV_pairs_BypassSpts1.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04a_IV_pairs_BypassSpts1.csv",
+      "bytes": 15775,
+      "sha256": "88cad8e4c4d69d54a9ed04f052b5f309e938586f6070b9987a64afe46e7ed592"
+    },
+    {
+      "path": "captures/04a_VI_pairs_BypassSpts0_noCal.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04a_VI_pairs_BypassSpts0_noCal.csv",
+      "bytes": 15772,
+      "sha256": "026cfe297d4f83897755b9bc669631883dda43d203b0b34b2c87bb2911d4c58b"
+    },
+    {
+      "path": "captures/04a_VI_pairs_BypassSpts1.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04a_VI_pairs_BypassSpts1.csv",
+      "bytes": 16151,
+      "sha256": "a14e9200121527beeded312d329e85963e6aa52c706472abb0d6e145098d1850"
+    },
+    {
+      "path": "captures/04b_audio1kHz_only_no_pilot.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04b_audio1kHz_only_no_pilot.csv",
+      "bytes": 104102,
+      "sha256": "73b9ccced7928ee44b7dc23694d742de25d78857d92fb71c3aac399fac9150d5"
+    },
+    {
+      "path": "captures/04b_pilot46Hz_default_SlowRel100s.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04b_pilot46Hz_default_SlowRel100s.csv",
+      "bytes": 105890,
+      "sha256": "b639f483d45bc66926e33667fbc7729038f68022913de4544309425d77ca4461"
+    },
+    {
+      "path": "captures/04b_pilot46Hz_only_pilotOFF.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04b_pilot46Hz_only_pilotOFF.csv",
+      "bytes": 105815,
+      "sha256": "691d4753e0f965d3e292423c9a3e6ad4029dfdf926249e371c5b46b8151f4c5b"
+    },
+    {
+      "path": "captures/04b_pilot46Hz_plus_audio_pilotON.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04b_pilot46Hz_plus_audio_pilotON.csv",
+      "bytes": 104946,
+      "sha256": "b5d91d12e725d6a222a5b35048c57a81523ba74a07d6f24b998b14fd5cad66d6"
+    },
+    {
+      "path": "captures/04b_wideband_noise_no_pilot.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04b_wideband_noise_no_pilot.csv",
+      "bytes": 106482,
+      "sha256": "5e1659cf0efaac72cab44d305c475bf314b49296ba3b09083139d70d4be7a424"
+    },
+    {
+      "path": "captures/04c_R4.40.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04c_R4.40.csv",
+      "bytes": 6430,
+      "sha256": "f7541b36e3239ebb697da5b12722cbc873d9e0bcaea9171a21bd295536355d5a"
+    },
+    {
+      "path": "captures/04c_R4.55.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04c_R4.55.csv",
+      "bytes": 6433,
+      "sha256": "c03a6d01d88facaf4c4e0f8149cce6aa9b372a7669a8ed710b4dc417099ab49b"
+    },
+    {
+      "path": "captures/04c_R4.70.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04c_R4.70.csv",
+      "bytes": 6577,
+      "sha256": "40278e77307dd8640a4e099d8076bb71f78633e31982db0c6f6dc350404dcd4e"
+    },
+    {
+      "path": "captures/04c_R4.80.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04c_R4.80.csv",
+      "bytes": 6573,
+      "sha256": "795fb73bb89d5965cbb2e7cb7d82efea7e5dc7b7a8efcb4c95e416b27a8fa8e9"
+    },
+    {
+      "path": "captures/04c_R4.90.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04c_R4.90.csv",
+      "bytes": 6585,
+      "sha256": "d4b81181ebb3cf4fbf5b717b482df0462170baf39f742da484898554d0db4d98"
+    },
+    {
+      "path": "captures/04c_R5.00.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04c_R5.00.csv",
+      "bytes": 6578,
+      "sha256": "4aae4afe4d384ba8a092780c610577474e01e54419536d78334ee811967a486c"
+    },
+    {
+      "path": "captures/04c_R5.15.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04c_R5.15.csv",
+      "bytes": 6577,
+      "sha256": "0f83e70fa2fc7ae108fc357ee4ecfd75ebca941dde3d102b8e885d3303b22389"
+    },
+    {
+      "path": "captures/04d_healthy_cold_3.74ohm.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04d_healthy_cold_3.74ohm.csv",
+      "bytes": 44829,
+      "sha256": "cf87a12f735ea661a96a096dac8a62c23d7d28577b49d5769faae4e8cc8769f5"
+    },
+    {
+      "path": "captures/04d_healthy_hot_5.20ohm.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04d_healthy_hot_5.20ohm.csv",
+      "bytes": 46985,
+      "sha256": "2bed2380f87b0783bd2ece1bc40bb056e09ba1346f9472e6cd49b1bf87acb3cd"
+    },
+    {
+      "path": "captures/04d_nan_injection_at_3s.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04d_nan_injection_at_3s.csv",
+      "bytes": 43798,
+      "sha256": "6be9c4200e85860a16f3f30a637da353dedbc1b14f33eb3f26d1cc286b7c8e05"
+    },
+    {
+      "path": "captures/04d_open_circuit_I0_at_3s.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04d_open_circuit_I0_at_3s.csv",
+      "bytes": 45741,
+      "sha256": "73672a203c91d4413d9abaf41d79f4dddbc2c5aed82d34f61e03dfd78321a1d7"
+    },
+    {
+      "path": "captures/04d_ref_openloop.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04d_ref_openloop.csv",
+      "bytes": 42869,
+      "sha256": "3e1225306700dfad191ec89cbdc9e6b823dc9a2b5fc79b9144242b9789d3a9f0"
+    },
+    {
+      "path": "captures/04d_short_circuit_V0_at_3s.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04d_short_circuit_V0_at_3s.csv",
+      "bytes": 45745,
+      "sha256": "29a897c95f29af4ab054bf0aa16b56f24220a6dcc6d7e01db19d75a1f1cc320b"
+    },
+    {
+      "path": "captures/04d_uncorrelated_noise_at_3s.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04d_uncorrelated_noise_at_3s.csv",
+      "bytes": 45358,
+      "sha256": "242433e31959e9a5bf08d8b26ac6a2a9291f1890360843018a0c76e55921a776"
+    },
+    {
+      "path": "captures/04d_zero_dropout_at_3s.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04d_zero_dropout_at_3s.csv",
+      "bytes": 45476,
+      "sha256": "dd8d5b16483373633b2aff12cf989f0eb6a99e8a3fec13ebe32161b754da9a83"
+    },
+    {
+      "path": "captures/04d_zero_from_start.csv",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/04d_zero_from_start.csv",
+      "bytes": 42869,
+      "sha256": "3e1225306700dfad191ec89cbdc9e6b823dc9a2b5fc79b9144242b9789d3a9f0"
+    },
+    {
+      "path": "captures/exp5/AID37_bank18_fixed.json",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/captures/exp5/AID37_bank18_fixed.json",
+      "bytes": 32656,
+      "sha256": "7990b3a59d1a414bbdcdc3c10f104178638e74e434b20bab69bb7e6196339dd2"
+    },
+    {
+      "path": "probes/00_inspect_tunings.py",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/probes/00_inspect_tunings.py",
+      "bytes": 6883,
+      "sha256": "63b6f0813eb3e1d045f32e50d21ec9889f2bf8577664ca346adfc364e133bb2f"
+    },
+    {
+      "path": "probes/01_open_loop_thermal.py",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/probes/01_open_loop_thermal.py",
+      "bytes": 16098,
+      "sha256": "cc19fa62aca7c965c98c9d77e21dbb4b9cd803cec54e385236bae65afea97e53"
+    },
+    {
+      "path": "probes/01b_fit_exact_thermal_law.py",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/probes/01b_fit_exact_thermal_law.py",
+      "bytes": 6301,
+      "sha256": "05b67989e4d222949a6a19fda839eed268c25a8fde7a3deb8cca52d0347d5d4b"
+    },
+    {
+      "path": "probes/02_mechanical_and_power.py",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/probes/02_mechanical_and_power.py",
+      "bytes": 17230,
+      "sha256": "0c45bb0dd49cb883d76d3003b9453bc5aa2aa799a614544104956e710f805a9c"
+    },
+    {
+      "path": "probes/02b_exact_release_and_masking.py",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/probes/02b_exact_release_and_masking.py",
+      "bytes": 8698,
+      "sha256": "d9f4580ebb9e7e131512030471115734c03169975c753b3db052b486a5aa20ee"
+    },
+    {
+      "path": "probes/04_closed_loop_vi.py",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/probes/04_closed_loop_vi.py",
+      "bytes": 12641,
+      "sha256": "5f2cf8a89d53b80c448f94f0044eeb536a938309783a3aee03bf8d3144b47380"
+    },
+    {
+      "path": "probes/05_benchmark_lsm_vs_beatdropd.py",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/probes/05_benchmark_lsm_vs_beatdropd.py",
+      "bytes": 11206,
+      "sha256": "3817a13e8fa4d718fb95e74e314a0c54a35b9b02ad043f884285ce79946395b2"
+    },
+    {
+      "path": "probes/05b_thermal_stress_compare.py",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/probes/05b_thermal_stress_compare.py",
+      "bytes": 4438,
+      "sha256": "9a43e73b611fd94572d200aa0c9a125b7b28111e091c9b2f445e0f4617aecbc0"
+    },
+    {
+      "path": "results/00_tuning_params.json",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/results/00_tuning_params.json",
+      "bytes": 30877,
+      "sha256": "4209fbdbe4bcd44b968c0779a18d50ba2b39b4ef9e32cdca7bbff61afc3a604d"
+    },
+    {
+      "path": "results/01_open_loop_thermal.json",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/results/01_open_loop_thermal.json",
+      "bytes": 10000,
+      "sha256": "cb1d139abf21fec25d49074b182c6d71bd92518ef99ec763c864b27554c82565"
+    },
+    {
+      "path": "results/01b_thermal_law.json",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/results/01b_thermal_law.json",
+      "bytes": 893,
+      "sha256": "477aa30f3b96556114f59cd39ba3df39c42dfe7828e6e1aaac41de87065e55c0"
+    },
+    {
+      "path": "results/02_mechanical_and_power.json",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/results/02_mechanical_and_power.json",
+      "bytes": 15409,
+      "sha256": "67697b0fb7e3a733da461f774e17a8b020c5b7a5c667f6fce56a339831bf397f"
+    },
+    {
+      "path": "results/02b_ballistics_and_masking.json",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/results/02b_ballistics_and_masking.json",
+      "bytes": 1866,
+      "sha256": "d874e1ea3c49b25a8a19c277f81a3a9e3dccb89fbc7c9beb8dad24bff9df4fcc"
+    },
+    {
+      "path": "results/04_closed_loop_vi.json",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/results/04_closed_loop_vi.json",
+      "bytes": 4141,
+      "sha256": "fb45caaa5fc678e8737dbb0568d5c31c805e3fdc3a4cffd59029ae9f6c9637e1"
+    },
+    {
+      "path": "results/05_lsm_vs_beatdropd.json",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/results/05_lsm_vs_beatdropd.json",
+      "bytes": 26039,
+      "sha256": "34313e14b35aef5e623990bc0fce22ef0cf70b7e66a5eb0dbe8461b60141fa0b"
+    },
+    {
+      "path": "results/05b_thermal_stress_compare.json",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/results/05b_thermal_stress_compare.json",
+      "bytes": 1968,
+      "sha256": "1f46b151467c09ee5cd91e7106c7615159470d64f3201178fc60fab8edaa0640"
+    },
+    {
+      "path": "results/aid37_lsm_params.json",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/results/aid37_lsm_params.json",
+      "bytes": 242775,
+      "sha256": "3d4df17b6ecac459c4a5ee6916030bc8e8e9fbac10339ae1de6d011c646641c8"
+    },
+    {
+      "path": "results/aid37_sysid_params.json",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/results/aid37_sysid_params.json",
+      "bytes": 111821,
+      "sha256": "b0c799d6f5eae4d5ce75f0ad45097c9da22c7d3e8c7e2bcef2526c790784db14"
+    },
+    {
+      "path": "results/aid44_lsm_params.json",
+      "abs_path": "/Users/user/gravity/audio_investigation/safety_analysis/results/aid44_lsm_params.json",
+      "bytes": 241260,
+      "sha256": "f55fdcf900927515923b5c5e57caa1b6978319bf562d07eb45d1323ad434a1c3"
+    }
+  ]
+}

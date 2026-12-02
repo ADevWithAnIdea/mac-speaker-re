@@ -1,0 +1,80 @@
+{
+  "ballistics": {
+    "AID37_SamplePeak_UseFast0": {
+      "g_ss_db": -6.159,
+      "pre_atk_ms": -6.625,
+      "atk_10_90_ms": 1.188,
+      "rel_tau_ms": 0.5,
+      "rel_90_10_ms": 0.0,
+      "rel_slope_db_s": 37.11
+    },
+    "AID37_SamplePeak_UseFast1_1ms": {
+      "g_ss_db": -5.325,
+      "pre_atk_ms": -0.125,
+      "atk_10_90_ms": 0.25,
+      "rel_tau_ms": 0.62,
+      "rel_90_10_ms": 1.48,
+      "rel_slope_db_s": null
+    },
+    "AID44_Disp_80Hz": {
+      "g_ss_db": -2.124,
+      "pre_atk_ms": -2.854,
+      "atk_10_90_ms": 0.354,
+      "rel_tau_ms": 37.85,
+      "rel_90_10_ms": 87.31,
+      "rel_slope_db_s": 7.65
+    },
+    "AID44_Disp_200Hz": {
+      "g_ss_db": -3.09,
+      "pre_atk_ms": -7.333,
+      "atk_10_90_ms": 2.458,
+      "rel_tau_ms": 47.48,
+      "rel_90_10_ms": 89.69,
+      "rel_slope_db_s": 13.82
+    },
+    "AID37_Disp_500Hz": {
+      "g_ss_db": -4.673,
+      "pre_atk_ms": -6.146,
+      "atk_10_90_ms": 5.917,
+      "rel_tau_ms": 1.0,
+      "rel_90_10_ms": 0.0,
+      "rel_slope_db_s": 22.0
+    },
+    "AID37_Vel_500Hz": {
+      "g_ss_db": -12.21,
+      "pre_atk_ms": -6.271,
+      "atk_10_90_ms": 2.104,
+      "rel_tau_ms": 1.0,
+      "rel_90_10_ms": 0.0,
+      "rel_slope_db_s": 35.17
+    },
+    "AID44_Vel_500Hz": {
+      "g_ss_db": -11.846,
+      "pre_atk_ms": -6.229,
+      "atk_10_90_ms": 3.167,
+      "rel_tau_ms": 1.0,
+      "rel_90_10_ms": 0.0,
+      "rel_slope_db_s": 36.66
+    }
+  },
+  "velocity_masking_aid37": {
+    "no_mask": -12.21,
+    "mask_ch0_m20dB": -12.21,
+    "mask_ch0_0dB": -12.21,
+    "mask_ch2_m40dB": -12.21,
+    "mask_ch2_m20dB": -12.21,
+    "mask_ch2_m6dB": -12.21,
+    "mask_ch2_0dB": -12.21,
+    "mask_ch3_0dB_other_sys": -12.21
+  },
+  "power_spectral_and_link": {
+    "ch0": {
+      "500Hz": -0.458,
+      "2000Hz": -0.458,
+      "8000Hz": -0.458
+    },
+    "ch1": {
+      "2000Hz": -0.458
+    }
+  }
+}

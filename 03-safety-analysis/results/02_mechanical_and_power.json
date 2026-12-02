@@ -1,0 +1,685 @@
+{
+  "sample_peak": {
+    "AID37_default_peak_UseFast0": {
+      "peak_out_ch0": 0.98414,
+      "tones_ch0": {
+        "1000Hz": -6.256,
+        "2000Hz": 0.012
+      },
+      "tones_ch1_link": {
+        "2000Hz": 0.0
+      },
+      "tones_ch2_link": {
+        "2000Hz": 0.0
+      },
+      "probe_g_ss_db": -6.173,
+      "atk_ms": 0.875,
+      "rel_tau_ms": 0.188,
+      "rel_90_10_ms": 0.021
+    },
+    "AID37_UseFastPeak1_Rel1ms": {
+      "peak_out_ch0": 0.98415,
+      "tones_ch0": {
+        "1000Hz": -5.36,
+        "2000Hz": -8.354
+      },
+      "tones_ch1_link": {
+        "2000Hz": 0.0
+      },
+      "tones_ch2_link": {
+        "2000Hz": 0.0
+      },
+      "probe_g_ss_db": -5.446,
+      "atk_ms": 0.208,
+      "rel_tau_ms": 0.688,
+      "rel_90_10_ms": 1.771
+    },
+    "AID37_AmpLim0.5": {
+      "peak_out_ch0": 0.48415,
+      "tones_ch0": {
+        "1000Hz": -12.641,
+        "2000Hz": -0.008
+      },
+      "tones_ch1_link": {
+        "2000Hz": 0.0
+      },
+      "tones_ch2_link": {
+        "2000Hz": 0.0
+      },
+      "probe_g_ss_db": -12.26,
+      "atk_ms": 1.312,
+      "rel_tau_ms": 0.208,
+      "rel_90_10_ms": 0.062
+    }
+  },
+  "displacement": {
+    "AID37": {
+      "freq_sweep": [
+        {
+          "freq_hz": 50,
+          "x_pred_mm": 0.2453,
+          "x_ratio": 0.613,
+          "pred_gain_db": 0.0,
+          "lsm_gain_db": 0.0
+        },
+        {
+          "freq_hz": 80,
+          "x_pred_mm": 0.2486,
+          "x_ratio": 0.622,
+          "pred_gain_db": 0.0,
+          "lsm_gain_db": 0.0
+        },
+        {
+          "freq_hz": 120,
+          "x_pred_mm": 0.2557,
+          "x_ratio": 0.639,
+          "pred_gain_db": 0.0,
+          "lsm_gain_db": 0.0
+        },
+        {
+          "freq_hz": 200,
+          "x_pred_mm": 0.2811,
+          "x_ratio": 0.703,
+          "pred_gain_db": 0.0,
+          "lsm_gain_db": 0.0
+        },
+        {
+          "freq_hz": 500,
+          "x_pred_mm": 0.6523,
+          "x_ratio": 1.631,
+          "pred_gain_db": -4.248,
+          "lsm_gain_db": -4.68
+        },
+        {
+          "freq_hz": 1000,
+          "x_pred_mm": 0.0876,
+          "x_ratio": 0.219,
+          "pred_gain_db": 0.0,
+          "lsm_gain_db": 0.0
+        }
+      ],
+      "dualtone": {
+        "ch0_gains_db": {
+          "80Hz": 0.0,
+          "250Hz": 0.0,
+          "500Hz": 0.0,
+          "1000Hz": 0.0,
+          "4000Hz": 0.0
+        },
+        "ch1_link_gains_db": {
+          "250Hz": 0.0,
+          "500Hz": 0.0,
+          "1000Hz": 0.0,
+          "4000Hz": 0.0
+        },
+        "80Hz_atk_ms": null,
+        "80Hz_rel_tau_ms": null,
+        "80Hz_rel_90_10_ms": null,
+        "1kHz_g_ss_db": 0.0,
+        "1kHz_atk_ms": null,
+        "1kHz_rel_tau_ms": null
+      }
+    },
+    "AID44": {
+      "freq_sweep": [
+        {
+          "freq_hz": 50,
+          "x_pred_mm": 0.6995,
+          "x_ratio": 1.238,
+          "pred_gain_db": -1.854,
+          "lsm_gain_db": -2.033
+        },
+        {
+          "freq_hz": 80,
+          "x_pred_mm": 0.7083,
+          "x_ratio": 1.254,
+          "pred_gain_db": -1.964,
+          "lsm_gain_db": -2.131
+        },
+        {
+          "freq_hz": 120,
+          "x_pred_mm": 0.7271,
+          "x_ratio": 1.287,
+          "pred_gain_db": -2.191,
+          "lsm_gain_db": -2.39
+        },
+        {
+          "freq_hz": 200,
+          "x_pred_mm": 0.7928,
+          "x_ratio": 1.403,
+          "pred_gain_db": -2.943,
+          "lsm_gain_db": -3.097
+        },
+        {
+          "freq_hz": 500,
+          "x_pred_mm": 1.4014,
+          "x_ratio": 2.48,
+          "pred_gain_db": -7.89,
+          "lsm_gain_db": -4.208
+        },
+        {
+          "freq_hz": 1000,
+          "x_pred_mm": 0.2439,
+          "x_ratio": 0.432,
+          "pred_gain_db": 0.0,
+          "lsm_gain_db": 0.0
+        }
+      ],
+      "dualtone": {
+        "ch0_gains_db": {
+          "80Hz": -2.479,
+          "250Hz": -0.277,
+          "500Hz": -0.021,
+          "1000Hz": 0.002,
+          "4000Hz": 0.0
+        },
+        "ch1_link_gains_db": {
+          "250Hz": 0.0,
+          "500Hz": 0.0,
+          "1000Hz": 0.0,
+          "4000Hz": 0.0
+        },
+        "80Hz_atk_ms": 0.0,
+        "80Hz_rel_tau_ms": 5.938,
+        "80Hz_rel_90_10_ms": 0.312,
+        "1kHz_g_ss_db": -2.481,
+        "1kHz_atk_ms": 1.208,
+        "1kHz_rel_tau_ms": 0.354
+      }
+    }
+  },
+  "velocity": {
+    "AID37": {
+      "freq_sweep": [
+        {
+          "freq_hz": 80,
+          "v_pred_m_s": 0.0658,
+          "lsm_gain_db": 0.0
+        },
+        {
+          "freq_hz": 150,
+          "v_pred_m_s": 0.1306,
+          "lsm_gain_db": -0.0
+        },
+        {
+          "freq_hz": 250,
+          "v_pred_m_s": 0.2541,
+          "lsm_gain_db": -1.916
+        },
+        {
+          "freq_hz": 400,
+          "v_pred_m_s": 0.6384,
+          "lsm_gain_db": -9.228
+        },
+        {
+          "freq_hz": 520,
+          "v_pred_m_s": 1.1041,
+          "lsm_gain_db": -12.365
+        },
+        {
+          "freq_hz": 750,
+          "v_pred_m_s": 0.502,
+          "lsm_gain_db": -11.0
+        },
+        {
+          "freq_hz": 1200,
+          "v_pred_m_s": 0.2199,
+          "lsm_gain_db": -7.597
+        },
+        {
+          "freq_hz": 2500,
+          "v_pred_m_s": 0.0911,
+          "lsm_gain_db": -0.067
+        }
+      ],
+      "dualtone_unmasked": {
+        "ch0_gains_db": {
+          "100Hz": 0.154,
+          "250Hz": -1.927,
+          "500Hz": -12.21,
+          "900Hz": -0.0,
+          "1500Hz": -0.0,
+          "4000Hz": 0.001
+        },
+        "ch1_link": {
+          "500Hz": 0.0,
+          "1500Hz": 0.0
+        },
+        "atk_ms": 5.75,
+        "rel_tau_ms": 0.667,
+        "rel_90_10_ms": 0.75
+      },
+      "dualtone_masked": null,
+      "dualtone_mask_10kHz_m20dB": {
+        "ch0_gains_db": {
+          "100Hz": 0.154,
+          "250Hz": -1.927,
+          "500Hz": -12.21,
+          "900Hz": -0.0,
+          "1500Hz": -0.0,
+          "4000Hz": 0.001
+        },
+        "ch1_link": {
+          "500Hz": 0.0,
+          "1500Hz": 0.0
+        },
+        "atk_ms": 5.75,
+        "rel_tau_ms": 0.667,
+        "rel_90_10_ms": 0.75
+      },
+      "dualtone_mask_10kHz_m6dB": {
+        "ch0_gains_db": {
+          "100Hz": 0.154,
+          "250Hz": -1.927,
+          "500Hz": -12.21,
+          "900Hz": -0.0,
+          "1500Hz": -0.0,
+          "4000Hz": 0.001
+        },
+        "ch1_link": {
+          "500Hz": 0.0,
+          "1500Hz": 0.0
+        },
+        "atk_ms": 5.75,
+        "rel_tau_ms": 0.688,
+        "rel_90_10_ms": 0.771
+      }
+    },
+    "AID44": {
+      "freq_sweep": [
+        {
+          "freq_hz": 80,
+          "v_pred_m_s": 0.1874,
+          "lsm_gain_db": 0.0
+        },
+        {
+          "freq_hz": 150,
+          "v_pred_m_s": 0.3705,
+          "lsm_gain_db": 0.0
+        },
+        {
+          "freq_hz": 250,
+          "v_pred_m_s": 0.7098,
+          "lsm_gain_db": -1.821
+        },
+        {
+          "freq_hz": 400,
+          "v_pred_m_s": 1.6157,
+          "lsm_gain_db": -9.261
+        },
+        {
+          "freq_hz": 520,
+          "v_pred_m_s": 2.3493,
+          "lsm_gain_db": -11.981
+        },
+        {
+          "freq_hz": 750,
+          "v_pred_m_s": 1.3308,
+          "lsm_gain_db": -7.134
+        },
+        {
+          "freq_hz": 1200,
+          "v_pred_m_s": 0.6194,
+          "lsm_gain_db": -0.859
+        },
+        {
+          "freq_hz": 2500,
+          "v_pred_m_s": 0.2597,
+          "lsm_gain_db": 0.0
+        }
+      ],
+      "dualtone_unmasked": {
+        "ch0_gains_db": {
+          "100Hz": -1.375,
+          "250Hz": -6.107,
+          "500Hz": -12.345,
+          "900Hz": -9.881,
+          "1500Hz": -0.368,
+          "4000Hz": -0.0
+        },
+        "ch1_link": {
+          "500Hz": 0.0,
+          "1500Hz": 0.0
+        },
+        "atk_ms": 0.833,
+        "rel_tau_ms": 0.708,
+        "rel_90_10_ms": 0.667
+      },
+      "dualtone_masked": null,
+      "dualtone_mask_10kHz_m20dB": {
+        "ch0_gains_db": {
+          "100Hz": -1.39,
+          "250Hz": -6.199,
+          "500Hz": -12.447,
+          "900Hz": -9.92,
+          "1500Hz": -0.368,
+          "4000Hz": -0.0
+        },
+        "ch1_link": {
+          "500Hz": 0.0,
+          "1500Hz": 0.0
+        },
+        "atk_ms": 0.812,
+        "rel_tau_ms": 0.688,
+        "rel_90_10_ms": 0.792
+      },
+      "dualtone_mask_10kHz_m6dB": {
+        "ch0_gains_db": {
+          "100Hz": -1.35,
+          "250Hz": -5.949,
+          "500Hz": -12.158,
+          "900Hz": -9.802,
+          "1500Hz": -0.366,
+          "4000Hz": -0.0
+        },
+        "ch1_link": {
+          "500Hz": 0.0,
+          "1500Hz": 0.0
+        },
+        "atk_ms": 0.854,
+        "rel_tau_ms": 0.604,
+        "rel_90_10_ms": 0.729
+      }
+    }
+  },
+  "power": {
+    "AID44": [
+      {
+        "db_fs": -12,
+        "t_onset_s": null,
+        "min_g_db": -0.077,
+        "samples": {
+          "0.5s": {
+            "g_db": 0.09,
+            "mpwr_w": 0.365,
+            "apwr_w": 0.483
+          },
+          "1.0s": {
+            "g_db": 0.09,
+            "mpwr_w": 0.582,
+            "apwr_w": 0.483
+          },
+          "2.0s": {
+            "g_db": 0.09,
+            "mpwr_w": 0.79,
+            "apwr_w": 0.483
+          },
+          "5.0s": {
+            "g_db": -0.013,
+            "mpwr_w": 0.9,
+            "apwr_w": 0.483
+          },
+          "15.0s": {
+            "g_db": -0.077,
+            "mpwr_w": 0.906,
+            "apwr_w": 0.483
+          },
+          "30.0s": {
+            "g_db": -0.013,
+            "mpwr_w": 0.906,
+            "apwr_w": 0.483
+          },
+          "65.0s": {
+            "g_db": 0.09,
+            "mpwr_w": 0.906,
+            "apwr_w": 0.483
+          }
+        }
+      },
+      {
+        "db_fs": -6,
+        "t_onset_s": 1.707,
+        "min_g_db": -1.103,
+        "samples": {
+          "0.5s": {
+            "g_db": 0.09,
+            "mpwr_w": 1.41,
+            "apwr_w": 1.869
+          },
+          "1.0s": {
+            "g_db": 0.09,
+            "mpwr_w": 2.247,
+            "apwr_w": 1.869
+          },
+          "2.0s": {
+            "g_db": -0.293,
+            "mpwr_w": 2.984,
+            "apwr_w": 1.721
+          },
+          "5.0s": {
+            "g_db": -0.955,
+            "mpwr_w": 2.861,
+            "apwr_w": 1.508
+          },
+          "15.0s": {
+            "g_db": -1.041,
+            "mpwr_w": 2.809,
+            "apwr_w": 1.501
+          },
+          "30.0s": {
+            "g_db": -0.97,
+            "mpwr_w": 2.815,
+            "apwr_w": 1.503
+          },
+          "65.0s": {
+            "g_db": -0.867,
+            "mpwr_w": 2.815,
+            "apwr_w": 1.503
+          }
+        }
+      },
+      {
+        "db_fs": -3,
+        "t_onset_s": 0.683,
+        "min_g_db": -3.118,
+        "samples": {
+          "0.5s": {
+            "g_db": 0.09,
+            "mpwr_w": 2.798,
+            "apwr_w": 3.712
+          },
+          "1.0s": {
+            "g_db": -1.959,
+            "mpwr_w": 3.755,
+            "apwr_w": 2.322
+          },
+          "2.0s": {
+            "g_db": -2.948,
+            "mpwr_w": 3.662,
+            "apwr_w": 1.853
+          },
+          "5.0s": {
+            "g_db": -3.032,
+            "mpwr_w": 3.491,
+            "apwr_w": 1.861
+          },
+          "15.0s": {
+            "g_db": -3.079,
+            "mpwr_w": 3.498,
+            "apwr_w": 1.868
+          },
+          "30.0s": {
+            "g_db": -3.013,
+            "mpwr_w": 3.5,
+            "apwr_w": 1.869
+          },
+          "65.0s": {
+            "g_db": -2.91,
+            "mpwr_w": 3.5,
+            "apwr_w": 1.869
+          }
+        }
+      },
+      {
+        "db_fs": 0,
+        "t_onset_s": 0.171,
+        "min_g_db": -3.161,
+        "samples": {
+          "0.5s": {
+            "g_db": -2.939,
+            "mpwr_w": 4.175,
+            "apwr_w": 3.704
+          },
+          "1.0s": {
+            "g_db": -2.988,
+            "mpwr_w": 5.234,
+            "apwr_w": 3.646
+          },
+          "2.0s": {
+            "g_db": -2.971,
+            "mpwr_w": 6.264,
+            "apwr_w": 3.66
+          },
+          "5.0s": {
+            "g_db": -3.044,
+            "mpwr_w": 6.853,
+            "apwr_w": 3.685
+          },
+          "15.0s": {
+            "g_db": -3.08,
+            "mpwr_w": 6.942,
+            "apwr_w": 3.709
+          },
+          "30.0s": {
+            "g_db": -3.013,
+            "mpwr_w": 6.947,
+            "apwr_w": 3.711
+          },
+          "65.0s": {
+            "g_db": -2.91,
+            "mpwr_w": 6.947,
+            "apwr_w": 3.711
+          }
+        }
+      }
+    ],
+    "AID37": [
+      {
+        "db_fs": -12,
+        "t_onset_s": 0.683,
+        "min_g_db": -1.991,
+        "samples": {
+          "0.5s": {
+            "g_db": 0.06,
+            "mpwr_w": 1.404,
+            "apwr_w": 1.823
+          },
+          "1.0s": {
+            "g_db": -0.537,
+            "mpwr_w": 2.154,
+            "apwr_w": 1.618
+          },
+          "2.0s": {
+            "g_db": -1.341,
+            "mpwr_w": 2.576,
+            "apwr_w": 1.39
+          },
+          "5.0s": {
+            "g_db": -1.883,
+            "mpwr_w": 2.249,
+            "apwr_w": 1.283
+          },
+          "15.0s": {
+            "g_db": -1.865,
+            "mpwr_w": 2.178,
+            "apwr_w": 1.302
+          },
+          "30.0s": {
+            "g_db": -1.815,
+            "mpwr_w": 2.172,
+            "apwr_w": 1.299
+          },
+          "65.0s": {
+            "g_db": -1.709,
+            "mpwr_w": 2.173,
+            "apwr_w": 1.3
+          }
+        }
+      },
+      {
+        "db_fs": -6,
+        "t_onset_s": 0.171,
+        "min_g_db": -3.117,
+        "samples": {
+          "0.5s": {
+            "g_db": -2.95,
+            "mpwr_w": 3.539,
+            "apwr_w": 3.344
+          },
+          "1.0s": {
+            "g_db": -2.95,
+            "mpwr_w": 4.65,
+            "apwr_w": 3.345
+          },
+          "2.0s": {
+            "g_db": -2.948,
+            "mpwr_w": 5.715,
+            "apwr_w": 3.346
+          },
+          "5.0s": {
+            "g_db": -3.046,
+            "mpwr_w": 6.284,
+            "apwr_w": 3.349
+          },
+          "15.0s": {
+            "g_db": -3.098,
+            "mpwr_w": 6.334,
+            "apwr_w": 3.358
+          },
+          "30.0s": {
+            "g_db": -3.023,
+            "mpwr_w": 6.348,
+            "apwr_w": 3.365
+          },
+          "65.0s": {
+            "g_db": -2.912,
+            "mpwr_w": 6.36,
+            "apwr_w": 3.371
+          }
+        }
+      },
+      {
+        "db_fs": 0,
+        "t_onset_s": 0.171,
+        "min_g_db": -3.164,
+        "samples": {
+          "0.5s": {
+            "g_db": -2.996,
+            "mpwr_w": 11.789,
+            "apwr_w": 15.301
+          },
+          "1.0s": {
+            "g_db": -2.994,
+            "mpwr_w": 18.509,
+            "apwr_w": 15.307
+          },
+          "2.0s": {
+            "g_db": -2.99,
+            "mpwr_w": 24.963,
+            "apwr_w": 15.321
+          },
+          "5.0s": {
+            "g_db": -3.082,
+            "mpwr_w": 28.435,
+            "apwr_w": 15.355
+          },
+          "15.0s": {
+            "g_db": -3.121,
+            "mpwr_w": 28.809,
+            "apwr_w": 15.446
+          },
+          "30.0s": {
+            "g_db": -3.035,
+            "mpwr_w": 28.958,
+            "apwr_w": 15.522
+          },
+          "65.0s": {
+            "g_db": -2.914,
+            "mpwr_w": 29.078,
+            "apwr_w": 15.584
+          }
+        }
+      }
+    ]
+  }
+}

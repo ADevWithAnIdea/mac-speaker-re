@@ -1,0 +1,416 @@
+{
+  "generated_utc": "2026-12-01T10:35:31.342143+00:00",
+  "clean_room_attestation": "All findings, parameters, impulse responses, and reconstructed DSP models were derived strictly from: (1) Apple tuning data files in /System/Library/Audio/Tunings/AID37/DSP/, (2) public AudioUnit C API parameter metadata (kAudioUnitProperty_ParameterList / ParameterInfo), and (3) black-box input/output audio measurements via AudioUnitRender. No Apple binary was inspected, disassembled, decompiled, or symbol/string-dumped.",
+  "environment": {
+    "os": "macOS 27.2.1 (26B131)",
+    "arch": "arm64",
+    "sample_rate_hz": 48000,
+    "block_size_frames": 512
+  },
+  "tuning_inputs": [
+    {
+      "path": "/System/Library/Audio/Tunings/AID37/DSP/Graphs/builtin_speaker_out.dspg",
+      "relpath": "/System/Library/Audio/Tunings/AID37/DSP/Graphs/builtin_speaker_out.dspg",
+      "bytes": 5486,
+      "sha256": "beef30a81c1867547bd20a7aea269efc0f21e97b4c0ea7b99313b29c0aa5e030"
+    },
+    {
+      "path": "/System/Library/Audio/Tunings/AID37/DSP/Strips/builtin_speaker_out_general.austrip",
+      "relpath": "/System/Library/Audio/Tunings/AID37/DSP/Strips/builtin_speaker_out_general.austrip",
+      "bytes": 69286,
+      "sha256": "e00d739a98d7b99dff22481204e45e2da9389c0a929cf712e5695f679c542723"
+    },
+    {
+      "path": "/System/Library/Audio/Tunings/AID37/DSP/Strips/builtin_speaker_out_general.propstrip",
+      "relpath": "/System/Library/Audio/Tunings/AID37/DSP/Strips/builtin_speaker_out_general.propstrip",
+      "bytes": 209,
+      "sha256": "0400c4af65410bd224b9cb1502e227b2e976efea6d55012ae37a54d4933298d8"
+    },
+    {
+      "path": "/System/Library/Audio/Tunings/AID37/DSP/Strips/aid37-aufx-flow-appl.plist",
+      "relpath": "/System/Library/Audio/Tunings/AID37/DSP/Strips/aid37-aufx-flow-appl.plist",
+      "bytes": 16922,
+      "sha256": "4e0d614ffecc9b068e961daaf10c9a294d200679df4442ef611c494391adf729"
+    }
+  ],
+  "host_and_scripts": [
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/host.m",
+      "relpath": "host.m",
+      "bytes": 31719,
+      "sha256": "3435c41e47042afbbfb328835e880cd38c3537f872fe2e118333ba487b7e1cf3"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/host",
+      "relpath": "host",
+      "bytes": 70808,
+      "sha256": "3f3ce333affc35f426a78e7b884ab90b8b02d5cf6e966f9e2fa556c36c5a1c62"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/dsp_fast.c",
+      "relpath": "dsp_fast.c",
+      "bytes": 8009,
+      "sha256": "28f48e0b9e5b9930e07a97ce954517180901b3af1d76f1cd72d9521045b415cc"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/libdsp_fast.dylib",
+      "relpath": "libdsp_fast.dylib",
+      "bytes": 34016,
+      "sha256": "8b72530bf2ba41f32810dcdc1ddd443552430b00496b248adc5e6fda481cfe38"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/make_stimuli.py",
+      "relpath": "make_stimuli.py",
+      "bytes": 13370,
+      "sha256": "b208fee74cba6e3ae6ace185bd2246200c6af01b51f44eefa292d174bf8a1394"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/run_captures.py",
+      "relpath": "run_captures.py",
+      "bytes": 5965,
+      "sha256": "f3d56d239ebfdef6b7156d2f59e3d0f41c7dc767781cfe190966f9cbd1cb02bc"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/reconstruct.py",
+      "relpath": "reconstruct.py",
+      "bytes": 25604,
+      "sha256": "bd8df967fc2cc89fca8de1257782aaa9030823a3a7aef3ba1bc1a880ce440894"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/analysis/01_linear_stages.py",
+      "relpath": "analysis/01_linear_stages.py",
+      "bytes": 11901,
+      "sha256": "a7483f52668a98019b7fa87bee4172f309d618d9b46ba7fa5c49ba3d587dcf2b"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/analysis/02_nonlinear_stages.py",
+      "relpath": "analysis/02_nonlinear_stages.py",
+      "bytes": 15318,
+      "sha256": "38bd64b0fdc0deb9c4b973389b8e9d5d85d9a1332a9c8d87d54283b490948a0f"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/analysis/03_deep_probes.py",
+      "relpath": "analysis/03_deep_probes.py",
+      "bytes": 21186,
+      "sha256": "52eae7844f85c49c6b75fa327742e19f15aa1a1f69e7d290a2a0f7039949973c"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/analysis/04_exact_formulas.py",
+      "relpath": "analysis/04_exact_formulas.py",
+      "bytes": 10966,
+      "sha256": "ee22158bb74b1d9f662247d7cc1f5de8ad082d13e96556dd5ccfd58925aa2e5d"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/analysis/05_verify_tone_types_and_morph.py",
+      "relpath": "analysis/05_verify_tone_types_and_morph.py",
+      "bytes": 5338,
+      "sha256": "4db9a52dc408c0518e095c84385ebc16896252916268529dfdeaaeb5e189034c"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/make_manifest.py",
+      "relpath": "make_manifest.py",
+      "bytes": 13977,
+      "sha256": "80dfe059343b0968e082542c1b014057dd2a183cea3f34780ecf89c652eb891c"
+    }
+  ],
+  "stimuli": [
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/stimuli/bass_sines.wav",
+      "relpath": "stimuli/bass_sines.wav",
+      "bytes": 9408058,
+      "sha256": "ae04a9be5ef47244efebb63b86796b45ed8ad54cc54ce8ae62af7833cac96dc2"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/stimuli/dynamic_probe.wav",
+      "relpath": "stimuli/dynamic_probe.wav",
+      "bytes": 13824058,
+      "sha256": "e19891c02409923a5b91147b965d6f1633154c2d437a5ef90c15201c1f74b83d"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/stimuli/impulse_LR_m40.wav",
+      "relpath": "stimuli/impulse_LR_m40.wav",
+      "bytes": 768058,
+      "sha256": "3963363e8b2fe4833be5d3d80cc469400aacdf7ac8f9642bd2f0262226e4c5fb"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/stimuli/impulse_LR_m6.wav",
+      "relpath": "stimuli/impulse_LR_m6.wav",
+      "bytes": 768058,
+      "sha256": "312841661c1668245257ae51496d82386eb6ddbbe757d332924ea51ad1857b18"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/stimuli/impulse_L_m40.wav",
+      "relpath": "stimuli/impulse_L_m40.wav",
+      "bytes": 768058,
+      "sha256": "caae16360c9bc3383023fcc94d51e84b549bf82042d9705aec903bfaf5a85023"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/stimuli/impulse_L_m6.wav",
+      "relpath": "stimuli/impulse_L_m6.wav",
+      "bytes": 768058,
+      "sha256": "cef5137b78e93ab0e3eb34f33a4e0b2bce44b0b2c0fc726033733fd022ce2a4e"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/stimuli/impulse_R_m40.wav",
+      "relpath": "stimuli/impulse_R_m40.wav",
+      "bytes": 768058,
+      "sha256": "13c8c94e0b4a0efd53717994b0e8fb2f5723746b04fbae03e634c4a2afc05445"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/stimuli/music_synth.wav",
+      "relpath": "stimuli/music_synth.wav",
+      "bytes": 3840058,
+      "sha256": "c4404b2335c8126c06a20d1c0d9358811540c9ee929369edee36ea5146d36087"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/stimuli/speech.wav",
+      "relpath": "stimuli/speech.wav",
+      "bytes": 3718186,
+      "sha256": "5bc84c580cd4234d37f5580c60cc6082788c5793d55a957480d920fe36f00fa0"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/stimuli/step_transients.wav",
+      "relpath": "stimuli/step_transients.wav",
+      "bytes": 2304058,
+      "sha256": "17740612e1ed24730a68f6615012be6dd18fb6f43bd271208b397c38d68c5991"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/stimuli/stepped_pink.wav",
+      "relpath": "stimuli/stepped_pink.wav",
+      "bytes": 6144058,
+      "sha256": "7be3c84f816f1a0db40c548ad90aa95375da9ecc382b889d31d021bbbeeae093"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/stimuli/stepped_pink_mono.wav",
+      "relpath": "stimuli/stepped_pink_mono.wav",
+      "bytes": 6144058,
+      "sha256": "58686f6642af5331d51e45e84a289dfdcee5f044333a25d3918ca8c94a7c4018"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/stimuli/sweep_L_m35.wav",
+      "relpath": "stimuli/sweep_L_m35.wav",
+      "bytes": 2304058,
+      "sha256": "b7ee0e31716c845c03f032482e312babf2512ec448fa522fc030d9d9d7c795d9"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/stimuli/sweep_m35.wav",
+      "relpath": "stimuli/sweep_m35.wav",
+      "bytes": 2304058,
+      "sha256": "e719ede9a6f7b0ff8d56c540c9bc35c9fbb4af6503a81f62de7ef02a1a5eb53b"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/stimuli/sweep_m6.wav",
+      "relpath": "stimuli/sweep_m6.wav",
+      "bytes": 2304058,
+      "sha256": "47cd31a0f80259de2a17a811f6258309b4f7a0a49b64800acaea97742ce3b64e"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/stimuli/system_sounds.wav",
+      "relpath": "stimuli/system_sounds.wav",
+      "bytes": 4905130,
+      "sha256": "b83dd943996d985d2046f53023910f43044ef5faf8d67f8838e0452177ed4d5b"
+    }
+  ],
+  "raw_results_and_logs": [
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/introspect.txt",
+      "relpath": "introspect.txt",
+      "bytes": 544277,
+      "sha256": "89277b6c7daa245630956e18795accc509c83df3e72b2a46bce59cf5f2b812ae"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/introspect_summary.txt",
+      "relpath": "introspect_summary.txt",
+      "bytes": 65766,
+      "sha256": "6d23dc55a608d05bef4e185d1caf3dacbdcd08a0e77271feea4339d18ff1368c"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/capture_commands.log",
+      "relpath": "capture_commands.log",
+      "bytes": 60166,
+      "sha256": "e223daf6eaa53514c7b98ebbc07c52a7970707464affbde141bd38ae3d05bdbc"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/probes_deep/deep_commands.log",
+      "relpath": "probes_deep/deep_commands.log",
+      "bytes": 9677,
+      "sha256": "2413614ff3dcb64d54ccc5dafabd14a906aa53eeebc46eb385507e0f9c22d711"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/results/01_linear_stages.json",
+      "relpath": "results/01_linear_stages.json",
+      "bytes": 15777,
+      "sha256": "271f3deac67be3b02f9d8093a6246f9e58dc5aa541141a795283b4afe04eab0c"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/results/02_nonlinear_stages.json",
+      "relpath": "results/02_nonlinear_stages.json",
+      "bytes": 31663,
+      "sha256": "6c7965fa4e2aae6cba9d9c7c80d6cc00ec94273f85c6e44d5a7b3c76ba2d2312"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/results/03_deep_id.json",
+      "relpath": "results/03_deep_id.json",
+      "bytes": 32517,
+      "sha256": "095b5ec475b62314ea66711223202ac9d91bc0afbaa03d83a6375d9855242bb5"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/results/05_tone_and_cf_details.json",
+      "relpath": "results/05_tone_and_cf_details.json",
+      "bytes": 3299,
+      "sha256": "864a428f409224b526c700bdd538b7a221e31f571a836066d80e2130ccbe9a53"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/results/reconstruct_benchmark.json",
+      "relpath": "results/reconstruct_benchmark.json",
+      "bytes": 19724,
+      "sha256": "bfcef195f75864a8dbcecedd4d559222462033c2bdbe890215b35fff8a88808c"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/results/xtc_ir.npz",
+      "relpath": "results/xtc_ir.npz",
+      "bytes": 66510,
+      "sha256": "cb2359c14851eb3361cdd41cc681aa9a32783cd74845f39011a28cc35628217e"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/results/tone3_ir.npz",
+      "relpath": "results/tone3_ir.npz",
+      "bytes": 262400,
+      "sha256": "a8a11163ed429eeac4f74c12be1857768e4a400194b1fe4b6a8c70ebb2456cfb"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/results/lsm_ir.npz",
+      "relpath": "results/lsm_ir.npz",
+      "bytes": 262400,
+      "sha256": "aea9bcd45ebcd8c4657fe170fb28e51ceecf29bc2bdc92b427ecbcb95c6b6793"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/results/comp_band_irs.npz",
+      "relpath": "results/comp_band_irs.npz",
+      "bytes": 263110,
+      "sha256": "9721f8e95775f183d55e98cbd7b9d81aeb0d8b7cc611b1eabbcb983bdf16b2f6"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/results/cfhf_ir.npz",
+      "relpath": "results/cfhf_ir.npz",
+      "bytes": 1280,
+      "sha256": "7738893096bfcedbe1793690c8a62de6e390e71c07a45b21e767112ace26dfe6"
+    }
+  ],
+  "key_captures_sample": [
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/captures/music_synth_v050_Poff/10_LSM.f32",
+      "relpath": "captures/music_synth_v050_Poff/10_LSM.f32",
+      "bytes": 7680000,
+      "sha256": "53dfc7f21663b18d4a145ea236d4fdcac0b782d0c3f6ba59f1a703b9a45f5ec1"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/captures/music_synth_v100_Poff/10_LSM.f32",
+      "relpath": "captures/music_synth_v100_Poff/10_LSM.f32",
+      "bytes": 7680000,
+      "sha256": "824dd8c9f21624dce911513816c2e68fdf85dd152db1a86ba8f922303ea0cdf6"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/captures/music_synth_v100_Pdef/10_LSM.f32",
+      "relpath": "captures/music_synth_v100_Pdef/10_LSM.f32",
+      "bytes": 7680000,
+      "sha256": "4061b1e3e28dead4236017f12e146816c95e6cdb7897aa6be63cbc413d07354f"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/captures/speech_v050_Poff/10_LSM.f32",
+      "relpath": "captures/speech_v050_Poff/10_LSM.f32",
+      "bytes": 7436256,
+      "sha256": "2f6635d750e0f97f88e6d330c0d6aac43440f2ff2e8557b1ed67ba6af7c7a3ba"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/captures/speech_v100_Poff/10_LSM.f32",
+      "relpath": "captures/speech_v100_Poff/10_LSM.f32",
+      "bytes": 7436256,
+      "sha256": "2ff72ab4da373c0b5e19fa8fb4999f339841fb58e2b386aa7806c77bb8b33fc2"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/captures/system_sounds_v050_Poff/10_LSM.f32",
+      "relpath": "captures/system_sounds_v050_Poff/10_LSM.f32",
+      "bytes": 9810144,
+      "sha256": "b0594709f86544d7061e9457e71a2e9dfb4cac6d9af36bbb677d317d1c4d8063"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/captures/system_sounds_v100_Poff/10_LSM.f32",
+      "relpath": "captures/system_sounds_v100_Poff/10_LSM.f32",
+      "bytes": 9810144,
+      "sha256": "62f9e8046d4c525562af7727a69a44449e3ab82c5649ca7801b0dc188cf8dd57"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/captures/system_sounds_v100_Pdef/10_LSM.f32",
+      "relpath": "captures/system_sounds_v100_Pdef/10_LSM.f32",
+      "bytes": 9810144,
+      "sha256": "b75cf61abeefb2975edc243be7630004865f33cbb5fe5d3a14360db9704e216a"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/isolated/XTC__impulse_L_m40_v100.f32",
+      "relpath": "isolated/XTC__impulse_L_m40_v100.f32",
+      "bytes": 768000,
+      "sha256": "3b4da54ba78bb5561a64e7bc4551664b81a49b915d01f549fba86be4c8b642a1"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/isolated/Tone3__impulse_LR_m40_v100.f32",
+      "relpath": "isolated/Tone3__impulse_LR_m40_v100.f32",
+      "bytes": 1536000,
+      "sha256": "2f665848fb37fcba5bb87c46fb35624ed3c614ea3a844770f35f68d750af26b9"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/isolated/LSM__impulse_LR_m40_v100.f32",
+      "relpath": "isolated/LSM__impulse_LR_m40_v100.f32",
+      "bytes": 1536000,
+      "sha256": "63507e74831e586ca9f2f56e0e7f612c1b15c20c1608615d7414095069a0755b"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/isolated/VirtBass__bass_sines_v100.f32",
+      "relpath": "isolated/VirtBass__bass_sines_v100.f32",
+      "bytes": 9408000,
+      "sha256": "ac7d14c71973d2ba29ead625024f6cf2e8a3a35e15c57a4cf55f4b5f6cbdf402"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/isolated/Comp__dynamic_probe_v100.f32",
+      "relpath": "isolated/Comp__dynamic_probe_v100.f32",
+      "bytes": 13824000,
+      "sha256": "1564d42a7d50aebf0e3d635867b3bc4ad7473ac44581d7c8cfa6e2364e7f9ec0"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/isolated/ControlFreakLF__stepped_pink_v100.f32",
+      "relpath": "isolated/ControlFreakLF__stepped_pink_v100.f32",
+      "bytes": 6144000,
+      "sha256": "bae48d06956b4e9ba164cf82857b59900b107890a76819b1c15e058c39a73cf9"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/isolated/ControlFreakHF__stepped_pink_v100.f32",
+      "relpath": "isolated/ControlFreakHF__stepped_pink_v100.f32",
+      "bytes": 6144000,
+      "sha256": "728f7b2069e863f02e96bdb4413507747c44fcaa98ac5dcee65a9d83bfb67eb6"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/probes_deep/vb_dry_imp_L.f32",
+      "relpath": "probes_deep/vb_dry_imp_L.f32",
+      "bytes": 768000,
+      "sha256": "37fff93964fad5d5fb2bf48ed3617f3d27f92edb165a2f5d2cb1ae11b727d69a"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/probes_deep/ControlFreakLF_satonly_ramp.f32",
+      "relpath": "probes_deep/ControlFreakLF_satonly_ramp.f32",
+      "bytes": 384000,
+      "sha256": "be26458b5c780ce3f0c8e75dd90a79e6855f03eee503761070a4d985cf42dd59"
+    },
+    {
+      "path": "/Users/user/gravity/audio_investigation/stage_analysis/probes_deep/ControlFreakHF_satonly_ramp.f32",
+      "relpath": "probes_deep/ControlFreakHF_satonly_ramp.f32",
+      "bytes": 384000,
+      "sha256": "2c4bdf6c294e920b459de8d1c928f379acdda3863aad5f1bdaee57fbd0d4ed5a"
+    }
+  ],
+  "inventory_counts": {
+    "full_pipeline_tap_files": 616,
+    "isolated_box_files": 165,
+    "deep_probe_files": 67,
+    "stimulus_wav_files": 16
+  }
+}

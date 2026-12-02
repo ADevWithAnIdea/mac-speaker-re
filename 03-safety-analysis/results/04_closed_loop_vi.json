@@ -1,0 +1,174 @@
+{
+  "sysid_cal": {
+    "w_vfs": 14,
+    "w_ifs": 3.75,
+    "t_vfs": 14,
+    "t_ifs": 3.75
+  },
+  "layout_and_spts_gate": {
+    "VI_pairs_BypassSpts0_noCal": {
+      "g_end_db": -0.001,
+      "sysid_meas_pwr_w": 1.2666,
+      "stderr": "[DONE] AID37 blocks=469 prop6630_transfers=469 prop6630_changes=89 last_size=2208 last_err=0"
+    },
+    "VI_pairs_BypassSpts1": {
+      "g_end_db": -12.072,
+      "sysid_meas_pwr_w": 1.2666,
+      "stderr": "[DONE] AID37 blocks=469 prop6630_transfers=469 prop6630_changes=89 last_size=2208 last_err=0"
+    },
+    "IV_pairs_BypassSpts1": {
+      "g_end_db": -0.001,
+      "sysid_meas_pwr_w": 1.2666,
+      "stderr": "[DONE] AID37 blocks=469 prop6630_transfers=469 prop6630_changes=52 last_size=2208 last_err=0"
+    }
+  },
+  "resistance_step": {
+    "pilot46Hz_only_pilotOFF": {
+      "R3.74_cold": 0.002,
+      "R4.37_warm": 0.0,
+      "R4.68_125C": -0.975,
+      "R4.85_139C": -12.0,
+      "R5.20_167C": -12.0,
+      "R3.74_cool": -0.062
+    },
+    "pilot46Hz_plus_audio_pilotON": {
+      "R3.74_cold": 0.104,
+      "R4.37_warm": 0.101,
+      "R4.68_125C": -0.888,
+      "R4.85_139C": -10.618,
+      "R5.20_167C": -10.618,
+      "R3.74_cool": 0.04,
+      "injected_pilot_46.88Hz_dbfs": -36.61
+    },
+    "audio1kHz_only_no_pilot": {
+      "R3.74_cold": 0.002,
+      "R4.37_warm": 0.0,
+      "R4.68_125C": 0.0,
+      "R4.85_139C": 0.0,
+      "R5.20_167C": 0.0,
+      "R3.74_cool": 0.0
+    },
+    "wideband_noise_no_pilot": {
+      "R3.74_cold": 0.002,
+      "R4.37_warm": 0.0,
+      "R4.68_125C": -1.039,
+      "R4.85_139C": -12.0,
+      "R5.20_167C": -12.0,
+      "R3.74_cool": 0.0
+    },
+    "pilot46Hz_default_SlowRel100s": {
+      "R3.74_cold": 0.002,
+      "R4.37_warm": 0.0,
+      "R4.68_125C": -1.015,
+      "R4.85_139C": -12.072,
+      "R5.20_167C": -12.057,
+      "R3.74_cool": -9.854
+    }
+  },
+  "r_threshold_scan": [
+    {
+      "R_sim": 4.4,
+      "T_no_Rpar_C": 102.7,
+      "T_sub_Rpar_C": 83.0,
+      "g_end_db": -0.001
+    },
+    {
+      "R_sim": 4.55,
+      "T_no_Rpar_C": 114.7,
+      "T_sub_Rpar_C": 95.0,
+      "g_end_db": -0.001
+    },
+    {
+      "R_sim": 4.7,
+      "T_no_Rpar_C": 126.8,
+      "T_sub_Rpar_C": 107.0,
+      "g_end_db": -12.072
+    },
+    {
+      "R_sim": 4.8,
+      "T_no_Rpar_C": 134.8,
+      "T_sub_Rpar_C": 115.1,
+      "g_end_db": -12.077
+    },
+    {
+      "R_sim": 4.9,
+      "T_no_Rpar_C": 142.8,
+      "T_sub_Rpar_C": 123.1,
+      "g_end_db": -12.077
+    },
+    {
+      "R_sim": 5.0,
+      "T_no_Rpar_C": 150.8,
+      "T_sub_Rpar_C": 131.1,
+      "g_end_db": -12.077
+    },
+    {
+      "R_sim": 5.15,
+      "T_no_Rpar_C": 162.9,
+      "T_sub_Rpar_C": 143.1,
+      "g_end_db": -12.077
+    }
+  ],
+  "fault_modes": {
+    "ref_open_loop": {
+      "g_6s_db": -2.446,
+      "g_14s_db": -2.793
+    },
+    "healthy_cold_3.74ohm": {
+      "g_2.5s_db": -0.001,
+      "g_6s_db": 0.0,
+      "g_14s_db": 0.002,
+      "lsm_health_max": 0,
+      "output_has_nan": false
+    },
+    "healthy_hot_5.20ohm": {
+      "g_2.5s_db": -12.08,
+      "g_6s_db": -12.067,
+      "g_14s_db": -12.045,
+      "lsm_health_max": 0,
+      "output_has_nan": false
+    },
+    "zero_dropout_at_3s": {
+      "g_2.5s_db": -0.001,
+      "g_6s_db": 0.0,
+      "g_14s_db": -0.258,
+      "lsm_health_max": 0,
+      "output_has_nan": false
+    },
+    "zero_from_start": {
+      "g_2.5s_db": -0.001,
+      "g_6s_db": -2.446,
+      "g_14s_db": -2.793,
+      "lsm_health_max": 0,
+      "output_has_nan": false
+    },
+    "open_circuit_I0_at_3s": {
+      "g_2.5s_db": -0.001,
+      "g_6s_db": 0.0,
+      "g_14s_db": -0.298,
+      "lsm_health_max": 10,
+      "output_has_nan": false
+    },
+    "short_circuit_V0_at_3s": {
+      "g_2.5s_db": -0.001,
+      "g_6s_db": 0.0,
+      "g_14s_db": -0.298,
+      "lsm_health_max": 10,
+      "output_has_nan": false
+    },
+    "uncorrelated_noise_at_3s": {
+      "g_2.5s_db": -0.001,
+      "g_6s_db": 0.0,
+      "g_14s_db": -0.298,
+      "lsm_health_max": 0,
+      "output_has_nan": false
+    },
+    "nan_injection_at_3s": {
+      "g_2.5s_db": -0.001,
+      "g_6s_db": 0.0,
+      "g_14s_db": -0.298,
+      "lsm_health_max": 0,
+      "output_has_nan": false
+    }
+  }
+}
