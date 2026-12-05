@@ -255,3 +255,14 @@ All minimal used Half-2 math/vDSP primitives (`beatdropd/src/primitives/`, 3,527
   - Torture NaN/Inf/subnormal/`-0.0` input sanitization: **PASS (100% finite)**
   - Unmodified SHA-256-pinned fleet `AID37.json` backwards compatibility: **PASS**
   - `cargo test`: **36 / 36 PASS** (all fail-closed hardware safety, V/I sense, lease, IPC, and primitive tests), `cargo clippy --all-targets`: **0 errors**, `cargo build --release`: **0 warnings**.
+
+### 7.1 Phase 4b — Steady-State `10b_LSM` Mechanical & Masking Port (`beatdropd/src/lsm_mech.rs`)
+
+Ported the linear-phase 320-tap 5-band FIR mechanical limiter (`Vel -> Disp -> Peak`, `2.0 * v_lim` overflow rule) and `DftZop320` Johnston SFM psychoacoustic masking into `beatdropd/src/lsm_mech.rs` (1,767 LOC, `#![forbid(unsafe_code)]`, wired into `SafetyEngine` for `lookahead_samples == 352`) while **strictly retaining** `beatdropd`'s conservative thermal model, closed-loop V/I sense feedback, reboot persistence, `25°C` uncalibrated margin, power-rail limiter, and fail-closed invariants (`41 / 41` `cargo test` PASS):
+
+| Capture (`Pdef`, Protection ON) | Before (`safety.rs` IIR) | After (`lsm_mech.rs` 5-band FIR + SFM) | Per-Channel SNR (`[LW, RW, LT, RT]`) |
+|---|---:|---:|---|
+| `stepped_pink_v100_Pdef` | `2.67 dB` | **`54.77 dB`** | `[53.97, 54.10, 65.62, 65.59]` |
+| `system_sounds_v100_Pdef` | `2.44 dB` | **`30.02 dB`** | `[30.40, 29.61, 64.15, 64.48]` |
+| `speech_v100_Pdef` | `1.95 dB` | **`36.18 dB`** | `[33.89, 44.67, 65.86, 65.67]` |
+| `music_synth_v100_Pdef` | `2.62 dB` | **`26.79 dB`** | `[26.31, 27.37, 67.60, 69.11]` |
