@@ -1,0 +1,89 @@
+#include <Accelerate/Accelerate.h>
+#include <math.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+static float step_ulp(float x, int d) {
+    uint32_t u; memcpy(&u, &x, 4);
+    if (x >= 0.0f) u = (uint32_t)((int32_t)u + d);
+    else u = (uint32_t)((int32_t)u - d);
+    float r; memcpy(&r, &u, 4);
+    return r;
+}
+
+static double ss_vdsp_zero(const double c[5], float val, int bs) {
+    vDSP_biquadm_Setup st = vDSP_biquadm_CreateSetup(c, 1, 1);
+    float in[16], out[16];
+    for (int i = 0; i < bs; i++) in[i] = val;
+    const float *ins[1] = {in};
+    float *outs[1] = {out};
+    int nblk = 24576 / bs;
+    double acc = 0.0; int cnt = 0;
+    for (int b = 0; b < nblk; b++) {
+        vDSP_biquadm(st, ins, 1, outs, 1, (vDSP_Length)bs);
+        if (b >= (nblk * 5) / 6) {
+            for (int i = 0; i < bs; i++) acc += out[i];
+            cnt += bs;
+        }
+    }
+    vDSP_biquadm_DestroySetup(st);
+    return acc / cnt;
+}
+
+static void meas_tri_exact(float b0, float b1, float b2, float a1, float a2, int *out_slope, double *out_max, double *out_min) {
+    float z1 = 0.251f * (1.0f - b0), z2 = 0.251f * (b2 - a2);
+    float y = 0.0f;
+    for (int i = 0; i < 4500; i++) {
+        y = fmaf(b0, 1.0f, z1);
+        z1 = fmaf(-a1, y, fmaf(b1, 1.0f, z2));
+        z2 = fmaf(b2, 1.0f, -a2 * y);
+    }
+    double mn = 1e9, mx = -1e9;
+    float prev = y;
+    int hist[64] = {0};
+    for (int i = 0; i < 12000; i++) {
+        y = fmaf(b0, 1.0f, z1);
+        z1 = fmaf(-a1, y, fmaf(b1, 1.0f, z2));
+        z2 = fmaf(b2, 1.0f, -a2 * y);
+        if (y < mn) mn = y;
+        if (y > mx) mx = y;
+        int d = (int)llround(fabs((double)y - (double)prev) * ldexp(1.0, 24));
+        if (d >= 0 && d < 64) hist[d]++;
+        prev = y;
+    }
+    int best_d = 0;
+    for (int d = 1; d < 64; d++) if (hist[d] > hist[best_d]) best_d = d;
+    *out_slope = best_d;
+    *out_max = mx;
+    *out_min = mn;
+}
+
+int main(void) {
+    /* Print ALL (a1, a2) with sum=114 around -1.995975.. -1.995960 at nominal b0 = 1.710e-6 AND also check b0 sensitivity! */
+    float a1_start = -1.996005f;
+    int n_sl14 = 0, n_mx = 0, n_y7 = 0;
+    for (int da1 = 0; da1 < 550; da1++) {
+        float a1 = step_ulp(a1_start, da1);
+        float a2 = (float)(-1.0 - (double)a1 + 114.0 * ldexp(1.0, -24));
+        if (fabs((1.0 + (double)a1 + (double)a2) - 114.0 * ldexp(1.0, -24)) > 1e-12) continue;
+        float b0 = 1.7100e-6f;
+        int sl; double mx, mn;
+        meas_tri_exact(b0, 2*b0, b0, a1, a2, &sl, &mx, &mn);
+        if (fabs(mx - 1.0040524) < 0.000015) {
+            n_mx++;
+            if (sl == 14) n_sl14++;
+            double cf[5] = {b0, 2*b0, b0, a1, a2};
+            double y7 = ss_vdsp_zero(cf, 0.44668359f, 1);
+            double s4 = ss_vdsp_zero(cf, 1.0f, 4);
+            double s8 = ss_vdsp_zero(cf, 1.0f, 8);
+            if (n_mx <= 25 || sl == 14) {
+                printf("da1=%3d a1=%.9f a2=%.9f | sl=%2d mx=%.8f | y7=%.7f bs4=%.7f bs8=%.7f\n",
+                       da1, a1, a2, sl, mx, y7, s4, s8);
+            }
+        }
+    }
+    printf("n_mx=%d n_sl14=%d\n", n_mx, n_sl14);
+    return 0;
+}

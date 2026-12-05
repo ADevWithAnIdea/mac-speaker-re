@@ -1,0 +1,140 @@
+{
+  "tracks": {
+    "system_sounds_v025_Poff": {
+      "render_ms": 525.7,
+      "rust_vs_c99_exact": true,
+      "rust_vs_c99_diffs": 0,
+      "rust_vs_c99_n": 2452536,
+      "rust_vs_macos_snr_db": 54.89,
+      "rust_vs_macos_max_abs": 0.00015082955360412598
+    },
+    "system_sounds_v050_Poff": {
+      "render_ms": 460.2,
+      "rust_vs_c99_exact": true,
+      "rust_vs_c99_diffs": 0,
+      "rust_vs_c99_n": 2452536,
+      "rust_vs_macos_snr_db": 53.31,
+      "rust_vs_macos_max_abs": 0.000559002161026001
+    },
+    "system_sounds_v075_Poff": {
+      "render_ms": 456.6,
+      "rust_vs_c99_exact": true,
+      "rust_vs_c99_diffs": 0,
+      "rust_vs_c99_n": 2452536,
+      "rust_vs_macos_snr_db": 55.49,
+      "rust_vs_macos_max_abs": 0.0007678568363189697
+    },
+    "system_sounds_v100_Poff": {
+      "render_ms": 491.7,
+      "rust_vs_c99_exact": true,
+      "rust_vs_c99_diffs": 0,
+      "rust_vs_c99_n": 2452536,
+      "rust_vs_macos_snr_db": 55.25,
+      "rust_vs_macos_max_abs": 0.0011810660362243652
+    },
+    "speech_v100_Poff": {
+      "render_ms": 349.6,
+      "rust_vs_c99_exact": true,
+      "rust_vs_c99_diffs": 0,
+      "rust_vs_c99_n": 1859064,
+      "rust_vs_macos_snr_db": 55.08,
+      "rust_vs_macos_max_abs": 0.002104640007019043
+    },
+    "music_synth_v100_Poff": {
+      "render_ms": 359.3,
+      "rust_vs_c99_exact": true,
+      "rust_vs_c99_diffs": 0,
+      "rust_vs_c99_n": 1920000,
+      "rust_vs_macos_snr_db": 53.17,
+      "rust_vs_macos_max_abs": 0.0021892040967941284
+    },
+    "step_transients_v100_Poff": {
+      "render_ms": 214.7,
+      "rust_vs_c99_exact": true,
+      "rust_vs_c99_diffs": 0,
+      "rust_vs_c99_n": 1152000,
+      "rust_vs_macos_snr_db": 54.52,
+      "rust_vs_macos_max_abs": 0.000749446451663971
+    },
+    "stepped_pink_v100_Pdef": {
+      "render_ms": 575.7,
+      "rust_vs_c99_exact": true,
+      "rust_vs_c99_diffs": 0,
+      "rust_vs_c99_n": 3072000,
+      "rust_vs_macos_snr_db": 54.77,
+      "rust_vs_macos_max_abs": 0.0028697550296783447
+    }
+  },
+  "stage_dumps": {
+    "01_Norm": {
+      "rust_vs_c99_exact": true,
+      "rust_vs_c99_diffs": 0,
+      "rust_vs_c99_n": 1226268,
+      "rust_vs_macos_snr_db": 65.21
+    },
+    "02_VirtBass": {
+      "rust_vs_c99_exact": true,
+      "rust_vs_c99_diffs": 0,
+      "rust_vs_c99_n": 1226268,
+      "rust_vs_macos_snr_db": 65.2
+    },
+    "03_Tone1": {
+      "rust_vs_c99_exact": true,
+      "rust_vs_c99_diffs": 0,
+      "rust_vs_c99_n": 1226268,
+      "rust_vs_macos_snr_db": 61.34
+    },
+    "04_XTC": {
+      "rust_vs_c99_exact": true,
+      "rust_vs_c99_diffs": 0,
+      "rust_vs_c99_n": 1226268,
+      "rust_vs_macos_snr_db": 61.17
+    },
+    "05_Tone2": {
+      "rust_vs_c99_exact": true,
+      "rust_vs_c99_diffs": 0,
+      "rust_vs_c99_n": 1226268,
+      "rust_vs_macos_snr_db": 54.59
+    },
+    "06_AUVolumeTaper": {
+      "rust_vs_c99_exact": true,
+      "rust_vs_c99_diffs": 0,
+      "rust_vs_c99_n": 1226268,
+      "rust_vs_macos_snr_db": 54.59
+    },
+    "07_Comp": {
+      "rust_vs_c99_exact": true,
+      "rust_vs_c99_diffs": 0,
+      "rust_vs_c99_n": 1226268,
+      "rust_vs_macos_snr_db": 54.51
+    },
+    "08_Tone3": {
+      "rust_vs_c99_exact": true,
+      "rust_vs_c99_diffs": 0,
+      "rust_vs_c99_n": 2452536,
+      "rust_vs_macos_snr_db": 55.01
+    },
+    "09_ControlFreak": {
+      "rust_vs_c99_exact": true,
+      "rust_vs_c99_diffs": 0,
+      "rust_vs_c99_n": 2452536,
+      "rust_vs_macos_snr_db": 55.0
+    },
+    "10_LSM": {
+      "rust_vs_c99_exact": true,
+      "rust_vs_c99_diffs": 0,
+      "rust_vs_c99_n": 2452536,
+      "rust_vs_macos_snr_db": 55.25
+    }
+  },
+  "checks": {
+    "total_rust_vs_c99_diffs": 0,
+    "total_rust_vs_c99_floats": 17813208,
+    "determinism_poff": true,
+    "determinism_pdef": true,
+    "torture_all_finite": true,
+    "pdef_vs_macos_snr_db": 2.44,
+    "fleet_aid37_sha256": "30af397b27780d3fef2c68cc1db62dc0754ef0061c149191886e8ff589aecdbc",
+    "fleet_aid37_poff_snr_db": 19.34
+  }
+}

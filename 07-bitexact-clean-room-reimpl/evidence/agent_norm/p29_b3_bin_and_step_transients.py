@@ -1,0 +1,109 @@
+import array
+import math
+import struct
+import sys
+
+sys.path.insert(0, "/Users/user/gravity/audio_investigation/bitexact_reimpl")
+import oracle
+
+SR = 48000
+DC_PROBE = 1.0 / 65536.0
+k200 = math.tan(math.pi * 200.0 / SR)
+b0_200 = struct.unpack("f", struct.pack("f", k200 / (1.0 + k200)))[0]
+a1_200 = struct.unpack("f", struct.pack("f", (k200 - 1.0) / (1.0 + k200)))[0]
+
+def bspline3(u):
+    a = abs(u)
+    if a < 1.0: return (2.0 / 3.0) - a * a + 0.5 * a * a * a
+    elif a < 2.0: t = 2.0 - a; return (t * t * t) / 6.0
+    return 0.0
+
+def pwl_gain(L, T=-12.0, M=8.0, U=9.0, D=10.0):
+    if L <= T - (M + U): return M
+    elif L <= T: return -(M / (M + U)) * (L - T)
+    else: return -((abs(T) - D) / abs(T)) * (L - T)
+
+def eval_curve(L):
+    k0 = math.floor((L + 12.0) / 5.5)
+    return sum(pwl_gain(-12.0 + k * 5.5) * bspline3((L - (-12.0 + k * 5.5)) / 5.5) for k in range(k0 - 1, k0 + 3))
+
+def inv_curve(gdb):
+    lo, hi = -45.0, 20.0
+    if gdb >= 8.0 - 1e-12: return -45.0
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if eval_curve(mid) > gdb: lo = mid
+        else: hi = mid
+    return 0.5 * (lo + hi)
+
+def run_L(x, bs=512, L_init=-18.0):
+    ov = [("Norm", 6, 0.0), ("Norm", 10, 0.0), ("Norm", 28, L_init)]
+    ref = oracle.run_box("Norm", x, 2, block_size=bs, overrides=ov)
+    n = len(x) // 2
+    L_arr = []
+    for b in range(n // bs):
+        i0 = b * bs
+        g1 = ref[2 * (i0 + bs - 1) + 1] / DC_PROBE
+        g2 = ref[2 * (i0 + bs - 2) + 1] / DC_PROBE
+        u = (g1 + a1_200 * g2) / (2.0 * b0_200)
+        L_arr.append(inv_curve(20.0 * math.log10(u)))
+    return L_arr
+
+# 1. Test step threshold at base = -14.3 dBFS (shifted by -0.3 dB!) vs -14.0 dBFS!
+print("=== 1. STEP THRESHOLD AT base = -14.3 dBFS (check if threshold shifts by +0.3 dB or stays at +0.62 dB!) ===")
+n1 = 48 * 4096
+n2 = 16 * 4096
+n = n1 + n2
+for d_db in (0.50, 0.60, 0.65, 0.70, 0.80, 0.90, 1.00):
+    x = array.array("f", [0.0] * (2 * n))
+    a1 = 10.0 ** (-14.3 / 20.0)
+    a2 = 10.0 ** ((-14.3 + d_db) / 20.0)
+    for i in range(n):
+        a = a1 if i < n1 else a2
+        x[2 * i] = a * math.sin(2.0 * math.pi * 12000.0 * i / SR)
+        x[2 * i + 1] = DC_PROBE
+    La = run_L(x, bs=512, L_init=-18.0)
+    print(f"  base=-14.3 +{d_db:.2f} dB: +0:{La[48*8]:8.4f} +1:{La[49*8]:8.4f} +2:{La[50*8]:8.4f} +8:{La[56*8]:8.4f} +15:{La[63*8]:8.4f}")
+
+# 2. Check why step_transients rose at (-10.057, -9.674, -9.353, -9.080) for k = 26, 27, 28, 29!
+# Note: in step_transients, -6 dBFS sine starts at t = 1.000 s (sample 48000 = blk4k 11.72 -> blk 12!)
+# What is the EXACT steady-state L_10logp of step_transients' -6 dBFS 1 kHz tone?
+cap_dir = oracle.CAPTURES_DIR / "step_transients_v100_Poff"
+xin = oracle.read_f32(cap_dir / "00_in.f32")
+ref = oracle.read_f32(cap_dir / "01_Norm.f32")
+nf = len(xin) // 2
+
+b1_0, b1_1, b1_2 = 1.53512485958697, -2.69169618940638, 1.19839281085285
+a1_1, a1_2 = -1.69065929318241, 0.73248077421585
+k80 = math.tan(math.pi * 80.0 / SR)
+nrm = 1.0 / (1.0 + math.sqrt(2.0)*k80 + k80*k80)
+b2_0, b2_1, b2_2 = nrm, -2.0*nrm, nrm
+a2_1, a2_2 = 2.0*(k80*k80 - 1.0)*nrm, (1.0 - math.sqrt(2.0)*k80 + k80*k80)*nrm
+
+z = [[0.0]*4, [0.0]*4]
+p4k = []
+acc = 0.0
+for i in range(nf):
+    if i == 512: z = [[0.0]*4, [0.0]*4]
+    p = 0.0
+    for ch in range(2):
+        xi = xin[2*i + ch]
+        t = b1_0*xi + z[ch][0]; z[ch][0] = b1_1*xi - a1_1*t + z[ch][1]; z[ch][1] = b1_2*xi - a1_2*t
+        w = b2_0*t + z[ch][2]; z[ch][2] = b2_1*t - a2_1*w + z[ch][3]; z[ch][3] = b2_2*t - a2_2*w
+        p += w * w
+    acc += p
+    if (i + 1) % 4096 == 0:
+        p4k.append(acc / 4096.0)
+        acc = 0.0
+
+print("\n=== 2. step_transients p4k[10..32] AND ORACLE L ===")
+for k in range(10, 32):
+    b = k * 8
+    i0 = b * 512
+    best_i, best_x = -1, 0.0
+    for i in range(i0 + 256, i0 + 512):
+        ax = abs(xin[2 * (i - 144)])
+        if ax > best_x: best_x, best_i = ax, i
+    Lr = inv_curve(20.0 * math.log10(ref[2 * best_i] / xin[2 * (best_i - 144)]))
+    Lp = 10.0 * math.log10(max(p4k[k], 1e-18))
+    print(f"  k4k={k:2d} (b512={b:3d}, t={b*512/SR:5.2f}s): 10log10(p4k)={Lp:8.3f}  L_ref={Lr:8.4f}")
