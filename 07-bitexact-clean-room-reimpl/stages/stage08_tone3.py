@@ -62,7 +62,7 @@ class _Tone3SlotC(ctypes.Structure):
 
 
 def _load_lib() -> ctypes.CDLL:
-    if not LIB_PATH.exists():
+    if not LIB_PATH.exists() or SRC_PATH.stat().st_mtime > LIB_PATH.stat().st_mtime:
         subprocess.run(
             [
                 "clang", "-O2", "-ffp-contract=off", "-shared", "-fPIC",
@@ -110,7 +110,7 @@ def load_tone3_params(
         intro = json.load(f)
     box = next(b for b in intro["boxes"] if b["name"] == "Tone3")
     params = {int(p["id"]): float(p["val"]) for p in box["params"]}
-    slot_bases = [int(p["id"]) for p in box["params"] if p["name"] == "state"]
+    slot_bases = [int(p["id"]) for p in box["params"] if p["name"] == "state" and int(p["id"]) < 514]
     if overrides:
         for pid, val in overrides.items():
             params[int(pid)] = float(val)

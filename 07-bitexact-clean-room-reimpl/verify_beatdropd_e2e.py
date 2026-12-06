@@ -33,48 +33,32 @@ import verify_all
 from stages.stage04_xtc import Stage04XTC
 
 BEATDROPD = Path("/Users/user/gravity/beatdropd/target/release/beatdropd")
-FLEET_AID37 = Path("/Users/user/gravity/audio_investigation/fleet_configs/AID37.json")
+SCRIPTS_ROOT = Path("/Users/user/gravity/scripts")
+if str(SCRIPTS_ROOT) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_ROOT))
+from gravity_firmware import beatdrop as fleet_compiler
+
+
+def build_compiled_aid37_config(out_path: Path) -> str:
+    outs = fleet_compiler.compile_aid_dir("/System/Library/Audio/Tunings/AID37", 37)
+    raw = outs["AID37.json"]
+    out_path.write_bytes(raw)
+    return hashlib.sha256(raw).hexdigest()
 
 
 def build_bitexact_aid37_config(out_path: Path) -> str:
-    cfg = json.loads(FLEET_AID37.read_text())
-    intro = oracle.load_introspect("AID37_general")
-    boxes = {b["name"]: {p["id"]: p["val"] for p in b["params"]} for b in intro["boxes"]}
+    outs = fleet_compiler.compile_aid_dir("/System/Library/Audio/Tunings/AID37", 37)
+    cfg = json.loads(outs["AID37.json"])
 
-    # VirtBass: exact fractional orders + nld_type=3
-    vb = cfg["dsp"]["stages"][1]
-    vb["wet_hi_order_f"] = boxes["VirtBass"][5]
-    vb["wet_lo_order_f"] = boxes["VirtBass"][6]
-    vb["nld_type"] = 3
-
-    # XTC: exact 95-tap h_same/h_cross + h_old + dual 100 ms crossfade
+    # Only add macOS startup-crossfade XTC taps/flags for 0-ULP comparison vs native C99
     s4 = Stage04XTC.from_plan("AID37_general", "XTC")
-    xtc = cfg["dsp"]["stages"][3]
+    xtc = [s for s in cfg["dsp"]["stages"] if s["type"] == "xtc"][0]
     xtc["h_same"] = [float(x) for x in s4.h_same]
     xtc["h_cross"] = [float(x) for x in s4.h_cross]
     xtc["h_same_old"] = [float(x) for x in s4.h_same_old]
     xtc["h_cross_old"] = [float(x) for x in s4.h_cross_old]
     xtc["crossfade_ms"] = 100.0
     xtc["dual_crossfade"] = True
-
-    # Tone1 & Tone2: explicit enable_ar per dynamic slot
-    for idx, bname in [(2, "Tone1"), (4, "Tone2")]:
-        dyn_k = 0
-        for sl in cfg["dsp"]["stages"][idx]["slots"]:
-            if sl["filter_type"].startswith("dynamic"):
-                sl["enable_ar"] = int(round(boxes[bname][618 + 3 * dyn_k])) != 0
-                dyn_k += 1
-
-    # ControlFreakHF (stage 9, mask 12) & ControlFreakLF (stage 10, mask 3)
-    cfrk_hf = cfg["dsp"]["stages"][9]
-    cfrk_hf["de_esser_db"] = 12.0
-    cfrk_hf["de_esser_hz"] = 10000.0
-    cfrk_hf["de_esser_q"] = 1.0
-    cfrk_hf["true_peak"] = True
-
-    cfrk_lf = cfg["dsp"]["stages"][10]
-    cfrk_lf["de_esser_db"] = 0.0
-    cfrk_lf["true_peak"] = True
 
     raw = json.dumps(cfg, indent=2).encode()
     out_path.write_bytes(raw)
@@ -242,16 +226,17 @@ def main() -> int:
         all_finite = all(math.isfinite(v) for v in tort_y)
         print(f"  Torture NaN/Inf/subnormal/-0.0 sanitization (8,192 floats): {'PASS (100% finite)' if all_finite else 'FAIL'}")
 
-        # 4. Unmodified SHA-256-pinned fleet AID37.json backwards compatibility
-        fleet_sha = hashlib.sha256(FLEET_AID37.read_bytes()).hexdigest()
+        # 4. Unmodified freshly compiled fleet AID37.json (embedded SHA-256)
+        fleet_cfg = tmp / "AID37.json"
+        fleet_sha = build_compiled_aid37_config(fleet_cfg)
         out_fleet = tmp / "fleet_out.f32"
         subprocess.run([
             str(BEATDROPD), "--render", str(cap / "00_in.f32"), str(out_fleet),
-            "--config", str(FLEET_AID37), "--expected-sha256", fleet_sha,
+            "--config", str(fleet_cfg), "--expected-sha256", fleet_sha,
             "--acoustic-id", "37", "--mvsc", "1.0", "--protection-off",
         ], check=True, capture_output=True)
         cmp_fleet = oracle.compare_f32(oracle.read_f32(cap / "10_LSM.f32"), oracle.read_f32(out_fleet))
-        print(f"  Unmodified SHA-256-pinned fleet AID37.json (Poff): PASS (sha={fleet_sha[:12]}...) | vs macOS: SNR={cmp_fleet['snr_db']:.2f} dB")
+        print(f"  Unmodified compiled fleet AID37.json (Poff): PASS (sha={fleet_sha[:12]}...) | vs macOS: SNR={cmp_fleet['snr_db']:.2f} dB")
 
         report["checks"] = {
             "total_rust_vs_c99_diffs": total_rust_vs_c_diffs,

@@ -55,7 +55,8 @@
 #define TW_IR_LEN   1024  /* aid37-aufx-flow-appl.plist TweeterResponse IR length */
 #define TW_RING_LEN 2048  /* power-of-2 ring >= TW_IR_LEN + MASK_DFT_LEN */
 #define TW_RING_MASK (TW_RING_LEN - 1)
-#define MASK_DFT_LEN 320  /* exact 320-pt DFT (df = 150.0 Hz, proven to 0.001 Hz in p131-p135!) */
+#define MASK_DFT_LEN 640  /* exact 640-pt DFT (df = 75.0 Hz, proven by MaskBandMin 75 Hz steps!) */
+#define MASK_WIN_LEN 608  /* exact 608-sample Hann window zero-padded to 640 (proven to 0.0001!) */
 
 /* =========================================================================
  * Exact 0-ULP 3-tier vectorized TDF-II biquad (identical to stage10a_lsm_poff)
@@ -279,24 +280,37 @@ typedef struct {
     /* Thiele-Small velocity & displacement predictor biquads (pre-limiter) */
     Bq64 hv_bq;
     Bq64 hx_bq;
+    /* Post-limiter actual-output state for exact ZIR+ZSR lookahead prediction */
+    Bq64 hv_out_bq;
+    Bq64 hx_out_bq;
     /* Post-limiter velocity biquad for coupled back-EMF thermal power */
     Bq64 hv_post_bq;
 
-    /* Psychoacoustic masking: 1024-tap TweeterResponse FIR + 640-pt DFT (df=75Hz) */
+    /* Psychoacoustic masking: 640-pt Hann DFT (df=75Hz) + Bark-like subband median + L2/L1 tonality */
     float  tw_ir_rev[TW_IR_LEN];
+    double tw_H2[MASK_DFT_LEN / 2];
+    int    mask_sb_lo[MASK_DFT_LEN / 2];
+    int    mask_sb_hi[MASK_DFT_LEN / 2];
+    int    mask_n_sb;
     float  tw_in_ring[TW_RING_LEN];
     float  tw_pa_ring[TW_RING_LEN];
     size_t tw_pos;
     int    tw_active_cnt;
     double mask_e_db;
-    double mask_e_prev;          /* 1-chunk aligned E_mask for woofer lookahead */
-    double mask_e_pre;           /* pre-smoother / slow reference state (dB) */
-    double mask_e_smooth;        /* smoothed E_mask (dB) */
-    double mask_atk_c_blk;       /* per-hop attack coeff */
-    double mask_rel_c_blk;       /* per-hop release coeff */
-    int    mask_hop_cnt;         /* exact 640-sample hop counter */
+    double mask_e_hyst;          /* zero-latency 12.0 dB deadband state */
+    double mask_e_fast;          /* symmetric 1-pole fast envelope (MaskAttackFast) */
+    double mask_e_slow;          /* slow reference envelope (MaskAttack / MaskRelease) */
+    double mask_e_smooth;        /* adaptive-attack output E_mask (dB) */
+    double mask_atk_c_blk;       /* unused legacy */
+    double mask_rel_c_blk;       /* unused legacy */
+    int    mask_hop_cnt;         /* unused legacy */
     int    mask_k_lo;
     int    mask_k_hi;
+
+    /* Previous chunk's velocity limit, peak velocity, and 192-sample delayed v_lim profile */
+    double v_lim_prev;
+    double v_peak_prev;
+    double v_lim_delay[POST_DELAY];
 
     /* Per-band smoothed gain state */
     double g_cur[N_BANDS];
@@ -424,6 +438,7 @@ static void build_ts_biquads(LsmChState *cs, double fs) {
     cs->hv_bq.b0 = bv0;  cs->hv_bq.b1 = 0.0;  cs->hv_bq.b2 = -bv0;
     cs->hv_bq.a1 = a1;   cs->hv_bq.a2 = a2;
     cs->hv_bq.z1 = 0.0;  cs->hv_bq.z2 = 0.0;
+    cs->hv_out_bq = cs->hv_bq;
     cs->hv_post_bq = cs->hv_bq;
 
     /* Displacement H_x(z) */
@@ -431,6 +446,7 @@ static void build_ts_biquads(LsmChState *cs, double fs) {
     cs->hx_bq.b0 = bx0;  cs->hx_bq.b1 = 2.0 * bx0; cs->hx_bq.b2 = bx0;
     cs->hx_bq.a1 = a1;   cs->hx_bq.a2 = a2;
     cs->hx_bq.z1 = 0.0;  cs->hx_bq.z2 = 0.0;
+    cs->hx_out_bq = cs->hx_bq;
 }
 
 /* =========================================================================
@@ -527,17 +543,20 @@ LsmPdefState *lsm_pdef_create(const LsmPdefConfig *cfg) {
     st->eff_amp_limit = cfg->ch[0].amplitude_limit - pilot_lin;
 
     double ln100 = log(100.0);
-    st->alpha_rel_fast = exp(-ln100 / (fmax(cfg->fast_release_ms, 0.1) * 1e-3 * fs));
-    st->alpha_rel_low  = exp(-ln100 / (fmax(cfg->low_band_release_ms, 0.1) * 1e-3 * fs));
+    st->alpha_rel_fast = fmax(0.0, 1.0 - ln100 / (fmax(cfg->fast_release_ms, 0.1) * 1e-3 * fs));
+    st->alpha_rel_low  = fmax(0.0, 1.0 - ln100 / (fmax(cfg->low_band_release_ms, 0.1) * 1e-3 * fs));
     st->alpha_fast_peak = exp(-1.0 / (fmax(cfg->fast_peak_release_ms, 0.01) * 1e-3 * fs));
 
-    /* Shared 320-pt vDSP complex DFT setup & Hann window for masking detector (df = 150.0 Hz) */
+    /* Shared 640-pt vDSP complex DFT setup & exact 608-sample Hann window (zero-padded to 640) */
     st->dft640 = vDSP_DFT_zop_CreateSetup(NULL, MASK_DFT_LEN, vDSP_DFT_FORWARD);
     double w_norm = 0.0;
-    for (int i = 0; i < MASK_DFT_LEN; i++) {
-        float w = (float)(0.5 * (1.0 - cos(2.0 * M_PI * (double)i / (double)MASK_DFT_LEN)));
+    for (int i = 0; i < MASK_WIN_LEN; i++) {
+        float w = (float)(0.5 * (1.0 - cos(2.0 * M_PI * (double)i / (double)MASK_WIN_LEN)));
         st->hann640[i] = w;
         w_norm += (double)w * (double)w;
+    }
+    for (int i = MASK_WIN_LEN; i < MASK_DFT_LEN; i++) {
+        st->hann640[i] = 0.0f;
     }
     st->mask_hann_norm = w_norm;
 
@@ -550,20 +569,29 @@ LsmPdefState *lsm_pdef_create(const LsmPdefConfig *cfg) {
         build_band_kernels(cs, fs);
         build_ts_biquads(cs, fs);
 
-        /* Pre-reverse 1024-tap TweeterResponse IR for vDSP_dotpr convolution */
-        if (cs->cfg.has_tweeter_resp) {
-            for (int m = 0; m < TW_IR_LEN; m++) {
-                cs->tw_ir_rev[m] = cs->cfg.tweeter_resp[TW_IR_LEN - 1 - m];
+        /* Precompute frequency-domain |H_tw(k*df)|^2 * tweeter_gain^2 on 640-pt DFT grid */
+        double df_m = fs / (double)MASK_DFT_LEN;
+        for (int k = 0; k < MASK_DFT_LEN / 2; k++) {
+            if (cs->cfg.has_tweeter_resp) {
+                double w_k = 2.0 * M_PI * ((double)k * df_m) / fs;
+                double re = 0.0, im = 0.0;
+                for (int m = 0; m < TW_IR_LEN; m++) {
+                    double ir_m = (double)cs->cfg.tweeter_resp[m];
+                    re += ir_m * cos(w_k * (double)m);
+                    im += ir_m * sin(w_k * (double)m);
+                }
+                double tg = cs->cfg.tweeter_gain;
+                cs->tw_H2[k] = (re * re + im * im) * tg * tg;
+            } else {
+                double tg = cs->cfg.tweeter_gain > 0.0 ? cs->cfg.tweeter_gain : 11.8850223;
+                double g_fb = 0.038 * tg;
+                cs->tw_H2[k] = g_fb * g_fb;
             }
-        } else {
-            memset(cs->tw_ir_rev, 0, sizeof(cs->tw_ir_rev));
-            cs->tw_ir_rev[TW_IR_LEN - 1] = 0.038f; /* fallback flat ~ -28.4 dB Pa/V */
         }
         cs->tw_pos = 0;
         cs->tw_active_cnt = 0;
 
         /* Masking DFT bin range [MaskBandMin..MaskBandMax] on 640-pt DFT (df = fs/640 = 75.0 Hz) */
-        double df_m = fs / (double)MASK_DFT_LEN;
         int klo = (int)llround(cs->cfg.mask_band_min / df_m);
         int khi = (int)llround(cs->cfg.mask_band_max / df_m);
         if (klo < 1) klo = 1;
@@ -572,16 +600,44 @@ LsmPdefState *lsm_pdef_create(const LsmPdefConfig *cfg) {
         cs->mask_k_lo = klo;
         cs->mask_k_hi = khi;
 
-        /* Exact dB-domain 640-sample-hop release/attack coeffs (proven in p83, p219-p225!) */
-        double dt_hop = (double)MASK_DFT_LEN / fs;
-        double tr = fmax(cs->cfg.mask_release_s, 0.001);
-        double ta = fmax(cs->cfg.mask_attack_s, 0.001);
-        cs->mask_atk_c_blk = exp(-dt_hop / ta);
-        cs->mask_rel_c_blk = exp(-dt_hop / tr);
-        cs->mask_hop_cnt = MASK_DFT_LEN - CHUNK_MAX; /* 384: hops fire at 256 + 640*k (p223!) */
+        /* Build exact critical-band subband table over [klo..khi] (proven bin-by-bin):
+         *   k<64: w=1, 64..83: w=2, 84..98: w=3, 99..122: w=4, 123..137: w=5, 138..155: w=6, k>=156: w=8
+         * Plus exact Apple MaskBandMax top-2 subband drop (proven at both w=1 and w=4!). */
+        int n_sb = 0;
+        int cur_k = 1;
+        while (cur_k < MASK_DFT_LEN / 2 - 1) {
+            int w_sb;
+            if (cur_k < 64)       w_sb = 1;
+            else if (cur_k < 84)  w_sb = 2;
+            else if (cur_k < 99)  w_sb = 3;
+            else if (cur_k < 123) w_sb = 4;
+            else if (cur_k < 138) w_sb = 5;
+            else if (cur_k < 156) w_sb = 6;
+            else                  w_sb = 8;
+            int end_k = cur_k + w_sb;
+            if (end_k > MASK_DFT_LEN / 2) end_k = MASK_DFT_LEN / 2;
+            if (cur_k >= klo && cur_k <= khi) {
+                cs->mask_sb_lo[n_sb] = cur_k;
+                cs->mask_sb_hi[n_sb] = end_k;
+                n_sb++;
+            }
+            cur_k = end_k;
+        }
+        if (n_sb > 2) {
+            n_sb -= 2;
+        } else if (n_sb > 0) {
+            n_sb = 1;
+        } else {
+            cs->mask_sb_lo[0] = klo;
+            cs->mask_sb_hi[0] = (khi + 1 <= MASK_DFT_LEN / 2) ? (khi + 1) : (MASK_DFT_LEN / 2);
+            n_sb = 1;
+        }
+        cs->mask_n_sb = n_sb;
+
         cs->mask_e_db = 0.0;
-        cs->mask_e_prev = 0.0;
-        cs->mask_e_pre = 0.0;
+        cs->mask_e_hyst = 0.0;
+        cs->mask_e_fast = 0.0;
+        cs->mask_e_slow = 0.0;
         cs->mask_e_smooth = 0.0;
     }
 
@@ -610,6 +666,9 @@ LsmPdefState *lsm_pdef_create(const LsmPdefConfig *cfg) {
         cs->g_therm_avg1 = 1.0;
         cs->g_therm_avg2 = 1.0;
         cs->hard_stage = 0;
+        cs->v_lim_prev = cs->cfg.velocity_limit[0];
+        cs->v_peak_prev = 0.0;
+        for (size_t i = 0; i < POST_DELAY; i++) cs->v_lim_delay[i] = cs->cfg.velocity_limit[0];
         st->active_mech[c] = 0;
     }
     return st;
@@ -627,6 +686,8 @@ void lsm_pdef_reset(LsmPdefState *st) {
         bq3_reset(&cs->comp_bq);
         bq64_reset(&cs->hv_bq);
         bq64_reset(&cs->hx_bq);
+        bq64_reset(&cs->hv_out_bq);
+        bq64_reset(&cs->hx_out_bq);
         bq64_reset(&cs->hv_post_bq);
         memset(cs->u_ring, 0, sizeof(cs->u_ring));
         memset(cs->v_ring, 0, sizeof(cs->v_ring));
@@ -660,11 +721,14 @@ void lsm_pdef_reset(LsmPdefState *st) {
         cs->g_therm_avg1 = 1.0;
         cs->g_therm_avg2 = 1.0;
         cs->hard_stage = 0;
-        cs->mask_hop_cnt = MASK_DFT_LEN - CHUNK_MAX;
         cs->mask_e_db = 0.0;
-        cs->mask_e_prev = 0.0;
-        cs->mask_e_pre = 0.0;
+        cs->mask_e_hyst = 0.0;
+        cs->mask_e_fast = 0.0;
+        cs->mask_e_slow = 0.0;
         cs->mask_e_smooth = 0.0;
+        cs->v_lim_prev = cs->cfg.velocity_limit[0];
+        cs->v_peak_prev = 0.0;
+        for (size_t i = 0; i < POST_DELAY; i++) cs->v_lim_delay[i] = cs->cfg.velocity_limit[0];
         st->active_mech[c] = 0;
     }
 }
@@ -693,12 +757,10 @@ static double eval_masked_vlim(const LsmChConfig *cfg, double e_db) {
     } else if (e_db <= me[2]) {
         double t = (e_db - me[1]) / fmax(me[2] - me[1], 1e-6);
         return vl[1] + t * (vl[2] - vl[1]);
-    } else if (e_db < me[3]) {
-        /* Exact piecewise-linear relaxation from (ME2, VL2) to (ME3, 2.0 m/s) (proven in p61 to 0.18%) */
+    } else {
+        /* Linear continuation past ME3 with same (ME2->ME3) slope (proven up to 73.5 dB / 2.74 m/s!) */
         double t = (e_db - me[2]) / fmax(me[3] - me[2], 1e-6);
         return vl[2] + t * (2.0 - vl[2]);
-    } else {
-        return 1e9;
     }
 }
 
@@ -739,8 +801,10 @@ static void process_chunk(
     /* Temporary per-channel subband buffers for this chunk */
     float u_band[N_CH][N_BANDS][CHUNK_MAX];
     float u_win[N_BANDS][POST_DELAY + CHUNK_MAX];
-    float v_win[N_BANDS][112 + 32 + CHUNK_MAX];
-    float x_win[N_BANDS][112 + 32 + CHUNK_MAX];
+    float v_win[N_BANDS][POST_DELAY + CHUNK_MAX];
+    float x_win[N_BANDS][POST_DELAY + CHUNK_MAX];
+    double v_zir[POST_DELAY + CHUNK_MAX];
+    double x_zir[POST_DELAY + CHUNK_MAX];
     float bypass_out[N_CH][CHUNK_MAX];
 
     /* Step A: Advance bypass delay, ring buffers, TS predictors, and masking envelopes */
@@ -773,127 +837,127 @@ static void process_chunk(
         }
 
         /* Psychoacoustic masking energy E_mask on tweeter channels (bandwidth == 2):
-         * Proven by p80-p94, p196-p200, p219-p225 & public AID37 tuning plist (prop 6632):
-         *   1) Convolve tweeter signal with 1024-tap TweeterResponse IR (scaled by TweeterGain)
-         *      using Accelerate vDSP_dotpr -> acoustic pressure y_pa[n] in Pascals.
-         *   2) Exact 640-sample hop (dt = 640/48000 = 13.333 ms, 2 hops per 5 chunks!) 640-pt
-         *      Hann-windowed real DFT via vDSP_DFT_zrop (df = 75.0 Hz).
-         *   3) Exact 25% top-trim bottom-75% linear power sum (+14.0 dB, -200 dB floor).
-         *   4) Exact 2-state smoother (e_slow with MaskAttack + e_out with alpha_eff =
-         *      lerp(a_slow, a_fast, clamp((v_inst - e_slow)/MaskAttackRange, 0, 1))) and
-         *      10.5 dB deadband release toward (v_inst + 10.5) at exp(-dt_hop / MaskRelease). */
+         *   1) Updates every 256-sample chunk (dt = n/fs = 5.333 ms) with zero extra chunk delay.
+         *   2) 640-pt Hann-windowed real DFT (df = 75.0 Hz) + frequency-domain |H_tw(k*df)|^2.
+         *   3) Perceptually weighted (1/f^1.5) arithmetic mean + 1.60 * SFM_dB tonality penalty.
+         *   4) Zero-latency 12.0 dB deadband hysteresis + exact 3-state adaptive attack smoother
+         *      (symmetric fast e_fast, asymmetric slow e_slow, alpha lerp via (e_fast - e_slow)/Range). */
         if (st->cfg.control_velocity && cs->cfg.bandwidth == 2 && st->dft640) {
-            const double mask_floor = -200.0;
-            const double dt_hop = (double)MASK_DFT_LEN / fs;
-            const double a_slow = cs->mask_atk_c_blk;
-            const double a_fast = exp(-dt_hop / fmax(cs->cfg.mask_attack_fast_ms * 1e-3, 0.0001));
-            const double a_rel  = cs->mask_rel_c_blk;
+            const double mask_floor = -205.14;
+            const double a_slow = (cs->cfg.mask_attack_s > 1e-6)
+                                ? exp(-dt_chunk / cs->cfg.mask_attack_s) : 0.0;
+            const double a_fast = (cs->cfg.mask_attack_fast_ms > 1e-4)
+                                ? exp(-dt_chunk / (cs->cfg.mask_attack_fast_ms * 1e-3)) : 0.0;
+            const double a_rel  = (cs->cfg.mask_release_s > 1e-6)
+                                ? exp(-dt_chunk / cs->cfg.mask_release_s) : 0.0;
             const double rng    = fmax(cs->cfg.mask_attack_range_db, 1.0);
-            const double hyst_db = 10.5;
+            const double hyst_db = 12.0;
+
             int chunk_nz = 0;
             for (size_t i = 0; i < n; i++) {
                 float u = u_in[c][i];
                 if (u != 0.0f) {
                     chunk_nz = 1;
-                    cs->tw_active_cnt = TW_IR_LEN + MASK_DFT_LEN + 256;
+                    cs->tw_active_cnt = MASK_DFT_LEN + 256;
                 }
                 cs->tw_in_ring[cs->tw_pos] = u;
-                float pa = 0.0f;
-                if (chunk_nz || cs->tw_active_cnt > 0) {
-                    size_t start_ir = (cs->tw_pos + 1 - TW_IR_LEN) & TW_RING_MASK;
-                    if (start_ir + TW_IR_LEN <= TW_RING_LEN) {
-                        vDSP_dotpr(cs->tw_in_ring + start_ir, 1, cs->tw_ir_rev, 1, &pa, TW_IR_LEN);
-                    } else {
-                        size_t p1 = TW_RING_LEN - start_ir;
-                        float a1 = 0.0f, a2 = 0.0f;
-                        vDSP_dotpr(cs->tw_in_ring + start_ir, 1, cs->tw_ir_rev, 1, &a1, p1);
-                        vDSP_dotpr(cs->tw_in_ring, 1, cs->tw_ir_rev + p1, 1, &a2, TW_IR_LEN - p1);
-                        pa = a1 + a2;
-                    }
-                    pa *= (float)cs->cfg.tweeter_gain;
-                    if (!chunk_nz && cs->tw_active_cnt > 0) cs->tw_active_cnt--;
-                }
-                cs->tw_pa_ring[cs->tw_pos] = pa;
                 cs->tw_pos = (cs->tw_pos + 1) & TW_RING_MASK;
-                cs->mask_hop_cnt++;
+            }
+            if (!chunk_nz && cs->tw_active_cnt > 0) {
+                cs->tw_active_cnt -= (int)n;
+                if (cs->tw_active_cnt < 0) cs->tw_active_cnt = 0;
+            }
 
-                if (cs->mask_hop_cnt >= MASK_DFT_LEN) {
-                    cs->mask_hop_cnt = 0;
-                    double v_inst = mask_floor;
-                    if (cs->tw_active_cnt > 0) {
-                        float in_re[MASK_DFT_LEN] __attribute__((aligned(64)));
-                        float in_im[MASK_DFT_LEN] __attribute__((aligned(64)));
-                        float out_re[MASK_DFT_LEN] __attribute__((aligned(64)));
-                        float out_im[MASK_DFT_LEN] __attribute__((aligned(64)));
-                        size_t base_pa = (cs->tw_pos - MASK_DFT_LEN) & TW_RING_MASK;
-                        for (int k = 0; k < MASK_DFT_LEN; k++) {
-                            size_t idx = (base_pa + (size_t)k) & TW_RING_MASK;
-                            in_re[k] = cs->tw_pa_ring[idx] * st->hann640[k];
-                            in_im[k] = 0.0f;
-                        }
-                        vDSP_DFT_Execute(st->dft640, in_re, in_im, out_re, out_im);
+            double v_inst = mask_floor;
+            if (cs->tw_active_cnt > 0) {
+                float in_re[MASK_DFT_LEN] __attribute__((aligned(64)));
+                float in_im[MASK_DFT_LEN] __attribute__((aligned(64)));
+                float out_re[MASK_DFT_LEN] __attribute__((aligned(64)));
+                float out_im[MASK_DFT_LEN] __attribute__((aligned(64)));
+                size_t base_in = (cs->tw_pos - MASK_WIN_LEN) & TW_RING_MASK;
+                for (int k = 0; k < MASK_WIN_LEN; k++) {
+                    size_t idx = (base_in + (size_t)k) & TW_RING_MASK;
+                    in_re[k] = cs->tw_in_ring[idx] * st->hann640[k];
+                    in_im[k] = 0.0f;
+                }
+                for (int k = MASK_WIN_LEN; k < MASK_DFT_LEN; k++) {
+                    in_re[k] = 0.0f;
+                    in_im[k] = 0.0f;
+                }
+                vDSP_DFT_Execute(st->dft640, in_re, in_im, out_re, out_im);
 
-                        const double p_ref2 = 4e-10;
-                        const double scale_pa = 2.0 / ((double)MASK_DFT_LEN * st->mask_hann_norm * p_ref2);
-                        double pwr[MASK_DFT_LEN / 2];
-                        int cnt = 0;
-                        double p_sum_all = 0.0;
-                        double log_sum = 0.0;
-                        for (int k = cs->mask_k_lo; k <= cs->mask_k_hi; k++) {
-                            double re = (double)out_re[k];
-                            double im = (double)out_im[k];
-                            double pk = (re * re + im * im) * scale_pa;
-                            if (pk < 1e-24) pk = 1e-24;
-                            pwr[cnt++] = pk;
-                            p_sum_all += pk;
-                            log_sum += log10(pk);
-                        }
-                        if (cnt > 0 && p_sum_all > 1e-22) {
-                            /* Bottom-75% linear power sum + 0.50 * SFM tonality penalty (proven in
-                             * p238-p245b: 0/395 FP on system_sounds chimes, exact WN@-42/-30 tracking,
-                             * preserves broadband speech sibilants & music_synth!). */
-                            double gmean_db = 10.0 * (log_sum / (double)cnt);
-                            double amean_db = 10.0 * log10(p_sum_all / (double)cnt);
-                            double sfm_db = gmean_db - amean_db; /* <= 0 dB */
-                            for (int a = 1; a < cnt; a++) {
-                                double key = pwr[a];
-                                int j = a - 1;
-                                while (j >= 0 && pwr[j] > key) { pwr[j + 1] = pwr[j]; j--; }
-                                pwr[j + 1] = key;
-                            }
-                            int n_keep = cnt - (cnt / 4);
-                            if (n_keep < 1) n_keep = 1;
-                            double p_sum_b75 = 0.0;
-                            for (int a = 0; a < n_keep; a++) p_sum_b75 += pwr[a];
-                            double b75_lin_db = 10.0 * log10(fmax(p_sum_b75 * ((double)cnt / (double)n_keep), 1e-24));
-                            v_inst = b75_lin_db + 0.45 * sfm_db + 13.85;
-                            if (v_inst < mask_floor) v_inst = mask_floor;
-                        }
+                const double p_ref2 = 4e-10;
+                const double scale_pa = 2.0 / (st->mask_hann_norm * p_ref2);
+                double sp[MASK_DFT_LEN / 2];
+                double p_full = 0.0;
+                double l1_full = 0.0;
+                sp[0] = 1e-24;
+                for (int k = 1; k < MASK_DFT_LEN / 2 - 1; k++) {
+                    double re = (double)out_re[k];
+                    double im = (double)out_im[k];
+                    double pk = (re * re + im * im) * scale_pa * cs->tw_H2[k];
+                    if (pk < 1e-24) pk = 1e-24;
+                    sp[k] = pk;
+                    p_full += pk;
+                    l1_full += sqrt(pk);
+                }
+                sp[MASK_DFT_LEN / 2 - 1] = 1e-24;
+                if (p_full > 1e-22 && cs->mask_n_sb > 0) {
+                    /* Compute per-subband mean power across exact critical-band grid */
+                    double sb_val[MASK_DFT_LEN / 2];
+                    int n_sb = cs->mask_n_sb;
+                    for (int s = 0; s < n_sb; s++) {
+                        int k0 = cs->mask_sb_lo[s];
+                        int k1 = cs->mask_sb_hi[s];
+                        double acc = 0.0;
+                        for (int k = k0; k < k1; k++) acc += sp[k];
+                        sb_val[s] = acc / (double)(k1 - k0);
                     }
-
-                    /* Exact 2-state adaptive attack + 10.5 dB deadband release (p219-p225) */
-                    double e_slow = cs->mask_e_pre;
-                    if (v_inst > cs->mask_e_smooth) {
-                        double delta = v_inst - e_slow;
-                        double u = delta > 0.0 ? fmin(delta / rng, 1.0) : 0.0;
-                        double a_eff = a_slow + u * (a_fast - a_slow);
-                        cs->mask_e_smooth = a_eff * cs->mask_e_smooth + (1.0 - a_eff) * v_inst;
-                    } else if (v_inst < cs->mask_e_smooth - hyst_db) {
-                        double target = v_inst + hyst_db;
-                        cs->mask_e_smooth = a_rel * cs->mask_e_smooth + (1.0 - a_rel) * target;
+                    /* Insertion sort + exact even/odd linear-power median (proven via -3.03 dB steps!) */
+                    for (int a = 1; a < n_sb; a++) {
+                        double key = sb_val[a];
+                        int j = a - 1;
+                        while (j >= 0 && sb_val[j] > key) { sb_val[j + 1] = sb_val[j]; j--; }
+                        sb_val[j + 1] = key;
                     }
-                    /* Update hidden slow reference envelope e_slow */
-                    if (v_inst > e_slow) {
-                        e_slow = a_slow * e_slow + (1.0 - a_slow) * v_inst;
-                    } else if (v_inst < e_slow - hyst_db) {
-                        double target = v_inst + hyst_db;
-                        e_slow = a_rel * e_slow + (1.0 - a_rel) * target;
-                    }
-                    cs->mask_e_pre = e_slow;
+                    double med_p = (n_sb & 1)
+                                 ? sb_val[n_sb / 2]
+                                 : 0.5 * (sb_val[n_sb / 2 - 1] + sb_val[n_sb / 2]);
+                    double med_db = 10.0 * log10(fmax(med_p, 1e-24));
+                    /* Full-band L2/L1 amplitude tonality penalty (proven to 0.06 dB RMSE across 17 spectra!) */
+                    double l2_l1 = sqrt(p_full) / fmax(l1_full, 1e-30);
+                    if (l2_l1 > 0.2782) l2_l1 = 0.2782;
+                    v_inst = med_db - 71.5 * l2_l1 + 9.92;
+                    if (v_inst < mask_floor) v_inst = mask_floor;
                 }
             }
-            cs->mask_e_db = cs->mask_e_prev;
-            cs->mask_e_prev = cs->mask_e_smooth;
+
+            /* 1) Zero-latency asymmetric deadband hysteresis (+3.0 dB up-jump, -12.0 dB down-track) */
+            double vh = cs->mask_e_hyst;
+            if (v_inst > vh + 3.0) {
+                vh = v_inst;
+            } else if (v_inst < vh - hyst_db) {
+                vh = v_inst + hyst_db;
+            }
+            cs->mask_e_hyst = vh;
+
+            /* 2) Update fast (symmetric LPF) & slow (asymmetric) references BEFORE output */
+            double ef = a_fast * cs->mask_e_fast + (1.0 - a_fast) * vh;
+            double es = (vh > cs->mask_e_slow)
+                      ? (a_slow * cs->mask_e_slow + (1.0 - a_slow) * vh)
+                      : (a_rel  * cs->mask_e_slow + (1.0 - a_rel)  * vh);
+            cs->mask_e_fast = ef;
+            cs->mask_e_slow = es;
+
+            /* 3) Adaptive attack alpha lerp driven by (e_fast - e_slow) / MaskAttackRange */
+            double delta = ef - es;
+            double u_atk = delta > 0.0 ? fmin(delta / rng, 1.0) : 0.0;
+            double a_eff = a_slow + u_atk * (a_fast - a_slow);
+            double eo = (vh > cs->mask_e_smooth)
+                      ? (a_eff * cs->mask_e_smooth + (1.0 - a_eff) * vh)
+                      : (a_rel * cs->mask_e_smooth + (1.0 - a_rel) * vh);
+            cs->mask_e_smooth = eo;
+            cs->mask_e_db = eo;
         }
     }
 
@@ -905,29 +969,51 @@ static void process_chunk(
         const double eff_disp = cs->cfg.displacement_limit;
         const double g_vel_min = pow(10.0, -cs->cfg.max_vel_atten_db / 20.0);
 
-        /* Determine effective velocity limit (with tweeter masking from same SystemNumber) */
-        double v_lim = cs->cfg.velocity_limit[0];
+        /* Determine effective velocity limit (cross-channel max across all tweeter channels) */
+        double v_lim_raw = cs->cfg.velocity_limit[0];
         if (st->cfg.control_velocity && cs->cfg.bandwidth != 2) {
-            double e_mask = -120.0;
+            double e_mask = -200.0;
             for (int m = 0; m < N_CH; m++) {
-                if (st->ch[m].cfg.bandwidth == 2 &&
-                    st->ch[m].cfg.system_number == cs->cfg.system_number) {
+                if (st->ch[m].cfg.bandwidth == 2) {
                     if (st->ch[m].mask_e_db > e_mask) e_mask = st->ch[m].mask_e_db;
                 }
             }
-            v_lim = eval_masked_vlim(&cs->cfg, e_mask);
+            v_lim_raw = eval_masked_vlim(&cs->cfg, e_mask);
+        }
+        /* Per-sample velocity limit profile across u_win[0 .. POST_DELAY + n - 1]:
+         * On falling v_lim (v_lim_raw < v_lim_prev):
+         *   v_start = max(v_lim_raw, 0.25 * (v_lim_prev - v1), v1) where v1 = min(v_peak_prev, v_lim_prev)
+         *   v_lim_win[0..POST_DELAY-1] = v_start
+         *   v_lim_win[POST_DELAY + i]  = linear ramp from v_start to v_lim_raw over i = 0..n-1.
+         * On steady/rising v_lim: flat v_lim_raw (or v_lim_prev on i < POST_DELAY). */
+        double v_lim_win[POST_DELAY + CHUNK_MAX];
+        for (size_t i = 0; i < POST_DELAY; i++) v_lim_win[i] = cs->v_lim_delay[i];
+        if (st->cfg.control_velocity && cs->cfg.bandwidth != 2 && v_lim_raw < cs->v_lim_prev) {
+            double v1 = fmin(cs->v_peak_prev, cs->v_lim_prev);
+            double v_start = fmax(v_lim_raw, fmax(0.25 * (cs->v_lim_prev - v1), v1));
+            for (size_t i = 0; i < n; i++) {
+                double frac = (double)i / (double)n;
+                v_lim_win[POST_DELAY + i] = v_start + frac * (v_lim_raw - v_start);
+            }
+        } else {
+            for (size_t i = 0; i < n; i++) v_lim_win[POST_DELAY + i] = v_lim_raw;
+        }
+        double v_lim_min = v_lim_raw;
+        for (size_t i = 0; i < POST_DELAY + n; i++) {
+            if (v_lim_win[i] < v_lim_min) v_lim_min = v_lim_win[i];
         }
 
         /* Quick peak pre-check over the latency-aligned analysis window [0 .. POST_DELAY + n - 1] */
         int need_analysis = st->active_mech[c];
-        double max_u_win = 0.0, max_v_win = 0.0, max_x_win = 0.0;
+        double max_u_win = 0.0, max_v_win = 0.0, max_v_full = 0.0, max_x_win = 0.0;
         size_t start_ring = (cs->ring_pos - n) & RING_MASK;
         for (int i = -POST_DELAY; i < (int)n; i++) {
             size_t center_idx = (start_ring + (size_t)i - 160) & RING_MASK;
             double au = fabs((double)cs->u_ring[center_idx]);
             if (au > max_u_win) max_u_win = au;
+            double av = fabs((double)cs->v_ring[center_idx]);
+            if (av > max_v_full) max_v_full = av;
             if (i >= -32) {
-                double av = fabs((double)cs->v_ring[center_idx]);
                 if (av > max_v_win) max_v_win = av;
                 if (st->cfg.control_displacement) {
                     double ax = fabs((double)cs->x_ring[center_idx]);
@@ -937,8 +1023,8 @@ static void process_chunk(
         }
 
         int trig_pk  = (st->cfg.control_sample_peak && !st->cfg.use_fast_peak && max_u_win > eff_amp);
-        int trig_vel = (st->cfg.control_velocity && cs->cfg.bandwidth != 2 && (max_v_win > 0.50 * v_lim || cs->has_prev_v));
-        int trig_dsp = (st->cfg.control_displacement && (max_x_win > 0.85 * eff_disp || cs->has_prev_x));
+        int trig_vel = (st->cfg.control_velocity && cs->cfg.bandwidth != 2 && (max_v_win > 0.95 * v_lim_min || st->active_mech[c]));
+        int trig_dsp = (st->cfg.control_displacement && (max_x_win > 0.95 * eff_disp || st->active_mech[c]));
         int pre_active = st->active_mech[c];
         if (trig_pk || trig_vel || trig_dsp) {
             need_analysis = 1;
@@ -982,45 +1068,40 @@ static void process_chunk(
                 }
             }
 
-            /* Zero-initial-state H_v(z) pre-rolled over u_win[0..159], checked over
-             * [prev_v_win (112 samp: b*256+48..159), new v_win (288 samp: b*256+160..447)]! */
-            const size_t ov_len = (n == CHUNK_MAX) ? 112 : 0;
-            size_t n_vchk = n_mwin;
+            /* Exact ZIR + ZSR speaker velocity decomposition over u_win[0..n_uwin-1]:
+             *   v(i) = v_ZIR(i; hv_out_bq state at blk*256) + sum_b g_b * v_ZSR_b(i)
+             * checked over i in [48 .. n_uwin-1] (400 samples for n=256). */
+            const size_t v_start = (n_uwin > 48) ? 48 : 0;
             if (trig_vel) {
                 const double vfs_c = cs->cfg.volts_full_scale;
                 const double vb0 = cs->hv_bq.b0;
                 const double vb2 = cs->hv_bq.b2;
                 const double va1 = cs->hv_bq.a1;
                 const double va2 = cs->hv_bq.a2;
-                size_t off = (cs->has_prev_v && ov_len > 0) ? ov_len : 0;
-                n_vchk = off + n_mwin;
+                /* ZIR from actual post-limiter output state at start of chunk:
+                 * active ONLY on the transition window [48..159]; zero on [160..n_uwin-1]! */
+                double z1 = cs->hv_out_bq.z1;
+                double z2 = cs->hv_out_bq.z2;
+                for (size_t i = 0; i < n_uwin; i++) {
+                    double y = z1;
+                    z1 = -va1 * y + z2;
+                    z2 = -va2 * y;
+                    v_zir[i] = (i < 160) ? y : 0.0;
+                }
+                /* ZSR per band from zero initial state on u_win[b][0..n_uwin-1] */
                 for (int b = 0; b < N_BANDS; b++) {
-                    if (off > 0) {
-                        memcpy(v_win[b], cs->prev_v_win[b], off * sizeof(float));
-                    }
-                    double z1 = 0.0, z2 = 0.0;
+                    double bz1 = 0.0, bz2 = 0.0;
                     for (size_t i = 0; i < n_uwin; i++) {
                         double vv = (double)u_win[b][i] * vfs_c;
-                        double y = vb0 * vv + z1;
-                        z1 = -va1 * y + z2;
-                        z2 = vb2 * vv - va2 * y;
-                        if (i >= pre) {
-                            v_win[b][off + (i - pre)] = (float)y;
-                        }
-                    }
-                    /* Save [b*256+304..b*256+415] = new[144..255] for next chunk's [48..159] */
-                    if (ov_len > 0 && n_mwin >= 256) {
-                        memcpy(cs->prev_v_win[b], &v_win[b][off + 144], ov_len * sizeof(float));
+                        double y = vb0 * vv + bz1;
+                        bz1 = -va1 * y + bz2;
+                        bz2 = vb2 * vv - va2 * y;
+                        v_win[b][i] = (float)y;
                     }
                 }
-                cs->has_prev_v = (ov_len > 0 && max_v_win > 0.50 * v_lim) ? 1 : 0;
-            } else {
-                cs->has_prev_v = 0;
             }
 
-            /* Zero-initial-state H_x(z) pre-rolled over u_win[0..159], checked over
-             * [prev_x_win (112 samp: b*256+48..159), new x_win (288 samp: b*256+160..447)]! */
-            size_t n_xchk = n_mwin;
+            /* Exact ZIR + ZSR speaker displacement decomposition over u_win[0..n_uwin-1] */
             if (trig_dsp) {
                 const double vfs_c = cs->cfg.volts_full_scale;
                 const double xb0 = cs->hx_bq.b0;
@@ -1028,65 +1109,63 @@ static void process_chunk(
                 const double xb2 = cs->hx_bq.b2;
                 const double xa1 = cs->hx_bq.a1;
                 const double xa2 = cs->hx_bq.a2;
-                size_t off = (cs->has_prev_x && ov_len > 0) ? ov_len : 0;
-                n_xchk = off + n_mwin;
+                double z1 = cs->hx_out_bq.z1;
+                double z2 = cs->hx_out_bq.z2;
+                for (size_t i = 0; i < n_uwin; i++) {
+                    double y = z1;
+                    z1 = -xa1 * y + z2;
+                    z2 = -xa2 * y;
+                    x_zir[i] = y;
+                }
                 for (int b = 0; b < N_BANDS; b++) {
-                    if (off > 0) {
-                        memcpy(x_win[b], cs->prev_x_win[b], off * sizeof(float));
-                    }
-                    double z1 = 0.0, z2 = 0.0;
+                    double bz1 = 0.0, bz2 = 0.0;
                     for (size_t i = 0; i < n_uwin; i++) {
                         double vv = (double)u_win[b][i] * vfs_c;
-                        double y = xb0 * vv + z1;
-                        z1 = xb1 * vv - xa1 * y + z2;
-                        z2 = xb2 * vv - xa2 * y;
-                        if (i >= pre) {
-                            x_win[b][off + (i - pre)] = (float)y;
-                        }
-                    }
-                    if (ov_len > 0 && n_mwin >= 256) {
-                        memcpy(cs->prev_x_win[b], &x_win[b][off + 144], ov_len * sizeof(float));
+                        double y = xb0 * vv + bz1;
+                        bz1 = xb1 * vv - xa1 * y + bz2;
+                        bz2 = xb2 * vv - xa2 * y;
+                        x_win[b][i] = (float)y;
                     }
                 }
-                cs->has_prev_x = (ov_len > 0 && max_x_win > 0.85 * eff_disp) ? 1 : 0;
-            } else {
-                cs->has_prev_x = 0;
             }
 
             /* Sequential cascade: Velocity -> Displacement -> SamplePeak!
              * Proven in p162/p163: Peak operates on bands ALREADY attenuated by Vel & Disp
              * (on Stress Peak+Vel, Vel cuts 521Hz first so Peak cuts 100Hz LESS: 0.733 vs 0.639!). */
 
-            /* 1) Iterative worst-peak water-filling for Velocity with exact C^1 exponential soft-knee.
-             *    Proven in p182/p183: solve water-filling UNCLAMPED across ALL 5 bands first
-             *    (fixed=none, gmin=0), then apply MaxVelocityAttenuation floor and
-             *    VelocityIgnoreLowBand / VelocityIgnoreHighBand AFTER solving! */
+            /* 1) Iterative worst-peak water-filling for Velocity with exact C^1 exponential soft-knee
+             *    + Pass-2 releasing-band coupling (bands with g_cur < -3 dB of Pass-1 g_wf hold at
+             *      their end-of-chunk released gain while non-fixed bands share the remaining budget). */
             if (trig_vel) {
                 int fixed_none[N_BANDS] = {0, 0, 0, 0, 0};
                 double gmin_zero[N_BANDS] = {0.0, 0.0, 0.0, 0.0, 0.0};
                 double gv_acc[N_BANDS];
                 for (int b = 0; b < N_BANDS; b++) gv_acc[b] = g_tgt[b];
-                for (int iter = 0; iter < 12; iter++) {
+                for (int iter = 0; iter < 64; iter++) {
                     double worst_val = 0.0;
-                    size_t worst_i = 0;
-                    for (size_t i = 0; i < n_vchk; i++) {
-                        double s = 0.0;
+                    size_t worst_i = v_start;
+                    for (size_t i = v_start; i < n_uwin; i++) {
+                        double s = v_zir[i];
                         for (int b = 0; b < N_BANDS; b++) s += gv_acc[b] * (double)v_win[b][i];
                         if (fabs(s) > worst_val) { worst_val = fabs(s); worst_i = i; }
                     }
-                    if (worst_val <= (iter == 0 ? 0.95 : 0.999999) * v_lim) break;
-                    double s = 0.0;
+                    double vl_i = v_lim_win[worst_i];
+                    double worst_ratio = worst_val / vl_i;
+                    if (worst_ratio <= (iter == 0 ? 0.95 : 0.999999)) break;
+                    double s = v_zir[worst_i];
                     for (int b = 0; b < N_BANDS; b++) s += gv_acc[b] * (double)v_win[b][worst_i];
                     double sgn = (s >= 0.0) ? 1.0 : -1.0;
                     double cb[N_BANDS], gd[N_BANDS];
                     for (int b = 0; b < N_BANDS; b++) {
                         cb[b] = sgn * gv_acc[b] * (double)v_win[b][worst_i];
                     }
-                    double x_norm = worst_val / v_lim;
+                    double x_norm = worst_ratio;
                     double L_soft = (iter == 0 && x_norm > 0.95)
-                                  ? v_lim * (1.0 - 0.05 * exp(-20.0 * (x_norm - 0.95)))
-                                  : v_lim;
-                    waterfill_solve(cb, fixed_none, L_soft, gmin_zero, gd);
+                                  ? vl_i * (1.0 - 0.05 * exp(-20.0 * (x_norm - 0.95)))
+                                  : vl_i;
+                    double L_bands = L_soft - sgn * v_zir[worst_i];
+                    if (L_bands < 0.0) L_bands = 0.0;
+                    waterfill_solve(cb, fixed_none, L_bands, gmin_zero, gd);
                     int changed = 0;
                     for (int b = 0; b < N_BANDS; b++) {
                         double ng = gv_acc[b] * gd[b];
@@ -1095,31 +1174,73 @@ static void process_chunk(
                     }
                     if (!changed) break;
                 }
-                /* Proven in p194, p208-p218, p232: when <= 1 non-ignored band hit MaxVelocityAttenuation
-                 * and residual peak velocity STILL exceeds 2.0 * v_lim, all non-ignored bands fall back
-                 * to g_vel_min! When >= 2 bands are already clamped (e.g. 521 Hz), no fallback occurs. */
-                int n_clamped = 0;
+                /* Pass-2 releasing-band coupling (g_cur < 0.70710678 * g_wf): */
+                {
+                    int is_rel[N_BANDS] = {0, 0, 0, 0, 0};
+                    double g_rel_cap[N_BANDS];
+                    double gv_p2[N_BANDS];
+                    int n_fix = 0;
+                    for (int b = 0; b < N_BANDS; b++) {
+                        if (cs->g_cur[b] < 0.7071067811865476 * gv_acc[b]) {
+                            double al = (b == 0) ? st->alpha_rel_low : st->alpha_rel_fast;
+                            double al_n = pow(al, (double)n);
+                            double g_rel_end = gv_acc[b] - al_n * (gv_acc[b] - cs->g_cur[b]);
+                            is_rel[b] = 1;
+                            g_rel_cap[b] = g_rel_end;
+                            gv_p2[b] = g_rel_end;
+                            n_fix++;
+                        } else {
+                            g_rel_cap[b] = g_tgt[b];
+                            gv_p2[b] = g_tgt[b];
+                        }
+                    }
+                    if (n_fix > 0) {
+                        for (int iter = 0; iter < 64; iter++) {
+                            double worst_val = 0.0;
+                            size_t worst_i = v_start;
+                            for (size_t i = v_start; i < n_uwin; i++) {
+                                double s = v_zir[i];
+                                for (int b = 0; b < N_BANDS; b++) s += gv_p2[b] * (double)v_win[b][i];
+                                if (fabs(s) > worst_val) { worst_val = fabs(s); worst_i = i; }
+                            }
+                            double vl_i = v_lim_win[worst_i];
+                            double worst_ratio = worst_val / vl_i;
+                            if (worst_ratio <= (iter == 0 ? 0.95 : 0.999999)) break;
+                            double s = v_zir[worst_i];
+                            for (int b = 0; b < N_BANDS; b++) s += gv_p2[b] * (double)v_win[b][worst_i];
+                            double sgn = (s >= 0.0) ? 1.0 : -1.0;
+                            double cb[N_BANDS], gd[N_BANDS];
+                            for (int b = 0; b < N_BANDS; b++) {
+                                cb[b] = sgn * gv_p2[b] * (double)v_win[b][worst_i];
+                            }
+                            double x_norm = worst_ratio;
+                            double L_soft = (iter == 0 && x_norm > 0.95)
+                                          ? vl_i * (1.0 - 0.05 * exp(-20.0 * (x_norm - 0.95)))
+                                          : vl_i;
+                            double L_bands = L_soft - sgn * v_zir[worst_i];
+                            if (L_bands < 0.0) L_bands = 0.0;
+                            waterfill_solve(cb, fixed_none, L_bands, gmin_zero, gd);
+                            int changed = 0;
+                            for (int b = 0; b < N_BANDS; b++) {
+                                double ng = gv_p2[b] * gd[b];
+                                if (ng < gv_p2[b] - 1e-8) changed = 1;
+                                gv_p2[b] = ng;
+                            }
+                            if (!changed) break;
+                        }
+                        for (int b = 0; b < N_BANDS; b++) {
+                            if (!is_rel[b] || gv_p2[b] < g_rel_cap[b] - 1e-8) {
+                                gv_acc[b] = gv_p2[b];
+                            }
+                        }
+                    }
+                }
+                /* Apply VelocityIgnoreLowBand / IgnoreHighBand and MaxVelocityAttenuation floor */
                 for (int b = 0; b < N_BANDS; b++) {
                     if ((b == 0 && cs->cfg.vel_ignore_low) || (b == N_BANDS - 1 && cs->cfg.vel_ignore_high)) {
                         gv_acc[b] = 1.0;
-                    } else if (gv_acc[b] <= g_vel_min + 1e-9) {
+                    } else if (gv_acc[b] < g_vel_min) {
                         gv_acc[b] = g_vel_min;
-                        n_clamped++;
-                    }
-                }
-                if (n_clamped <= 1) {
-                    double res_v_peak = 0.0;
-                    for (size_t i = 0; i < n_vchk; i++) {
-                        double s = 0.0;
-                        for (int b = 0; b < N_BANDS; b++) s += gv_acc[b] * (double)v_win[b][i];
-                        if (fabs(s) > res_v_peak) res_v_peak = fabs(s);
-                    }
-                    if (res_v_peak > 2.0 * v_lim) {
-                        for (int b = 0; b < N_BANDS; b++) {
-                            if (!((b == 0 && cs->cfg.vel_ignore_low) || (b == N_BANDS - 1 && cs->cfg.vel_ignore_high))) {
-                                gv_acc[b] = g_vel_min;
-                            }
-                        }
                     }
                 }
                 for (int b = 0; b < N_BANDS; b++) {
@@ -1137,16 +1258,16 @@ static void process_chunk(
                 double gmin_zero[N_BANDS] = {0.0, 0.0, 0.0, 0.0, 0.0};
                 double gx_acc[N_BANDS];
                 for (int b = 0; b < N_BANDS; b++) gx_acc[b] = g_tgt[b];
-                for (int iter = 0; iter < 12; iter++) {
+                for (int iter = 0; iter < 64; iter++) {
                     double worst_val = 0.0;
-                    size_t worst_i = 0;
-                    for (size_t i = 0; i < n_xchk; i++) {
-                        double s = 0.0;
+                    size_t worst_i = v_start;
+                    for (size_t i = v_start; i < n_uwin; i++) {
+                        double s = x_zir[i];
                         for (int b = 0; b < N_BANDS; b++) s += gx_acc[b] * (double)x_win[b][i];
                         if (fabs(s) > worst_val) { worst_val = fabs(s); worst_i = i; }
                     }
                     if (worst_val <= (iter == 0 ? 0.95 : 0.999999) * eff_disp) break;
-                    double s = 0.0;
+                    double s = x_zir[worst_i];
                     for (int b = 0; b < N_BANDS; b++) s += gx_acc[b] * (double)x_win[b][worst_i];
                     double sgn = (s >= 0.0) ? 1.0 : -1.0;
                     double cb[N_BANDS], gd[N_BANDS];
@@ -1155,7 +1276,9 @@ static void process_chunk(
                     double L_soft = (iter == 0 && x_norm > 0.95)
                                   ? eff_disp * (1.0 - 0.05 * exp(-20.0 * (x_norm - 0.95)))
                                   : eff_disp;
-                    waterfill_solve(cb, fixed_none, L_soft, gmin_zero, gd);
+                    double L_bands = L_soft - sgn * x_zir[worst_i];
+                    if (L_bands < 0.0) L_bands = 0.0;
+                    waterfill_solve(cb, fixed_none, L_bands, gmin_zero, gd);
                     for (int b = 0; b < N_BANDS; b++) gx_acc[b] *= gd[b];
                     any_cut = 1;
                 }
@@ -1173,7 +1296,7 @@ static void process_chunk(
                 double gmin_zero[N_BANDS] = {0.0, 0.0, 0.0, 0.0, 0.0};
                 double gp_acc[N_BANDS];
                 for (int b = 0; b < N_BANDS; b++) gp_acc[b] = g_tgt[b];
-                for (int iter = 0; iter < 12; iter++) {
+                for (int iter = 0; iter < 64; iter++) {
                     double worst_val = 0.0;
                     size_t worst_i = 0;
                     for (size_t i = 0; i < n_uwin; i++) {
@@ -1190,6 +1313,54 @@ static void process_chunk(
                     waterfill_solve(cb, fixed_none, eff_amp, gmin_zero, gd);
                     for (int b = 0; b < N_BANDS; b++) gp_acc[b] *= gd[b];
                     any_cut = 1;
+                }
+                /* Pass-2 releasing-band coupling (g_cur < 0.70710678 * g_wf): */
+                {
+                    int fixed_rel[N_BANDS] = {0, 0, 0, 0, 0};
+                    double gp_p2[N_BANDS];
+                    int n_fix = 0;
+                    for (int b = 0; b < N_BANDS; b++) {
+                        if (cs->g_cur[b] < 0.7071067811865476 * gp_acc[b]) {
+                            double al = (b == 0) ? st->alpha_rel_low : st->alpha_rel_fast;
+                            double al_n = pow(al, (double)n);
+                            double g_rel_end = gp_acc[b] - al_n * (gp_acc[b] - cs->g_cur[b]);
+                            fixed_rel[b] = 1;
+                            gp_p2[b] = g_rel_end;
+                            n_fix++;
+                        } else {
+                            gp_p2[b] = g_tgt[b];
+                        }
+                    }
+                    if (n_fix > 0 && n_fix < N_BANDS) {
+                        for (int iter = 0; iter < 64; iter++) {
+                            double worst_val = 0.0;
+                            size_t worst_i = 0;
+                            for (size_t i = 0; i < n_uwin; i++) {
+                                double s = 0.0;
+                                for (int b = 0; b < N_BANDS; b++) s += gp_p2[b] * (double)u_win[b][i];
+                                if (fabs(s) > worst_val) { worst_val = fabs(s); worst_i = i; }
+                            }
+                            if (worst_val <= eff_amp * (1.0 + 1e-7)) break;
+                            double s = 0.0;
+                            for (int b = 0; b < N_BANDS; b++) s += gp_p2[b] * (double)u_win[b][worst_i];
+                            double sgn = (s >= 0.0) ? 1.0 : -1.0;
+                            double cb[N_BANDS], gd[N_BANDS];
+                            for (int b = 0; b < N_BANDS; b++) cb[b] = sgn * gp_p2[b] * (double)u_win[b][worst_i];
+                            waterfill_solve(cb, fixed_rel, eff_amp, gmin_zero, gd);
+                            int changed = 0;
+                            for (int b = 0; b < N_BANDS; b++) {
+                                if (!fixed_rel[b]) {
+                                    double ng = gp_p2[b] * gd[b];
+                                    if (ng < gp_p2[b] - 1e-8) changed = 1;
+                                    gp_p2[b] = ng;
+                                }
+                            }
+                            if (!changed) break;
+                        }
+                        for (int b = 0; b < N_BANDS; b++) {
+                            if (!fixed_rel[b]) gp_acc[b] = gp_p2[b];
+                        }
+                    }
                 }
                 for (int b = 0; b < N_BANDS; b++) {
                     if (gp_acc[b] < g_tgt[b]) {
@@ -1217,7 +1388,6 @@ static void process_chunk(
                     if (g_tgt[b] < cs->g_cur[b] - 1e-9) {
                         cs->g_ramp_start[b] = cs->g_cur[b];
                         double t99 = 0.99 * g_tgt[b];
-                        if (t99 < g_min_floor[b]) t99 = g_min_floor[b];
                         cs->g_ramp_target[b] = t99;
                         cs->ramp_pos[b] = 0;
                         attacking[b] = 1;
@@ -1277,6 +1447,23 @@ static void process_chunk(
         } else {
             for (size_t i = 0; i < n; i++) {
                 y_out[c][i] = bypass_out[c][i];
+            }
+        }
+
+        /* Advance post-limiter actual-output H_v / H_x state for next chunk's exact ZIR! */
+        cs->v_lim_prev = v_lim_raw;
+        cs->v_peak_prev = max_v_full;
+        for (size_t i = 0; i < POST_DELAY; i++) cs->v_lim_delay[i] = v_lim_win[n + i];
+        if (st->cfg.control_velocity && cs->cfg.bandwidth != 2) {
+            const double vfs_c = cs->cfg.volts_full_scale;
+            for (size_t i = 0; i < n; i++) {
+                (void)bq64_step(&cs->hv_out_bq, (double)y_out[c][i] * vfs_c);
+            }
+        }
+        if (st->cfg.control_displacement) {
+            const double vfs_c = cs->cfg.volts_full_scale;
+            for (size_t i = 0; i < n; i++) {
+                (void)bq64_step(&cs->hx_out_bq, (double)y_out[c][i] * vfs_c);
             }
         }
 

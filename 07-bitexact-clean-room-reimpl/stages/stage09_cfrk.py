@@ -14,16 +14,19 @@ Clean-room provenance (see probes/probe06_cfrk.py):
       * DeEsser (DeEsser strength > 0, param 19): native Accelerate vDSP_biquadm(1, 2) with 3-point
         magnitude-matched peaking EQ at w = 0, pi/3, 2*pi/3 (Q_p = Q, exact algebraic inverse 1/H_boost for
         pre-emphasis; literal 0 / 5,227,800 BYTE-EXACT [0 ULP] across all 5 real tracks on HF sat_only os=0 de=12!).
-      * 2x Oversampling (Saturation oversampling mode == 1, param 1): 49-tap symmetric linear-phase 2x FIR
-        upsampler (fc = 18 kHz @ 96 kHz, gain 2.0, 12-samp delay) -> Flavor 1 cubic waveshaper at 96 kHz ->
-        49-tap 2x FIR downsampler (12-samp delay; 24 samples total at 48 kHz, plus 24-samp delay on 1/S)
-        via vDSP_convD (142.57 dB, max_abs=1.12e-8).
+      * 2x Oversampling (Saturation oversampling mode == 1, param 1): 49-tap float32 2x polyphase FIR
+        upsampler (fc = 18 kHz @ 96 kHz, gain 2.0, two 25-tap branches: even 2*h_caus[0,2,..,48] and
+        odd 2*h_caus[1,3,..,47] padded with 0.0f at [24], convolved via Accelerate vDSP_conv(..., n, 25))
+        -> Flavor 1 cubic waveshaper at 96 kHz -> 49-tap float32 2x FIR downsampler via Accelerate
+        vDSP_dotpr(u_2x + 2*i, 1, h_rev, 1, &raw, 49), post-scaled by 24-sample zero-initialized delay
+        on 1/S (literal 0 / 8,609,868 BYTE-EXACT [0 ULP, memcmp==0] across all 8 tracks on HF!).
       * Flavor 1 cubic waveshaper (0 ULP verified on [-3.5, +3.5]): pre-scale u = clamp(x * S, ±2.965f)
         (0x403dc28f) -> Accelerate vDSP_vpoly({-0x3e1d1a7f, 0, 0x3f818043, 0}) -> post-scale y = w * inv_S.
   - Lookahead True-Peak Limiter (Enable limiter, param 14):
       * Stereo-linked peak detector: raw max(|L|,|R|) for TruePeak=0 (0 ULP), or max(raw, 48-tap 4-phase
-        symmetric Type-II Remez 4x True-Peak polyphase FIR via vDSP_conv, 12 taps/phase, phases 1/8, 3/8,
-        5/8, 7/8 with 150-vector OLS p38 taps) for TruePeak=1 (161.44 dB on LF, 0 ULP on HF).
+        symmetric Q13 [int / 8192.0f] 4x True-Peak polyphase FIR via vDSP_conv, 12 taps/phase, phases
+        1/8, 3/8, 5/8, 7/8, each |tp_out[i]| scaled by +0.688 dB = 10^(0.688/20) = 0x3f8a8d15) for
+        TruePeak=1 (literal 0 / 8,609,868 BYTE-EXACT [0 ULP, memcmp==0] across all 8 tracks on LF!).
       * Instantaneous gain: g_inst = min(1, T_eff / pk) with T_eff = 0x3f7fffd9 * 10^(Threshold_dB / 20).
       * Sliding-minimum hold of length (lookahead_samp + fast_rel_samp + 2 = 74 samples).
       * 24-tap half-sine FIR via Accelerate vDSP_conv with block-level idle bypass:

@@ -21,15 +21,17 @@
  *             vDSP_biquadm(1, 2) with 3-point magnitude matching at w = 0, pi/3, 2*pi/3
  *             (Q_p = Q, exact inverse 1/H_boost; 0-ULP verified on stock 10kHz/12dB/Q=1)]
  *          - Pre-scale by S -> [Optional 2x oversampling (param 1 == 1): 49-tap
- *            symmetric 2x FIR upsampler (gain 2) -> Flavor 1 waveshaper at 96 kHz
- *            -> 49-tap symmetric 2x FIR downsampler via vDSP_convD, 24-samp delay
- *            on 1/S] OR 1x Flavor 1 waveshaper:
+ *            float32 2x polyphase FIR upsampler via Accelerate vDSP_conv (25 even
+ *            taps + 25 zero-padded odd taps, gain 2.0) -> waveshaper at 96 kHz
+ *            -> 49-tap float32 2x FIR downsampler via Accelerate vDSP_dotpr(49),
+ *            post-scaled by 24-sample zero-initialized delay on 1/S] OR 1x waveshaper:
  *            clamp(u, ±2.965f) -> Accelerate vDSP_vpoly({-0x3e1d1a7f, 0, 0x3f818043, 0})
  *            -> post-scale by inv_S
  *          - [Optional DeEsser de-emphasis biquad (H_boost via native vDSP_biquadm(1, 2))]
  *     -> [Optional Lookahead True-Peak Limiter (param 14)]
  *          - Stereo-linked peak detector: raw |x| (TruePeak=0) or max(raw, 48-tap
- *            4-phase symmetric 4x True-Peak polyphase FIR via vDSP_conv, TruePeak=1)
+ *            4-phase symmetric Q13 4x True-Peak polyphase FIR via vDSP_conv scaled
+ *            by +0.688 dB [0x3f8a8d15], TruePeak=1)
  *          - Gain computer: g_inst = min(1, T_eff / pk), T_eff = 0x3f7fffd9 * 10^(T/20)
  *          - O(N) sliding-minimum hold of length (lookahead + fast_rel + 2 = 74)
  *          - 24-tap half-sine FIR via Accelerate vDSP_conv with 1-block idle bypass
@@ -50,27 +52,31 @@
  * Clean-room black-box calibrated filter tables
  * ------------------------------------------------------------------------- */
 
-/* 49-tap symmetric 2x oversampling FIR for os_mode == 1 (half-table u[0..24], center at 0)
- * Refined in double precision via clean-room impulse autocorrelation (A=0.5) + hard-clip X-ray (A=1.65) */
-static const double OS1_HALF[25] = {
-     0.374998167176,  0.291651955510,  0.108866106979, -0.037677627937, -0.069645154170,
-    -0.019767324238,  0.027728307707,  0.027784964698,  0.000000000157, -0.016353279873,
-    -0.009512522130,  0.003869723968,  0.007495188318,  0.002090506642, -0.002760504190,
-    -0.002519486642, -0.000000006711,  0.001131460270,  0.000551500330, -0.000182145725,
-    -0.000275706858, -0.000057197680,  0.000052391563,  0.000029740387, -0.000000003719
+/* 49-tap float32 2x oversampling FIR for os_mode == 1 (fc = 18 kHz @ 96 kHz),
+ * stored in time-reversed downsampler order h_rev[0..48] (causal h_caus[m] = h_rev[48-m]).
+ * Clean-room 0-ULP verified across 53,259 black-box probe samples (binary ±1, linear white noise
+ * bs=1/4/16/512, impulse response, DC, and loud Flavor=1 white noise). */
+static const uint32_t OS1_REV_U32[49] = {
+    0x1ea2921cu, 0x37f9748eu, 0x385bbeaau, 0xb86fe2cbu, 0xb9908cc0u, 0xb93efea7u, 0x3a109255u,
+    0x3a944dbcu, 0x00000000u, 0xbb251e39u, 0xbb34e99eu, 0x3b090163u, 0x3bf59a11u, 0x3b7d9ab0u,
+    0xbc1bda3cu, 0xbc85f753u, 0x00000000u, 0x3ce39d3cu, 0x3ce32687u, 0xbca1ef01u, 0xbd8ea224u,
+    0xbd1a53eau, 0x3ddef540u, 0x3e955366u, 0x3ebfffc2u, 0x3e955367u, 0x3ddef540u, 0xbd1a53eau,
+    0xbd8ea223u, 0xbca1ef02u, 0x3ce32687u, 0x3ce39d39u, 0x00000000u, 0xbc85f754u, 0xbc1bda3au,
+    0x3b7d9ab3u, 0x3bf59a13u, 0x3b090163u, 0xbb34e99fu, 0xbb251e39u, 0x00000000u, 0x3a944dbau,
+    0x3a109255u, 0xb93efea6u, 0xb9908cc2u, 0xb86fe2cbu, 0x385bbeaau, 0x37f97490u, 0x1ea2921cu
 };
 
-/* 48-tap symmetric 4x True-Peak polyphase FIR (4 phases x 12 taps, causal order m=0..11) */
-/* Extracted via exact vDSP_conv bit-matching perturbation probing (DC gain = 1.0841481914) */
-static const float TP_P18_K[12] = { /* k = -5..+6 */
-    -0.0089850520f,  0.0161201730f, -0.0288049400f,  0.0515317510f,
-    -0.1107269770f,  1.0523042679f,  0.1486490970f, -0.0643485110f,
-     0.0359400550f, -0.0212733970f,  0.0118919110f,  0.0018498190f
+/* 48-tap symmetric 4x True-Peak polyphase FIR (4 phases x 12 taps, exact Q13 = int / 8192.0f)
+ * Followed by +0.688 dB conservative 4x intersample peak safety margin (10^(0.688/20) = 0x3f8a8d15) */
+static const float TP_P18_K[12] = { /* k = -5..+6: {-68, 122, -218, 390, -838, 7964, 1125, -487, 272, -161, 90, 14} / 8192 */
+    -68.0f / 8192.0f,   122.0f / 8192.0f,  -218.0f / 8192.0f,   390.0f / 8192.0f,
+   -838.0f / 8192.0f,  7964.0f / 8192.0f,  1125.0f / 8192.0f,  -487.0f / 8192.0f,
+    272.0f / 8192.0f,  -161.0f / 8192.0f,    90.0f / 8192.0f,    14.0f / 8192.0f
 };
-static const float TP_P38_K[12] = { /* k = -5..+6 (150-vector OLS) */
-    -0.0204806120f,  0.0358079229f, -0.0630272933f,  0.1099342965f,
-    -0.2168296041f,  0.8440631978f,  0.5034253087f, -0.1802288757f,
-     0.0964567931f, -0.0560242219f,  0.0317118381f, -0.0315797272f
+static const float TP_P38_K[12] = { /* k = -5..+6: {-155, 271, -477, 832, -1641, 6388, 3810, -1364, 730, -424, 240, -239} / 8192 */
+   -155.0f / 8192.0f,   271.0f / 8192.0f,  -477.0f / 8192.0f,   832.0f / 8192.0f,
+  -1641.0f / 8192.0f,  6388.0f / 8192.0f,  3810.0f / 8192.0f, -1364.0f / 8192.0f,
+    730.0f / 8192.0f,  -424.0f / 8192.0f,   240.0f / 8192.0f,  -239.0f / 8192.0f
 };
 
 static float u2f_cfrk(uint32_t u) {
@@ -116,13 +122,14 @@ typedef struct {
     vDSP_biquadm_Setup de_pre_setup;
     vDSP_biquadm_Setup de_post_setup;
 
-    /* 2x Oversampling state (49-tap double FIR history per channel) */
-    double os_filt[49];
-    double os_up_hist[2][48];
-    double os_dn_hist[2][48];
+    /* 2x Oversampling state (49-tap float32 polyphase upsampler + dotpr downsampler) */
+    float os_dn_rev[49];
+    float os_up_even[25];      /* 2 * h_caus[0, 2, ..., 48] */
+    float os_up_odd[25];       /* 2 * h_caus[1, 3, ..., 47], padded with 0.0f at [24] */
+    float os_up_hist[2][24];
+    float os_dn_hist[2][48];
     float os_inv_s_delay[24];
     int os_inv_s_pos;
-    size_t os_sample_count;
 
     /* Limiter state */
     float tp_phases[4][12];
@@ -224,9 +231,8 @@ void cfrk_reset(CfrkState *st) {
         if (st->lim_delay[c]) memset(st->lim_delay[c], 0, (size_t)st->lookahead_samp * sizeof(float));
     }
     st->lim_delay_pos = 0;
-    st->os_sample_count = 0;
     st->os_inv_s_pos = 0;
-    for (int i = 0; i < 24; i++) st->os_inv_s_delay[i] = 1.0f;
+    for (int i = 0; i < 24; i++) st->os_inv_s_delay[i] = 0.0f;
     for (int i = 0; i < st->hold_len; i++) st->g_inst_ring[i] = 1.0f;
     st->g_inst_pos = 0;
     st->g_inst_filled = 0;
@@ -319,11 +325,17 @@ CfrkState *cfrk_create(
 
     init_deesser_biquads(st);
 
-    /* 49-tap 2x OS FIR */
+    /* 49-tap float32 2x OS FIR (downsampler reversed table + 2x25 polyphase upsampler branches) */
     for (int i = 0; i < 49; i++) {
-        int d = abs(i - 24);
-        st->os_filt[i] = OS1_HALF[d];
+        st->os_dn_rev[i] = u2f_cfrk(OS1_REV_U32[i]);
     }
+    for (int i = 0; i < 25; i++) {
+        st->os_up_even[i] = 2.0f * st->os_dn_rev[48 - 2 * i];
+    }
+    for (int i = 0; i < 24; i++) {
+        st->os_up_odd[i] = 2.0f * st->os_dn_rev[47 - 2 * i];
+    }
+    st->os_up_odd[24] = 0.0f;
 
     /* 48-tap 4x TruePeak polyphase branches (causal m=0..11 applied to x[i - m]) */
     for (int m = 0; m < 12; m++) {
@@ -417,10 +429,10 @@ void cfrk_process_interleaved(
     float *tmpR = (float *)malloc(block_size * sizeof(float));
 
     /* OS scratch buffers (if needed) */
-    double *os_in  = (st->enable_sat && st->os_mode == 1) ? (double *)malloc((2 * block_size + 48) * sizeof(double)) : NULL;
-    double *os_mid = (st->enable_sat && st->os_mode == 1) ? (double *)malloc((2 * block_size + 48) * sizeof(double)) : NULL;
-    double *os_out = (st->enable_sat && st->os_mode == 1) ? (double *)malloc((2 * block_size) * sizeof(double)) : NULL;
-    float  *os_ws  = (st->enable_sat && st->os_mode == 1) ? (float *)malloc((2 * block_size) * sizeof(float)) : NULL;
+    float *os_xpad = (st->enable_sat && st->os_mode == 1) ? (float *)malloc((block_size + 24) * sizeof(float)) : NULL;
+    float *os_ye   = (st->enable_sat && st->os_mode == 1) ? (float *)malloc(block_size * sizeof(float)) : NULL;
+    float *os_yo   = (st->enable_sat && st->os_mode == 1) ? (float *)malloc(block_size * sizeof(float)) : NULL;
+    float *os_u2x  = (st->enable_sat && st->os_mode == 1) ? (float *)malloc((2 * block_size + 48) * sizeof(float)) : NULL;
 
     /* Limiter scratch buffers */
     float *g_hold_buf = st->enable_limiter ? (float *)malloc((block_size + (size_t)L) * sizeof(float)) : NULL;
@@ -483,43 +495,41 @@ void cfrk_process_interleaved(
                 bufR[i] *= sf;
             }
 
-            /* 1c. Waveshaper (1x or 2x oversampled via double-precision vDSP_convD) */
+            /* 1c. Waveshaper (1x or 2x oversampled via float32 polyphase vDSP_conv + vDSP_dotpr(49)) */
             if (st->os_mode == 1) {
                 float *chs[2] = { bufL, bufR };
                 for (int c = 0; c < 2; c++) {
                     float *x = chs[c];
-                    /* Prepend 48-sample 2x history + zero-stuff 2x (gain 2.0) */
-                    memcpy(os_in, st->os_up_hist[c], 48 * sizeof(double));
-                    for (size_t i = 0; i < n; i++) {
-                        os_in[48 + 2 * i + 0] = 2.0 * (double)x[i];
-                        os_in[48 + 2 * i + 1] = 0.0;
-                    }
-                    /* Save new upsample history */
-                    memcpy(st->os_up_hist[c], os_in + 2 * n, 48 * sizeof(double));
+                    /* Prepend 24-sample 1x history and run 2x25 polyphase upsampler via vDSP_conv */
+                    memcpy(os_xpad, st->os_up_hist[c], 24 * sizeof(float));
+                    memcpy(os_xpad + 24, x, n * sizeof(float));
+                    memcpy(st->os_up_hist[c], os_xpad + n, 24 * sizeof(float));
 
-                    /* Upsample FIR via vDSP_convD into os_mid[48..] */
-                    memcpy(os_mid, st->os_dn_hist[c], 48 * sizeof(double));
-                    vDSP_convD(os_in, 1, st->os_filt + 48, -1, os_mid + 48, 1, (vDSP_Length)(2 * n), 49);
+                    vDSP_conv(os_xpad, 1, st->os_up_even + 24, -1, os_ye, 1, (vDSP_Length)n, 25);
+                    vDSP_conv(os_xpad, 1, st->os_up_odd  + 24, -1, os_yo, 1, (vDSP_Length)n, 25);
+
+                    /* Prepend 48-sample 2x history and interleave even/odd branches into os_u2x[48..] */
+                    memcpy(os_u2x, st->os_dn_hist[c], 48 * sizeof(float));
+                    float *up = os_u2x + 48;
+                    for (size_t i = 0; i < n; i++) {
+                        up[2 * i + 0] = os_ye[i];
+                        up[2 * i + 1] = os_yo[i];
+                    }
 
                     /* Apply float32 waveshaper at 2x rate */
-                    for (size_t i = 0; i < 2 * n; i++) os_ws[i] = (float)os_mid[48 + i];
-                    apply_waveshaper_vec(st, os_ws, 2 * n);
-                    for (size_t i = 0; i < 2 * n; i++) os_mid[48 + i] = (double)os_ws[i];
+                    apply_waveshaper_vec(st, up, 2 * n);
 
-                    /* Save new downsample history */
-                    memcpy(st->os_dn_hist[c], os_mid + 2 * n, 48 * sizeof(double));
+                    /* Save new 48-sample 2x downsample history */
+                    memcpy(st->os_dn_hist[c], os_u2x + 2 * n, 48 * sizeof(float));
 
-                    /* Downsample FIR via vDSP_convD & decimate by 2 */
-                    vDSP_convD(os_mid, 1, st->os_filt + 48, -1, os_out, 1, (vDSP_Length)(2 * n), 49);
+                    /* Downsample FIR via vDSP_dotpr(49) & decimate by 2 */
                     for (size_t i = 0; i < n; i++) {
-                        if (st->os_sample_count + i < 24) {
-                            x[i] = 0.0f;
-                        } else {
-                            x[i] = (float)os_out[2 * i];
-                        }
+                        float raw = 0.0f;
+                        vDSP_dotpr(os_u2x + 2 * i, 1, st->os_dn_rev, 1, &raw, 49);
+                        x[i] = raw;
                     }
                 }
-                /* Post-scale by 24-sample-delayed 1/sf */
+                /* Post-scale by 24-sample zero-initialized delay on 1/sf */
                 int p = st->os_inv_s_pos;
                 for (size_t i = 0; i < n; i++) {
                     float isf = st->os_inv_s_delay[p];
@@ -530,7 +540,6 @@ void cfrk_process_interleaved(
                     bufR[i] *= isf;
                 }
                 st->os_inv_s_pos = p;
-                st->os_sample_count += n;
             } else {
                 apply_waveshaper_vec(st, bufL, n);
                 apply_waveshaper_vec(st, bufR, n);
@@ -562,6 +571,7 @@ void cfrk_process_interleaved(
                 if (pk > T_eff) blk_active = 1;
             }
             if (st->true_peak) {
+                const float tp_gain = u2f_cfrk(0x3f8a8d15u); /* (float)pow(10.0, 0.688 / 20.0) */
                 float *chs[2] = { bufL, bufR };
                 for (int c = 0; c < 2; c++) {
                     memcpy(tp_pad, st->tp_hist[c], 11 * sizeof(float));
@@ -570,7 +580,7 @@ void cfrk_process_interleaved(
                     for (int p = 0; p < 4; p++) {
                         vDSP_conv(tp_pad, 1, st->tp_phases[p] + 11, -1, tp_out, 1, (vDSP_Length)n, 12);
                         for (size_t i = 0; i < n; i++) {
-                            float a = fabsf(tp_out[i]);
+                            float a = fabsf(tp_out[i]) * tp_gain;
                             if (a > tmpL[i]) {
                                 tmpL[i] = a;
                                 if (a > T_eff) blk_active = 1;
@@ -648,10 +658,10 @@ void cfrk_process_interleaved(
     free(bufR);
     free(tmpL);
     free(tmpR);
-    free(os_in);
-    free(os_mid);
-    free(os_out);
-    free(os_ws);
+    free(os_xpad);
+    free(os_ye);
+    free(os_yo);
+    free(os_u2x);
     free(g_hold_buf);
     free(g_sm_buf);
     free(tp_pad);
