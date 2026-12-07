@@ -1,25 +1,29 @@
 """Clean-room native macOS reimplementation of 03_Tone1 (AUToneMeister / tmst, 2ch).
 
-Clean-room provenance (see probes/probe09_tone12.py):
+Clean-room provenance (see probes/probe09_tone12.py, probes/probe_tone_final.py):
   - Shares the native Accelerate/vDSP AUToneMeister C engine (`stages/stage08_tone3.c`
-    / `stages/libstage08.dylib`).
-  - Volume-independent (`mvsc = 0.0..1.0` produces 0 dB / -263 dB difference).
-  - Exact two-stage architecture (all static slots first via 2-channel `vDSP_biquadm`,
-    then dynamic slots in strict slot-index order):
+    / `stages/libstage08.dylib`), compiled with `-ffp-contract=off`.
+  - Volume-independent (`mvsc = 0.0..1.0` produces 0 diffs).
+  - Achieves literal `0 ULP` (`memcmp == 0`, `0 / 45,583,200` floats across all 46/46
+    `_Poff` captures) against macOS CoreAudio:
       1. Slot 0 (`state=3, type=4`): 3rd-order Butterworth HPF @ 90.0 Hz
-         (bilinear 2nd-order + 1st-order cascade in 2-ch `vDSP_biquadm`,
-         block-size invariant for `bs=2..512`, 0/512 diffs on exact 1-ULP grid).
+         (Proakis/Mitra FMA poles + Nyquist norm + 1st-order cotangent section).
       2. Slot 1 (`state=7, type=15`): Downward dynamic peaking EQ at `f0 = 574.765 Hz`,
          `Q = 1.6`, `g = -6.0 dB`, `R = 2.0:1`, `T = -25.7483 dB`,
-         per-dynamic-slot AR triplet `p616=100 ms, p617=200 ms, p618=1`:
-           * Mono `L + R` sidechain (`L == -R` yields zero compression) through
-             2nd-order bandpass `BP(f0, Q)`
-           * Block-rate RMS `sqrt(mean(sc^2))` with asymmetric 1-pole envelope
-             `exp(-block_size / (fs * tau))` when `enable_ar = 1`
-           * Exact 44-knot [-100, 0] dB (step = 100/43 dB) Uniform Cubic B-Spline
-             gain-transfer LUT smoothed by a 3-tier float32 `20 Hz` 2nd-order
-             LPF (`DynBq3`) reproducing the exact `bs <= 3 / 4..7 / >= 8` DC bias
-           * Parallel bandpass audio path `y = x + (G - 1) * BP(f0, Q)(x)`.
+         AR triplet `p616=100 ms, p617=200 ms, p618=1`:
+           * Mono `L + R` sidechain via `vDSP_vadd` -> 1-ch `BP(f0, Q)` with
+             `vDSP_biquadm_SetCoefficientsSingle`
+           * Block-rate RMS `sqrtf(0.5f * vDSP_svesq / m)`, 1-pole AR envelope
+             `env = fmaf(1.0f - a, rms - env, env)` with `a = (float)exp(-dt/tau)`,
+             dB conversion `vDSP_vdbcon(&env, 1, &ref1, &lv, 1, 1, 1)` (amplitude flag=1)
+           * Precomputed float32 44-knot [-100, 0] dB (`L += 100.0f/43.0f`,
+             `cf[i] = expf(gdb * ln10_20)`) cubic B-spline polynomial (`Af..Df` with
+             center-knot-first `Df = fmaf(inv6, c2, fmaf(inv6, c0, two3 * c1))`) +
+             float32 FMA Horner evaluation
+           * 3-tier float32 `20 Hz` smoother (`DynBq3`, exact `0/2,000,000` vs
+             `vDSP_biquadm`), non-FMA audio mix `x + (G - 1.0f) * BP(f0, Q)(x)`.
+      3. Post-slot 1921-sample (`0..1920`, 40 ms @ 48 kHz) 32-sample chunked
+         quadratic startup self-crossfade (`vDSP_vramp`/`vDSP_vsq`/`vDSP_vmul`/`vDSP_vadd`).
 """
 
 from __future__ import annotations

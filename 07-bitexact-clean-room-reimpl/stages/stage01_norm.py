@@ -41,11 +41,12 @@ Clean-room provenance (see probes/probe10_norm.py and probes/probe_norm_close.py
             (-0.691 dB) 1001-bin 0.1 dB float32 leaky histogram [-100.0, 0.0] LKFS
             (bin index 1000 + llround(L * 10.01); 11-bin boxcar prior = 1.0f),
             bin_p[1001] via 16-byte-aligned vDSP_vramp(-100.0f, 0.1f, 1001) +
-            vvexpf, gated sum via vDSP_sve/vDSP_dotpr -> non-FMA
+            vDSP_vsmsa + scalar expf, gated sum via vDSP_sve/vDSP_dotpr -> non-FMA
             L_I = 10.0f * log10f(pg / wg) - 0.691f, gated 1.000 s p_gate (-20 dB
-            relative gate), ungated adaptive forgetting tau(R) = 5.0 - 12.0 *
-            (log(R) / 2.30259)^2 for R in (1, sqrt(10)) -> expf(-dt4k/tau) via
-            vDSP_vsmul, rise-unlock guard, and per-chunk -1.500 dB quiet-onset
+            relative gate), ungated adaptive forgetting db = 10.0f * log10f(Rf),
+            tau = fmaf(-0x3df5c235, db * db, 5.0f) for Rf in (1, sqrt(10)) ->
+            expf((float)(-dt4k / (double)tau)) via vDSP_vsmul, rise-unlock guard
+            (vDSP_vdbcon for L_fast_prev), and per-chunk -1.500 dB quiet-onset
             detector.
 """
 

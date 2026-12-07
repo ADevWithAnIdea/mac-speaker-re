@@ -49,16 +49,16 @@
  *         Exact 0.8000 s (600 x 64-sample hops, pf64_ring initialized to 1.0e-7)
  *         boxcar of p_fast -> 3-slot 4096-sample FIFO (pm_fifo[3]) -> ITU-R BS.1770
  *         (-0.691 dB) 1001-bin 0.1 dB float32 leaky histogram [-100.0, 0.0] LKFS
- *         (bin index 1000 + llround(L * 10.01); 11-bin boxcar prior hist_w[b0-5..b0+5]
+ *         bin index 1000 + llround(L * 10.01); 11-bin boxcar prior hist_w[b0-5..b0+5]
  *         = 1.0f). Bin power table bin_p[1001] constructed via 16-byte-aligned
- *         vDSP_vramp(-100.0f, 0.1f, L_arr, 1, 1001) -> vvexpf((L_arr + 0.691f) *
- *         f32(ln(10)/10)), matching macOS bin-by-bin across 106 single-bin probes
- *         (corr = 0.9969, RMS = 0.31 u_dB). Gated sum via vDSP_sve (wg) and
+ *         vDSP_vramp(-100.0f, 0.1f, L_arr, 1, 1001) -> vDSP_vsmsa(L_arr, k_ln10_10,
+ *         0.691f * k_ln10_10) -> scalar expf. Gated sum via vDSP_sve (wg) and
  *         vDSP_dotpr (pg) -> non-FMA L_I = 10.0f * log10f(pg / wg) - 0.691f;
  *         gated 1.000 s p_gate (-20 dB relative gate); ungated CDF adaptive forgetting
- *         tau(R) = 5.0 - 12.0 * (log(R) / 2.30259)^2 for R in (1, sqrt(10)) ->
- *         df = expf((float)(-dt4k / tau)) applied via vDSP_vsmul; rise-unlock guard
- *         and per-chunk valley-to-onset -1.500 dB quiet-onset detector.
+ *         in float32: db = 10.0f * log10f(Rf), tau = fmaf(-0x3df5c235, db * db, 5.0f)
+ *         for Rf in (1, sqrt(10)) -> df = expf((float)(-dt4k / (double)tau)) applied
+ *         via vDSP_vsmul; rise-unlock guard (vDSP_vdbcon for L_fast_prev) and
+ *         per-chunk valley-to-onset -1.500 dB quiet-onset detector.
  */
 
 #include <Accelerate/Accelerate.h>
@@ -382,7 +382,7 @@ void norm_reset(NormState *st) {
     st->b0_200 = b0_200;
     norm_biquad_init(&st->g_bq, b0_200, b0_200, 0.0f, a1_200, 0.0f);
 
-    float gdb_init = st->enable_comp
+    float gdb_init = (st->enable_comp && !st->hold_adaptation)
         ? eval_bspline_curve_f32((float)st->exp_reset_lkfs, (float)st->bspline_h, (float)st->target_lkfs,
                                  (float)st->max_gain_db, (float)st->up_range_db, (float)st->dn_range_db)
         : 0.0f;
@@ -414,18 +414,18 @@ void norm_reset(NormState *st) {
     st->det3_k = 0;
     memset(st->hist_w, 0, sizeof(st->hist_w));
     {
-        /* 16-byte-aligned vDSP_vramp(-100.0f, 0.1f, 1001) + vvexpf reproduces exact SIMD lane drift */
+        /* 16-byte-aligned vDSP_vramp(-100.0f, 0.1f, 1001) + vDSP_vsmsa + scalar expf */
         __attribute__((aligned(64))) float L_arr[DET3_HIST_BINS];
         __attribute__((aligned(64))) float x_arr[DET3_HIST_BINS];
         __attribute__((aligned(64))) float p_arr[DET3_HIST_BINS];
         float s0 = -100.0f, inc = 0.1f;
         vDSP_vramp(&s0, &inc, L_arr, 1, DET3_HIST_BINS);
-        const float k_ln10_10 = (float)(M_LN10 / 10.0);
+        float k_ln10_10 = (float)(M_LN10 / 10.0);
+        float c_off = 0.691f * k_ln10_10;
+        vDSP_vsmsa(L_arr, 1, &k_ln10_10, &c_off, x_arr, 1, DET3_HIST_BINS);
         for (int k = 0; k < DET3_HIST_BINS; k++) {
-            x_arr[k] = (L_arr[k] + 0.691f) * k_ln10_10;
+            p_arr[k] = expf(x_arr[k]);
         }
-        int nbins = DET3_HIST_BINS;
-        vvexpf(p_arr, x_arr, &nbins);
         memcpy(st->bin_p, p_arr, sizeof(p_arr));
     }
     int b0 = det3_l2bin(st->exp_reset_lkfs);
@@ -524,7 +524,7 @@ static void step_b2_512(NormState *st, double pf_now) {
         L2_f = L_m5_f;
     } else if (L_m0_f < L2_f) {
         const float a_b2 = 0.9954049587249756f; /* 0x3f7ed2dc */
-        L2_f = fmaf(a_b2, L2_f, (1.0f - a_b2) * L_m0_f);
+        L2_f = fmaf(1.0f - a_b2, L_m0_f - L2_f, L2_f);
     }
     st->L_det2 = (double)L2_f;
 }
@@ -577,7 +577,9 @@ static void step_4096(NormState *st) {
             }
             double L_fast8 = 10.0 * log10(pmax > 1e-18 ? pmax : 1e-18);
             double pf_prev = st->pf64_ring[(st->pf64_idx - 8) & (DET3_PF64_RING - 1)];
-            double L_fast_prev = 10.0 * log10(pf_prev > 1e-18 ? pf_prev : 1e-18);
+            float pf_prev_f = (float)pf_prev, one_cl = 1.0f, L_fp_f = 0.0f;
+            vDSP_vdbcon(&pf_prev_f, 1, &one_cl, &L_fp_f, 1, 1, 0);
+            double L_fast_prev = (double)L_fp_f;
             if (st->L_I > st->L_d3_track) {
                 if ((L_fast8 - 2.0) >= st->L_I) {
                     st->L_d3_track = st->L_I;
@@ -600,16 +602,20 @@ static void step_4096(NormState *st) {
             else if (j > b_I) Wgt += (double)st->hist_w[j];
         }
         double tau = 5.0;
-        if (Wgt <= 1e-12) {
-            tau = (Wlt > 1e-12) ? 2.0 : 5.0;
+        if (Wgt <= 1e-30) {
+            tau = (Wlt > 1e-30) ? 2.0 : 5.0;
         } else {
-            double R = Wlt / Wgt;
-            if (R >= sqrt(10.0)) {
+            float Rf = (float)Wlt / (float)Wgt;
+            if (Rf >= sqrtf(10.0f)) {
                 tau = 2.0;
-            } else if (R > 1.0) {
-                /* 6-digit ln(10) = 2.30259 verified on synthetic tau(R) curves & OOS tracks */
-                double lr = log(R) / 2.30259;
-                tau = 5.0 - 12.0 * lr * lr;
+            } else if (Rf > 1.0f) {
+                /* Float32 adaptive forgetting curve verified 0 ULP across all 8/8 tracks @ bs=512 & bs=256
+                 * and 33/34 on zero-contamination Frozen-R measurements (0x3df5c235 = 0.1199993268f).
+                 */
+                union { uint32_t u; float f; } k_tau = { 0x3df5c235u };
+                float db = 10.0f * log10f(Rf);
+                float tau_f = fmaf(-k_tau.f, db * db, 5.0f);
+                tau = (double)tau_f;
             }
         }
         float df = expf((float)(-dt4k / tau));

@@ -68,7 +68,7 @@ def _ensure_built() -> Path:
     if not DYLIB.exists() or C_SRC.stat().st_mtime > DYLIB.stat().st_mtime:
         subprocess.run(
             [
-                "clang", "-O2", "-fPIC", "-shared",
+                "clang", "-O2", "-Wall", "-Wextra", "-Werror", "-fPIC", "-shared",
                 str(C_SRC), "-framework", "Accelerate", "-lm",
                 "-o", str(DYLIB),
             ],
@@ -231,7 +231,7 @@ def _build_admittance_iir(
     bz = [v / a0 for v in bz]
     az = [v / a0 for v in az]
     if stiff_le:
-        c_le = min(2.0 * (fs * le / max(rdc, 1e-6)) ** 2, 0.45)
+        c_le = min(1.0 * (fs * le / max(rdc, 1e-6)) ** 2, 0.45)
         bz = pmul(bz, [1.0 - c_le, c_le])
     while len(bz) < 5:
         bz.append(0.0)

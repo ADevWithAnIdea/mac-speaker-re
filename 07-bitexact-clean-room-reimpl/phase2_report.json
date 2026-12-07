@@ -2,27 +2,27 @@
   "half2_primitives": {
     "vdsp_vec": {
       "pass": true,
-      "elapsed_s": 0.67,
+      "elapsed_s": 0.62,
       "tail": "vDSP_vpoly           :     2810 cases, 0 diffs  [PASS 0 ULP] | -------------------------------------------------------------- | TOTAL: 94313 test cases, 0 diffs  [ALL 0 ULP PASS]"
     },
     "vdsp_conv": {
       "pass": true,
-      "elapsed_s": 0.59,
+      "elapsed_s": 0.58,
       "tail": "Total cases:   83286 | Total outputs: 14143890 | Total fails:   0 (0 ULP / memcmp == 0: PASS)"
     },
     "vdsp_biquadm": {
       "pass": true,
-      "elapsed_s": 0.79,
+      "elapsed_s": 0.77,
       "tail": "======================================== | TOTAL: 1179 / 1179 PASS (0 FAIL) | ========================================"
     },
     "vdsp_fft": {
       "pass": true,
-      "elapsed_s": 0.69,
+      "elapsed_s": 0.62,
       "tail": " | ==================================================================== | ALL TESTS PASSED BIT-EXACT (0 ULP, memcmp == 0)!"
     },
     "vdsp_extra": {
       "pass": true,
-      "elapsed_s": 3.1,
+      "elapsed_s": 3.11,
       "tail": "[vDSP_biquad  ] 858 / 858 PASS (failed = 0) -> PASS |  | OVERALL test_vdsp_extra: ALL PASS (0 ULP / memcmp == 0)"
     },
     "vdsp_dbl": {
@@ -32,12 +32,12 @@
     },
     "apple_libm": {
       "pass": true,
-      "elapsed_s": 7.14,
+      "elapsed_s": 7.22,
       "tail": "[PASS] cr_log10f    ALL 2^32 (4,294,967,296): vs_f64ref=0 diffs | vs_oracle=510 diffs (gt1=0, oracle_max_ulp=0.501208) |  | Overall: ALL PASSED"
     },
     "apple_libm_extra": {
       "pass": true,
-      "elapsed_s": 33.22,
+      "elapsed_s": 34.12,
       "tail": "[cr_tanf         2^32] diffs = 0 / 4,294,967,296 -> PASS (0 ULP) |  | OVERALL test_apple_libm_extra: ALL PASS"
     }
   },
@@ -278,12 +278,12 @@
         "snr_db": Infinity
       },
       "03_Tone1": {
-        "exact": false,
+        "exact": true,
         "n": 1226268,
-        "diffs": 1214288,
-        "max_ulp": 91951616,
-        "max_abs": 0.0004832148551940918,
-        "snr_db": 68.2813877307807
+        "diffs": 0,
+        "max_ulp": 0,
+        "max_abs": 0.0,
+        "snr_db": Infinity
       },
       "04_XTC": {
         "exact": true,
@@ -294,12 +294,12 @@
         "snr_db": Infinity
       },
       "05_Tone2": {
-        "exact": false,
+        "exact": true,
         "n": 1226268,
-        "diffs": 1225753,
-        "max_ulp": 68478424,
-        "max_abs": 0.002465963363647461,
-        "snr_db": 59.731010382122605
+        "diffs": 0,
+        "max_ulp": 0,
+        "max_abs": 0.0,
+        "snr_db": Infinity
       },
       "06_AUVolumeTaper": {
         "exact": true,
@@ -368,12 +368,12 @@
         "snr_db": Infinity
       },
       "03_Tone1": {
-        "exact": false,
+        "exact": true,
         "n": 1226268,
-        "diffs": 1214288,
-        "max_ulp": 91951616,
-        "max_abs": 0.0004832148551940918,
-        "snr_db": 68.2813877307807
+        "diffs": 0,
+        "max_ulp": 0,
+        "max_abs": 0.0,
+        "snr_db": Infinity
       },
       "04_XTC": {
         "exact": true,
@@ -384,12 +384,12 @@
         "snr_db": Infinity
       },
       "05_Tone2": {
-        "exact": false,
+        "exact": true,
         "n": 1226268,
-        "diffs": 1226206,
-        "max_ulp": 66280346,
-        "max_abs": 0.001900702714920044,
-        "snr_db": 61.247961693547985
+        "diffs": 0,
+        "max_ulp": 0,
+        "max_abs": 0.0,
+        "snr_db": Infinity
       },
       "06_AUVolumeTaper": {
         "exact": true,
@@ -458,12 +458,12 @@
         "snr_db": Infinity
       },
       "03_Tone1": {
-        "exact": false,
+        "exact": true,
         "n": 1226268,
-        "diffs": 1214288,
-        "max_ulp": 91951616,
-        "max_abs": 0.0004832148551940918,
-        "snr_db": 68.2813877307807
+        "diffs": 0,
+        "max_ulp": 0,
+        "max_abs": 0.0,
+        "snr_db": Infinity
       },
       "04_XTC": {
         "exact": true,
@@ -474,12 +474,12 @@
         "snr_db": Infinity
       },
       "05_Tone2": {
-        "exact": false,
+        "exact": true,
         "n": 1226268,
-        "diffs": 1226206,
-        "max_ulp": 66280346,
-        "max_abs": 0.001900702714920044,
-        "snr_db": 61.247961693547985
+        "diffs": 0,
+        "max_ulp": 0,
+        "max_abs": 0.0,
+        "snr_db": Infinity
       },
       "06_AUVolumeTaper": {
         "exact": true,
@@ -524,20 +524,20 @@
       "10b_LSM_Pdef": {
         "exact": false,
         "n": 2452536,
-        "diffs": 758816,
-        "max_ulp": 60738713,
-        "max_abs": 0.0004351399838924408,
-        "snr_db": 71.20332723655123
+        "diffs": 339805,
+        "max_ulp": 3506176,
+        "max_abs": 1.2464821338653564e-05,
+        "snr_db": 102.98451748966004
       }
     },
     "speech_v100_Poff": {
       "01_Norm": {
-        "exact": false,
+        "exact": true,
         "n": 929532,
-        "diffs": 16127,
-        "max_ulp": 6,
-        "max_abs": 2.980232238769531e-07,
-        "snr_db": 150.73169974541324
+        "diffs": 0,
+        "max_ulp": 0,
+        "max_abs": 0.0,
+        "snr_db": Infinity
       },
       "02_VirtBass": {
         "exact": true,
@@ -548,12 +548,12 @@
         "snr_db": Infinity
       },
       "03_Tone1": {
-        "exact": false,
+        "exact": true,
         "n": 929532,
-        "diffs": 885578,
-        "max_ulp": 51085824,
-        "max_abs": 0.0006728619337081909,
-        "snr_db": 71.66057159323543
+        "diffs": 0,
+        "max_ulp": 0,
+        "max_abs": 0.0,
+        "snr_db": Infinity
       },
       "04_XTC": {
         "exact": true,
@@ -564,12 +564,12 @@
         "snr_db": Infinity
       },
       "05_Tone2": {
-        "exact": false,
+        "exact": true,
         "n": 929532,
-        "diffs": 929450,
-        "max_ulp": 69990912,
-        "max_abs": 0.00205346941947937,
-        "snr_db": 59.49274414398645
+        "diffs": 0,
+        "max_ulp": 0,
+        "max_abs": 0.0,
+        "snr_db": Infinity
       },
       "06_AUVolumeTaper": {
         "exact": true,
@@ -622,12 +622,12 @@
     },
     "speech_v100_Pdef": {
       "01_Norm": {
-        "exact": false,
+        "exact": true,
         "n": 929532,
-        "diffs": 16127,
-        "max_ulp": 6,
-        "max_abs": 2.980232238769531e-07,
-        "snr_db": 150.73169974541324
+        "diffs": 0,
+        "max_ulp": 0,
+        "max_abs": 0.0,
+        "snr_db": Infinity
       },
       "02_VirtBass": {
         "exact": true,
@@ -638,12 +638,12 @@
         "snr_db": Infinity
       },
       "03_Tone1": {
-        "exact": false,
+        "exact": true,
         "n": 929532,
-        "diffs": 885578,
-        "max_ulp": 51085824,
-        "max_abs": 0.0006728619337081909,
-        "snr_db": 71.66057159323543
+        "diffs": 0,
+        "max_ulp": 0,
+        "max_abs": 0.0,
+        "snr_db": Infinity
       },
       "04_XTC": {
         "exact": true,
@@ -654,12 +654,12 @@
         "snr_db": Infinity
       },
       "05_Tone2": {
-        "exact": false,
+        "exact": true,
         "n": 929532,
-        "diffs": 929450,
-        "max_ulp": 69990912,
-        "max_abs": 0.00205346941947937,
-        "snr_db": 59.49274414398645
+        "diffs": 0,
+        "max_ulp": 0,
+        "max_abs": 0.0,
+        "snr_db": Infinity
       },
       "06_AUVolumeTaper": {
         "exact": true,
@@ -704,20 +704,20 @@
       "10b_LSM_Pdef": {
         "exact": false,
         "n": 1859064,
-        "diffs": 274597,
-        "max_ulp": 41101033,
-        "max_abs": 0.004879981279373169,
-        "snr_db": 61.585981471632394
+        "diffs": 86125,
+        "max_ulp": 3215360,
+        "max_abs": 5.2809715270996094e-05,
+        "snr_db": 103.43673456333195
       }
     },
     "music_synth_v100_Poff": {
       "01_Norm": {
-        "exact": false,
+        "exact": true,
         "n": 960000,
-        "diffs": 84429,
-        "max_ulp": 14,
-        "max_abs": 5.364418029785156e-07,
-        "snr_db": 142.41313528168428
+        "diffs": 0,
+        "max_ulp": 0,
+        "max_abs": 0.0,
+        "snr_db": Infinity
       },
       "02_VirtBass": {
         "exact": true,
@@ -728,12 +728,12 @@
         "snr_db": Infinity
       },
       "03_Tone1": {
-        "exact": false,
+        "exact": true,
         "n": 960000,
-        "diffs": 894657,
-        "max_ulp": 85055392,
-        "max_abs": 0.0007292628288269043,
-        "snr_db": 72.16560954042612
+        "diffs": 0,
+        "max_ulp": 0,
+        "max_abs": 0.0,
+        "snr_db": Infinity
       },
       "04_XTC": {
         "exact": true,
@@ -744,12 +744,12 @@
         "snr_db": Infinity
       },
       "05_Tone2": {
-        "exact": false,
+        "exact": true,
         "n": 960000,
-        "diffs": 959939,
-        "max_ulp": 54018377,
-        "max_abs": 0.0011998414993286133,
-        "snr_db": 59.51268251701463
+        "diffs": 0,
+        "max_ulp": 0,
+        "max_abs": 0.0,
+        "snr_db": Infinity
       },
       "06_AUVolumeTaper": {
         "exact": true,
@@ -802,12 +802,12 @@
     },
     "step_transients_v100_Poff": {
       "01_Norm": {
-        "exact": false,
+        "exact": true,
         "n": 576000,
-        "diffs": 8198,
-        "max_ulp": 4,
-        "max_abs": 1.1920928955078125e-07,
-        "snr_db": 152.42256435482892
+        "diffs": 0,
+        "max_ulp": 0,
+        "max_abs": 0.0,
+        "snr_db": Infinity
       },
       "02_VirtBass": {
         "exact": true,
@@ -818,12 +818,12 @@
         "snr_db": Infinity
       },
       "03_Tone1": {
-        "exact": false,
+        "exact": true,
         "n": 576000,
-        "diffs": 314098,
-        "max_ulp": 12360704,
-        "max_abs": 0.00033652782440185547,
-        "snr_db": 83.21433535698742
+        "diffs": 0,
+        "max_ulp": 0,
+        "max_abs": 0.0,
+        "snr_db": Infinity
       },
       "04_XTC": {
         "exact": true,
@@ -834,12 +834,12 @@
         "snr_db": Infinity
       },
       "05_Tone2": {
-        "exact": false,
+        "exact": true,
         "n": 576000,
-        "diffs": 575862,
-        "max_ulp": 15538816,
-        "max_abs": 0.0015371888875961304,
-        "snr_db": 56.70105118903475
+        "diffs": 0,
+        "max_ulp": 0,
+        "max_abs": 0.0,
+        "snr_db": Infinity
       },
       "06_AUVolumeTaper": {
         "exact": true,
@@ -908,12 +908,12 @@
         "snr_db": Infinity
       },
       "03_Tone1": {
-        "exact": false,
+        "exact": true,
         "n": 1536000,
-        "diffs": 789601,
-        "max_ulp": 43102208,
-        "max_abs": 0.0013349652290344238,
-        "snr_db": 73.84004972991438
+        "diffs": 0,
+        "max_ulp": 0,
+        "max_abs": 0.0,
+        "snr_db": Infinity
       },
       "04_XTC": {
         "exact": true,
@@ -924,12 +924,12 @@
         "snr_db": Infinity
       },
       "05_Tone2": {
-        "exact": false,
+        "exact": true,
         "n": 1536000,
-        "diffs": 1439552,
-        "max_ulp": 86264176,
-        "max_abs": 0.0026025772094726562,
-        "snr_db": 62.58453435864947
+        "diffs": 0,
+        "max_ulp": 0,
+        "max_abs": 0.0,
+        "snr_db": Infinity
       },
       "06_AUVolumeTaper": {
         "exact": true,
@@ -983,68 +983,68 @@
   },
   "chained_e2e": {
     "system_sounds_v075_Poff": {
-      "exact": false,
+      "exact": true,
       "n": 2452536,
-      "diffs": 2450671,
-      "max_ulp": 102775295,
-      "max_abs": 0.00034683942794799805,
-      "snr_db": 61.99088806728214
+      "diffs": 0,
+      "max_ulp": 0,
+      "max_abs": 0.0,
+      "snr_db": Infinity
     },
     "system_sounds_v100_Poff": {
-      "exact": false,
+      "exact": true,
       "n": 2452536,
-      "diffs": 2450787,
-      "max_ulp": 119667772,
-      "max_abs": 0.0007510185241699219,
-      "snr_db": 61.31449328831606
+      "diffs": 0,
+      "max_ulp": 0,
+      "max_abs": 0.0,
+      "snr_db": Infinity
     },
     "system_sounds_v100_Pdef": {
       "exact": false,
       "n": 2452536,
-      "diffs": 2450801,
-      "max_ulp": 119667772,
-      "max_abs": 0.0007324256002902985,
-      "snr_db": 59.8786675558815
+      "diffs": 339805,
+      "max_ulp": 3506176,
+      "max_abs": 1.2464821338653564e-05,
+      "snr_db": 102.98451748966004
     },
     "speech_v100_Poff": {
-      "exact": false,
+      "exact": true,
       "n": 1859064,
-      "diffs": 1857304,
-      "max_ulp": 77574223,
-      "max_abs": 0.0018429160118103027,
-      "snr_db": 60.52424965268152
+      "diffs": 0,
+      "max_ulp": 0,
+      "max_abs": 0.0,
+      "snr_db": Infinity
     },
     "speech_v100_Pdef": {
       "exact": false,
       "n": 1859064,
-      "diffs": 1857311,
-      "max_ulp": 77574223,
-      "max_abs": 0.005051940679550171,
-      "snr_db": 58.062679909914195
+      "diffs": 86125,
+      "max_ulp": 3215360,
+      "max_abs": 5.2809715270996094e-05,
+      "snr_db": 103.43673456333195
     },
     "music_synth_v100_Poff": {
-      "exact": false,
+      "exact": true,
       "n": 1920000,
-      "diffs": 1918245,
-      "max_ulp": 92163584,
-      "max_abs": 0.0013646483421325684,
-      "snr_db": 59.424882720631196
+      "diffs": 0,
+      "max_ulp": 0,
+      "max_abs": 0.0,
+      "snr_db": Infinity
     },
     "step_transients_v100_Poff": {
-      "exact": false,
+      "exact": true,
       "n": 1152000,
-      "diffs": 1150309,
-      "max_ulp": 81460532,
-      "max_abs": 0.0007929801940917969,
-      "snr_db": 53.57072494944288
+      "diffs": 0,
+      "max_ulp": 0,
+      "max_abs": 0.0,
+      "snr_db": Infinity
     },
     "stepped_pink_v100_Pdef": {
-      "exact": false,
+      "exact": true,
       "n": 3072000,
-      "diffs": 2876938,
-      "max_ulp": 71217152,
-      "max_abs": 0.0010839104652404785,
-      "snr_db": 61.835065208962696
+      "diffs": 0,
+      "max_ulp": 0,
+      "max_abs": 0.0,
+      "snr_db": Infinity
     }
   }
 }

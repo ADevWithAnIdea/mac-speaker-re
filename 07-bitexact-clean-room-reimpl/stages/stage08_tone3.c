@@ -41,7 +41,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-static const float  PIf = 3.14159265358979323846f;
 static const double PId = 3.14159265358979323846;
 
 typedef struct {
@@ -102,7 +101,7 @@ static void design_butterworth(float f0, int order, int is_hp, double fs,
                                BiquadSec *dst, int *count, int cap) {
     if (order < 1) order = 1;
     int n_pairs = order / 2;
-    float w0 = 2.0f * PIf * f0 / (float)fs;
+    float w0 = (float)(2.0 * PId * (double)f0 / fs);
     float cw = cosf(w0);
     float sw = sinf(w0);
     for (int k = 0; k < n_pairs; k++) {
@@ -110,16 +109,30 @@ static void design_butterworth(float f0, int order, int is_hp, double fs,
         float sp = (float)sin((2 * k + 1) * PId / (2.0 * order));
         float a2 = fmaf(-sp, sw, 1.0f) / fmaf(sp, sw, 1.0f);
         float a1 = -(1.0f + a2) * cw;
-        float b0 = is_hp ? (((1.0f - a1) + a2) * 0.25f) : (((1.0f + a2) + a1) * 0.25f);
-        float b1 = is_hp ? (-2.0f * b0) : (2.0f * b0);
+        float b0 = ((1.0f + a2) + a1) * 0.25f;
+        float b1;
+        if (is_hp) {
+            float gain = ((1.0f - a1) + a2) / (4.0f * b0);
+            b0 = b0 * gain;
+            b1 = -2.0f * b0;
+        } else {
+            b1 = 2.0f * b0;
+        }
         append_sec(dst, count, cap, (double)b0, (double)b1, (double)b0, (double)a1, (double)a2);
     }
     if (order & 1) {
-        /* 1st-order real section: cotangent form (0 ULP exact across tested frequencies) */
-        float cot_w = (float)(1.0 / tan((double)PIf * (double)f0 / fs));
+        /* 1st-order real section: cot(w0/2) from float w0, DC-norm LP1, Nyquist-renorm HP1 */
+        float cot_w = (float)(1.0 / tan((double)w0 * 0.5));
         float a1 = (1.0f - cot_w) / (1.0f + cot_w);
-        float b0 = is_hp ? ((1.0f - a1) * 0.5f) : ((1.0f + a1) * 0.5f);
-        float b1 = is_hp ? (-b0) : b0;
+        float b0 = 1.0f / (2.0f / (1.0f + a1));
+        float b1;
+        if (is_hp) {
+            float gain = (1.0f - a1) / (2.0f * b0);
+            b0 = b0 * gain;
+            b1 = -b0;
+        } else {
+            b1 = b0;
+        }
         append_sec(dst, count, cap, (double)b0, (double)b1, 0.0, (double)a1, 0.0);
     }
 }
@@ -128,13 +141,26 @@ static void design_butterworth(float f0, int order, int is_hp, double fs,
 static void design_peaking(float f0, float Q, float gain_db, int alg_ver, float fs,
                            BiquadSec *dst, int *count, int cap) {
     int inv = (gain_db < 0.0f);
-    float g = fabsf(gain_db);
-    float G = expf(g * (float)(log(10.0) / 20.0));
-    float A = expf(g * (float)(log(10.0) / 40.0));
-    float Qp = (alg_ver == 0) ? (Q * G) : (Q * A);
+    float G = expf(gain_db * (float)(log(10.0) / 20.0));
+    float A = expf(gain_db * (float)(log(10.0) / 40.0));
+    float Qp, b1_a, a1_a;
+    if (alg_ver == 0) {
+        Qp = inv ? (Q / G) : (Q * G);
+        a1_a = 1.0f / Qp;
+        b1_a = inv ? (a1_a / G) : (G / Qp);
+    } else {
+        Qp = Q * A;
+        if (inv) {
+            a1_a = G / Qp;
+            b1_a = a1_a / G;
+        } else {
+            b1_a = G / Qp;
+            a1_a = 1.0f / Qp;
+        }
+    }
     float w0 = (float)(2.0 * PId * (double)f0 / (double)fs);
 
-    float hb = 0.5f / Qp;
+    float hb = 0.5f * a1_a;
     volatile float hb2 = hb * hb;
     float disc_p = hb2 - 1.0f;
     float sdr, sdi;
@@ -161,7 +187,6 @@ static void design_peaking(float f0, float Q, float gain_db, int alg_ver, float 
     }
     float a2f = expf(z1r + z2r);
 
-    float b1_a = G / Qp, a1_a = 1.0f / Qp;
     float hs[2];
     for (int m = 0; m < 2; m++) {
         float r = ((m == 0) ? (fs / 6.0f) : (fs / 3.0f)) / f0;
@@ -185,9 +210,8 @@ static void design_peaking(float f0, float Q, float gain_db, int alg_ver, float 
     double r2 = 1.0 - 0.5 * a1 - 0.5 * a2, i2 = s32d * (a1 - a2), A2 = r2 * r2 + i2 * i2;
     double M1 = A1 * (double)hs[0] * (double)hs[0];
     double M2 = A2 * (double)hs[1] * (double)hs[1];
-    float s0f = 1.0f + a1f + a2f;
     double s0 = 1.0 + a1 + a2;
-    float b1f = 0.5f * (s0f - sqrtf((float)(s0 * s0 + 2.0 * (M2 - M1))));
+    float b1f = 0.5f * ((float)s0 - sqrtf((float)(s0 * s0 + 2.0 * (M2 - M1))));
     double W = s0 - (double)b1f, t = s0 + (double)b1f;
     double disc = 3.0 * (4.0 * M1 - t * t);
     float b2f = ((float)(3.0 * W) - sqrtf((float)(disc > 0.0 ? disc : 0.0))) / 6.0f;
@@ -372,7 +396,8 @@ static void apply_startup_xfade_inplace(float *out_planar, int n_ch, size_t n_fr
     if (ramp_len == 0 || n_frames == 0) return;
     float inc = 1.0f / (float)ramp_len;
     float cinc = 32.0f * inc;
-    float v[32], z = 0.0f;
+    __attribute__((aligned(16))) float v[32];
+    float z = 0.0f;
     vDSP_vramp(&z, &inc, v, 1, 32);
 
     size_t lim = (n_frames < ramp_len + 1) ? n_frames : (ramp_len + 1);
@@ -389,6 +414,36 @@ static void apply_startup_xfade_inplace(float *out_planar, int n_ch, size_t n_fr
             vDSP_vmul(ch, 1, omw, 1, t1, 1, (vDSP_Length)n);
             vDSP_vmul(ch, 1, w, 1, t2, 1, (vDSP_Length)n);
             vDSP_vadd(t1, 1, t2, 1, ch, 1, (vDSP_Length)n);
+        }
+        vDSP_vsadd(v, 1, &cinc, v, 1, 32);
+    }
+}
+
+static void apply_startup_xfade_two(const float *old_planar, size_t old_stride,
+                                    float *new_planar, size_t new_stride,
+                                    int n_ch, double fs) {
+    size_t ramp_len = (size_t)llround(0.04 * fs);
+    size_t lim = (new_stride < ramp_len + 1) ? new_stride : (ramp_len + 1);
+    if (lim == 0 || ramp_len == 0) return;
+    float inc  = 1.0f / (float)ramp_len;
+    float cinc = 32.0f * inc;
+    __attribute__((aligned(16))) float v[32];
+    float z0 = 0.0f;
+    vDSP_vramp(&z0, &inc, v, 1, 32);
+    for (size_t off = 0; off < lim; off += 32) {
+        size_t n = (off + 32 <= lim) ? 32 : (lim - off);
+        float w[32], omw[32];
+        vDSP_vsq(v, 1, w, 1, (vDSP_Length)n);
+        for (size_t i = 0; i < n; i++) {
+            omw[i] = (off + i < ramp_len) ? (1.0f - w[i]) : 0.0f;
+        }
+        for (int c = 0; c < n_ch; c++) {
+            const float *och = old_planar + c * old_stride + off;
+            float       *nch = new_planar + c * new_stride + off;
+            float t1[32], t2[32];
+            vDSP_vmul(och, 1, omw, 1, t1, 1, (vDSP_Length)n);
+            vDSP_vmul(nch, 1, w,   1, t2, 1, (vDSP_Length)n);
+            vDSP_vadd(t1, 1, t2, 1, nch, 1, (vDSP_Length)n);
         }
         vDSP_vsadd(v, 1, &cinc, v, 1, 32);
     }
@@ -511,37 +566,6 @@ static void lp2_coeffs_bilinear(double f0, double fs, double c[5]) {
     c[4] = (1.0 - K / Q + K * K) / d;
 }
 
-/* Exact 44-knot [-100, 0] dB uniform cubic B-spline evaluated in LINEAR GAIN */
-static inline float dyn_gain_lin_bsp3(double lvl_db, double thresh_db, double slope,
-                                      double g_max_abs, int is_up, int is_down) {
-    const double STEP = 100.0 / 43.0;
-    double pos = (lvl_db + 100.0) / STEP;
-    if (pos < 0.0) pos = 0.0;
-    if (pos > 43.0) pos = 43.0;
-    int k = (int)floor(pos);
-    double t = pos - (double)k;
-    double om = 1.0 - t;
-    double ws[4] = {
-        om * om * om / 6.0,
-        (3.0 * t * t * t - 6.0 * t * t + 4.0) / 6.0,
-        (-3.0 * t * t * t + 3.0 * t * t + 3.0 * t + 1.0) / 6.0,
-        t * t * t / 6.0
-    };
-    double acc = 0.0;
-    for (int j = 0; j < 4; j++) {
-        int idx = k + j - 1;
-        if (idx < 0) idx = 0;
-        if (idx > 43) idx = 43;
-        double L = -100.0 + (double)idx * STEP;
-        double raw = is_up ? (slope * (thresh_db - L)) : (slope * (L - thresh_db));
-        if (raw < 0.0) raw = 0.0;
-        if (raw > g_max_abs) raw = g_max_abs;
-        double g_lin = pow(10.0, (is_down ? -raw : raw) / 20.0);
-        acc += ws[j] * g_lin;
-    }
-    return (float)acc;
-}
-
 /* Exact 20 Hz AUToneMeister linear-gain smoother:
  * RBJ type=13 LP2 (alpha = sin(w0) * sinh(0.5 / 0.707)) at fc = 20.0 Hz, Q = 0.707,
  * float32-truncated coeffs (SetCoefficientsSingle) into 3-tier float32 TDF-II,
@@ -631,7 +655,7 @@ static void dynbq3_process(DynBq3 *q, const float *in, float *out, size_t n) {
     q->z2 = z2;
 }
 
-/* Apply Aux set-point morphing (piecewise-linear in dB, piecewise-log in Hz across A -> M -> B) */
+/* Apply Aux set-point morphing (float32 piecewise-linear in dB, piecewise-log f0*expf(t*logf(f1/f0)) in Hz across A -> M -> B) */
 void tone_apply_aux_morph(Tone3Slot *slots, int n_slots,
                           const ToneAuxRec *aux, int n_aux, float mvsc) {
     for (int i = 0; i < n_aux; i++) {
@@ -639,40 +663,48 @@ void tone_apply_aux_morph(Tone3Slot *slots, int n_slots,
         int idx = aux[i].target_slot;
         if (idx < 0 || idx >= n_slots) continue;
 
-        double g_a = (double)slots[idx].gain_db;
-        double f_a = (double)slots[idx].f0;
-        double a = (double)aux[i].pt_a;
-        double b = (double)aux[i].pt_b;
-        double g_b = (double)aux[i].b_gain;
-        double f_b = (double)aux[i].b_freq;
-        double v = (double)mvsc;
+        float a  = aux[i].pt_a;
+        float b  = aux[i].pt_b;
+        float g0 = slots[idx].gain_db;
+        float f0 = slots[idx].f0;
 
-        double g_out = g_a, f_out = f_a;
-        if (v <= a) {
-            g_out = g_a; f_out = f_a;
-        } else if (v >= b) {
-            g_out = g_b; f_out = f_b;
-        } else if (aux[i].m_enable) {
-            double m = (double)aux[i].pt_m;
-            double g_m = (double)aux[i].m_gain;
-            double f_m = (double)aux[i].m_freq;
-            if (v <= m) {
-                double t = (m > a) ? ((v - a) / (m - a)) : 0.0;
-                g_out = g_a + t * (g_m - g_a);
-                f_out = (f_a > 0.0 && f_m > 0.0) ? (f_a * pow(f_m / f_a, t)) : (f_a + t * (f_m - f_a));
+        if (aux[i].m_enable) {
+            float m = aux[i].pt_m;
+            if (mvsc <= a) {
+                /* keep base */
+            } else if (mvsc <= m) {
+                float t = (m > a) ? ((mvsc - a) / (m - a)) : 0.0f;
+                slots[idx].gain_db = g0 + t * (aux[i].m_gain - g0);
+                if (f0 > 0.0f && aux[i].m_freq > 0.0f)
+                    slots[idx].f0 = f0 * expf(t * logf(aux[i].m_freq / f0));
+                else
+                    slots[idx].f0 = f0 + t * (aux[i].m_freq - f0);
+            } else if (mvsc < b) {
+                float t = (b > m) ? ((mvsc - m) / (b - m)) : 0.0f;
+                slots[idx].gain_db = aux[i].m_gain + t * (aux[i].b_gain - aux[i].m_gain);
+                if (aux[i].m_freq > 0.0f && aux[i].b_freq > 0.0f)
+                    slots[idx].f0 = aux[i].m_freq * expf(t * logf(aux[i].b_freq / aux[i].m_freq));
+                else
+                    slots[idx].f0 = aux[i].m_freq + t * (aux[i].b_freq - aux[i].m_freq);
             } else {
-                double t = (b > m) ? ((v - m) / (b - m)) : 0.0;
-                g_out = g_m + t * (g_b - g_m);
-                f_out = (f_m > 0.0 && f_b > 0.0) ? (f_m * pow(f_b / f_m, t)) : (f_m + t * (f_b - f_m));
+                slots[idx].gain_db = aux[i].b_gain;
+                slots[idx].f0      = aux[i].b_freq;
             }
         } else {
-            double t = (b > a) ? ((v - a) / (b - a)) : 0.0;
-            g_out = g_a + t * (g_b - g_a);
-            f_out = (f_a > 0.0 && f_b > 0.0) ? (f_a * pow(f_b / f_a, t)) : (f_a + t * (f_b - f_a));
+            if (mvsc <= a) {
+                /* keep base */
+            } else if (mvsc < b) {
+                float t = (b > a) ? ((mvsc - a) / (b - a)) : 0.0f;
+                slots[idx].gain_db = g0 + t * (aux[i].b_gain - g0);
+                if (f0 > 0.0f && aux[i].b_freq > 0.0f)
+                    slots[idx].f0 = f0 * expf(t * logf(aux[i].b_freq / f0));
+                else
+                    slots[idx].f0 = f0 + t * (aux[i].b_freq - f0);
+            } else {
+                slots[idx].gain_db = aux[i].b_gain;
+                slots[idx].f0      = aux[i].b_freq;
+            }
         }
-
-        slots[idx].gain_db = (float)g_out;
-        slots[idx].f0      = (float)f_out;
     }
 }
 
@@ -763,8 +795,8 @@ static vDSP_biquadm_Setup make_hilbert_ap2(double f_hilb, double fs) {
     double fh = (f_hilb > 10000.0) ? 10000.0 : f_hilb;
     if (fh < 5.0) fh = 5.0;
     double cA[5], cB[5], cAB[10];
-    ap2_coeffs_sinh(0.5 * fh, 0.37, fs, cA);
-    ap2_coeffs_sinh(2.0 * fh, 0.37, fs, cB);
+    ap2_coeffs_sinh(0.5 * fh, (double)0.37f, fs, cA);
+    ap2_coeffs_sinh(2.0 * fh, (double)0.37f, fs, cB);
     for (int j = 0; j < 5; j++) {
         cAB[j]     = cA[j];
         cAB[5 + j] = cB[j];
@@ -772,27 +804,87 @@ static vDSP_biquadm_Setup make_hilbert_ap2(double f_hilb, double fs) {
     return vDSP_biquadm_CreateSetup(cAB, 1, 2);
 }
 
-/* Type 15: Dynamic Peaking EQ (parallel fixed BP(f0, Q), mono L+R sidechain) */
+/* Precompute float32 44-knot [-100, 0] dB uniform cubic B-spline polynomial coefficients (Af..Df)
+ * in linear gain, matching AUToneMeister's exact FMA basis contraction and Horner evaluation (0 ULP).
+ */
+static void build_dyn_bsp_coeffs(float gain_db, float ratio, float thresh_db, int is_up,
+                                 float Af[44], float Bf[44], float Cf[44], float Df[44]) {
+    float cf[44];
+    float L = -100.0f;
+    const float st = 100.0f / 43.0f;
+    float slope = (ratio > 0.0f) ? (1.0f - 1.0f / ratio) : 0.0f;
+    float g_max = fabsf(gain_db);
+    const float ln10_20 = (float)(log(10.0) / 20.0);
+    for (int i = 0; i < 44; i++) {
+        float gdb = 0.0f;
+        if (is_up) {
+            if (L < thresh_db) {
+                float b = slope * (thresh_db - L);
+                if (b > g_max) b = g_max;
+                gdb = b;
+            }
+        } else {
+            if (L > thresh_db) {
+                float cut = (ratio >= 10.0f) ? (L - thresh_db) : (slope * (L - thresh_db));
+                if (cut > g_max) cut = g_max;
+                gdb = -cut;
+            }
+        }
+        cf[i] = expf(gdb * ln10_20);
+        L += st;
+    }
+    const float inv6 = 1.0f / 6.0f;
+    const float two3 = 2.0f / 3.0f;
+    for (int k = 0; k < 44; k++) {
+        float c0 = cf[(k > 0) ? (k - 1) : 0];
+        float c1 = cf[k];
+        float c2 = cf[(k + 1 < 44) ? (k + 1) : 43];
+        float c3 = cf[(k + 2 < 44) ? (k + 2) : 43];
+        Af[k] = fmaf(inv6, c3, fmaf(-0.5f, c2, fmaf(0.5f, c1, (-inv6) * c0)));
+        Bf[k] = fmaf(0.5f, c2, fmaf(-1.0f, c1, 0.5f * c0));
+        Cf[k] = fmaf(0.5f, c2, -0.5f * c0);
+        Df[k] = fmaf(inv6, c2, fmaf(inv6, c0, two3 * c1));
+    }
+}
+
+static inline float eval_dyn_bsp(float lv, const float Af[44], const float Bf[44],
+                                 const float Cf[44], const float Df[44]) {
+    if (!(lv > -100.0f)) lv = -100.0f;
+    float p = (lv + 100.0f) * 0.43f;
+    if (p < 0.0f) p = 0.0f;
+    if (p > 43.0f) p = 43.0f;
+    int ki = (int)floorf(p);
+    float t = p - (float)ki;
+    return fmaf(fmaf(fmaf(Af[ki], t, Bf[ki]), t, Cf[ki]), t, Df[ki]);
+}
+
+/* Type 15: Dynamic Peaking EQ (parallel fixed BP(f0, Q), mono L+R sidechain, 0-ULP float32/vDSP) */
 static void run_dyn15_2ch(float *L, float *R, size_t n_frames, size_t bs, double fs,
-                          double f0, double Q, double g_db_max, double ratio, double thresh_db,
-                          int ch_mask, double att_ms, double rel_ms, int ar_en) {
+                          float f0, float Q, float gain_db, float ratio, float thresh_db,
+                          int ch_mask, float att_ms, float rel_ms, int ar_en) {
+    if (gain_db == 0.0f || n_frames == 0) return;
+    int do_L = (ch_mask & 1) != 0;
+    int do_R = (ch_mask & 2) != 0;
+    if (!do_L && !do_R) return;
+
+    int is_up = (gain_db > 0.0f);
     double c_bp[5];
-    bp_coeffs_bilinear(f0, Q, fs, c_bp);
-    double c_bp2[10] = {
-        c_bp[0], c_bp[1], c_bp[2], c_bp[3], c_bp[4],
-        c_bp[0], c_bp[1], c_bp[2], c_bp[3], c_bp[4]
-    };
+    bp_coeffs_bilinear((double)f0, (double)Q, fs, c_bp);
+    float c_bpf[5] = { (float)c_bp[0], (float)c_bp[1], (float)c_bp[2], (float)c_bp[3], (float)c_bp[4] };
     vDSP_biquadm_Setup bp_sc = vDSP_biquadm_CreateSetup(c_bp, 1, 1);
+    vDSP_biquadm_SetCoefficientsSingle(bp_sc, c_bpf, 0, 0, 1, 1);
+
+    double c_bp2[10];
+    for (int j = 0; j < 5; j++) { c_bp2[j] = c_bp[j]; c_bp2[5 + j] = c_bp[j]; }
     vDSP_biquadm_Setup bp_au = vDSP_biquadm_CreateSetup(c_bp2, 1, 2);
+
+    vDSP_biquadm_Setup ap_hb = ar_en ? NULL : make_hilbert_ap2((double)f0, fs);
+
+    float Af[44], Bf[44], Cf[44], Df[44];
+    build_dyn_bsp_coeffs(gain_db, ratio, thresh_db, is_up, Af, Bf, Cf, Df);
+
     DynBq3 lp_g;
     dynbq3_init_smoother_20hz(&lp_g, fs, 1.0f);
-    vDSP_biquadm_Setup ap_hb = ar_en ? NULL : make_hilbert_ap2(f0, fs);
-
-    double slope   = (ratio > 0.0) ? (1.0 - 1.0 / ratio) : 0.0;
-    double max_cut = fabs(g_db_max);
-    int is_down    = (g_db_max < 0.0);
-    int do_L       = (ch_mask & 1) != 0;
-    int do_R       = (ch_mask & 2) != 0;
 
     float *sc_in  = (float *)malloc(bs * sizeof(float));
     float *sc_out = (float *)malloc(bs * sizeof(float));
@@ -803,54 +895,49 @@ static void run_dyn15_2ch(float *L, float *R, size_t n_frames, size_t bs, double
     float *gin    = (float *)malloc(bs * sizeof(float));
     float *gout   = (float *)malloc(bs * sizeof(float));
 
-    double env   = 0.0;
-    float cur_gt = 1.0f;
-    double dt    = (double)bs / fs;
-    double a_att = (att_ms > 0.0) ? exp(-dt / (att_ms * 1e-3)) : 0.0;
-    double a_rel = (rel_ms > 0.0) ? exp(-dt / (rel_ms * 1e-3)) : 0.0;
+    float env = 0.0f, cur_gt = 1.0f, ref1 = 1.0f;
 
     for (size_t pos = 0; pos < n_frames; pos += bs) {
         size_t m = (pos + bs <= n_frames) ? bs : (n_frames - pos);
-        for (size_t k = 0; k < m; k++) sc_in[k] = L[pos + k] + R[pos + k];
+        vDSP_vadd(L + pos, 1, R + pos, 1, sc_in, 1, (vDSP_Length)m);
         const float *sc_ins[1] = { sc_in };
         float *sc_outs[1]      = { sc_out };
         vDSP_biquadm(bp_sc, sc_ins, 1, sc_outs, 1, (vDSP_Length)m);
 
+        const float *au_ins[2] = { L + pos, R + pos };
+        float *au_outs[2]      = { au_L, au_R };
+        vDSP_biquadm(bp_au, au_ins, 1, au_outs, 1, (vDSP_Length)m);
+
         if (ar_en) {
-            double acc = 0.0;
-            for (size_t k = 0; k < m; k++) {
-                double s = (double)sc_out[k];
-                acc += s * s;
-            }
-            double rms = sqrt(acc / (double)m);
-            if (rms > env) env = a_att * env + (1.0 - a_att) * rms;
-            else           env = a_rel * env + (1.0 - a_rel) * rms;
-            double lvl_db = 20.0 * log10(env + 1e-30) - 3.010299956639812;
-            float gt = dyn_gain_lin_bsp3(lvl_db, thresh_db, slope, max_cut, 0, is_down);
-            for (size_t k = 0; k < m; k++) gin[k] = gt;
+            float ss = 0.0f;
+            vDSP_svesq(sc_out, 1, &ss, (vDSP_Length)m);
+            float rms = sqrtf(0.5f * ss / (float)m);
+            double dt = (double)m / fs;
+            float a = (rms > env)
+                ? ((att_ms > 0.0f) ? (float)exp(-dt / ((double)att_ms * 1e-3)) : 0.0f)
+                : ((rel_ms > 0.0f) ? (float)exp(-dt / ((double)rel_ms * 1e-3)) : 0.0f);
+            env = fmaf(1.0f - a, rms - env, env);
+            float lv = -100.0f;
+            vDSP_vdbcon(&env, 1, &ref1, &lv, 1, 1, 1);
+            cur_gt = eval_dyn_bsp(lv, Af, Bf, Cf, Df);
+            for (size_t k = 0; k < m; k++) gin[k] = cur_gt;
         } else {
             const float *h_ins[2] = { sc_out, sc_out };
             float *h_outs[2]      = { ha_out, hb_out };
             vDSP_biquadm(ap_hb, h_ins, 1, h_outs, 1, (vDSP_Length)m);
             for (size_t k = 0; k < m; k++) {
-                size_t i = pos + k;
-                if ((i & 15) == 0) {
-                    double ya = (double)ha_out[k];
-                    double yb = (double)hb_out[k];
-                    double env2 = 0.5 * (ya * ya + yb * yb);
-                    double lvl_db = 10.0 * log10(env2 + 1e-30) - 3.010299956639812;
-                    cur_gt = dyn_gain_lin_bsp3(lvl_db, thresh_db, slope, max_cut, 0, is_down);
+                if (((pos + k) & 15) == 0) {
+                    /* Exact 0-ULP equivalent of 0.5f * vDSP_vdist(ha, hb) */
+                    float v = 0.5f * sqrtf(fmaf(hb_out[k], hb_out[k], ha_out[k] * ha_out[k]));
+                    float lv = -100.0f;
+                    vDSP_vdbcon(&v, 1, &ref1, &lv, 1, 1, 1);
+                    cur_gt = eval_dyn_bsp(lv, Af, Bf, Cf, Df);
                 }
                 gin[k] = cur_gt;
             }
         }
 
         dynbq3_process(&lp_g, gin, gout, m);
-
-        const float *au_ins[2] = { L + pos, R + pos };
-        float *au_outs[2]      = { au_L, au_R };
-        vDSP_biquadm(bp_au, au_ins, 1, au_outs, 1, (vDSP_Length)m);
-
         for (size_t k = 0; k < m; k++) {
             float gm1 = gout[k] - 1.0f;
             if (do_L) L[pos + k] = L[pos + k] + gm1 * au_L[k];
@@ -866,36 +953,29 @@ static void run_dyn15_2ch(float *L, float *R, size_t n_frames, size_t bs, double
 }
 
 /* Type 17: Dynamic Low-Shelf Boost (upward boost below thresh_db, parallel float32 TDF-II LP1 with
- * 1024-sample boxcar-averaged pole target tan(K / mean(G)) and 961-sample quadratic output crossfade).
+ * per-block vDSP_meanv pole target fp = f0 * (1/mean(G)) and 32-sample chunked 961-sample quadratic xfade).
  */
 static void run_dyn17_2ch(float *L, float *R, size_t n_frames, size_t bs, double fs,
-                          double f0, double g_db_max, double ratio, double thresh_db,
-                          int ch_mask, double att_ms, double rel_ms, int ar_en) {
+                          float f0, float gain_db, float ratio, float thresh_db,
+                          int ch_mask, float att_ms, float rel_ms, int ar_en) {
+    if (gain_db <= 0.0f || n_frames == 0) return;
+    int do_L = (ch_mask & 1) != 0;
+    int do_R = (ch_mask & 2) != 0;
+    if (!do_L && !do_R) return;
+
     double c_lp[5];
-    lp2_coeffs_bilinear(f0, fs, c_lp);
+    lp2_coeffs_bilinear((double)f0, fs, c_lp);
+    float c_lpf[5] = { (float)c_lp[0], (float)c_lp[1], (float)c_lp[2], (float)c_lp[3], (float)c_lp[4] };
     vDSP_biquadm_Setup sc_lp = vDSP_biquadm_CreateSetup(c_lp, 1, 1);
+    vDSP_biquadm_SetCoefficientsSingle(sc_lp, c_lpf, 0, 0, 1, 1);
+
+    vDSP_biquadm_Setup ap_hb = ar_en ? NULL : make_hilbert_ap2(sqrt(20.0 * (double)f0), fs);
+
+    float Af[44], Bf[44], Cf[44], Df[44];
+    build_dyn_bsp_coeffs(gain_db, ratio, thresh_db, 1, Af, Bf, Cf, Df);
+
     DynBq3 lp_g;
     dynbq3_init_smoother_20hz(&lp_g, fs, 1.0f);
-    vDSP_biquadm_Setup ap_hb = ar_en ? NULL : make_hilbert_ap2(sqrt(20.0 * f0), fs);
-
-    double max_boost = (g_db_max > 0.0) ? g_db_max : 0.0;
-    double G_max_lin = pow(10.0, max_boost / 20.0);
-    double K         = 2.0 * PId * f0 / fs;
-    double Kp_init   = tan(K / ((G_max_lin > 1.0) ? G_max_lin : 1.0));
-    double kp_old    = Kp_init, kp_new = Kp_init;
-    float zLo = 0.0f, zRo = 0.0f, zLn = 0.0f, zRn = 0.0f;
-    int xfade_len    = (int)llround(0.02 * fs) + 1; /* 961 samples at 48 kHz */
-    double inv_xf    = 1.0 / (double)(xfade_len - 1);
-    int xf_pos       = xfade_len;
-
-    const size_t W_BOX = 1024;
-    double g_ring[1024];
-    double g_sum = 0.0;
-    size_t g_idx = 0, g_cnt = 0;
-
-    double slope = (ratio > 0.0) ? (1.0 - 1.0 / ratio) : 0.0;
-    int do_L     = (ch_mask & 1) != 0;
-    int do_R     = (ch_mask & 2) != 0;
 
     float *sc_in  = (float *)malloc(bs * sizeof(float));
     float *sc_out = (float *)malloc(bs * sizeof(float));
@@ -904,104 +984,132 @@ static void run_dyn17_2ch(float *L, float *R, size_t n_frames, size_t bs, double
     float *gin    = (float *)malloc(bs * sizeof(float));
     float *gout   = (float *)malloc(bs * sizeof(float));
 
-    double env   = 0.0;
-    float cur_gt = (float)G_max_lin;
-    double dt    = (double)bs / fs;
-    double a_att = (att_ms > 0.0) ? exp(-dt / (att_ms * 1e-3)) : 0.0;
-    double a_rel = (rel_ms > 0.0) ? exp(-dt / (rel_ms * 1e-3)) : 0.0;
+    float zLo = 0.0f, zRo = 0.0f, zLn = 0.0f, zRn = 0.0f;
+    float f_b0o = 0.0f, f_a1o = 0.0f, f_b0n = 0.0f, f_a1n = 0.0f;
+    float f_sum = 0.0f;
+    int s_cnt = 0;
+    int xfade_len = (int)llround(0.02 * fs) + 1; /* 961 at 48 kHz */
+    int ramp_len  = xfade_len - 1;               /* 960 at 48 kHz */
+    int xf_pos = xfade_len;
+    float xf_inc  = 1.0f / (float)ramp_len;
+    float xf_cinc = 32.0f * xf_inc;
+    __attribute__((aligned(16))) float xf_v[32];
+    float env = 0.0f, cur_gt = 1.0f, ref1 = 1.0f;
 
     for (size_t pos = 0; pos < n_frames; pos += bs) {
         size_t m = (pos + bs <= n_frames) ? bs : (n_frames - pos);
-        for (size_t k = 0; k < m; k++) sc_in[k] = L[pos + k] + R[pos + k];
+        vDSP_vadd(L + pos, 1, R + pos, 1, sc_in, 1, (vDSP_Length)m);
         const float *sc_ins[1] = { sc_in };
         float *sc_outs[1]      = { sc_out };
         vDSP_biquadm(sc_lp, sc_ins, 1, sc_outs, 1, (vDSP_Length)m);
 
         if (ar_en) {
-            double acc = 0.0;
-            for (size_t k = 0; k < m; k++) {
-                double s = (double)sc_out[k];
-                acc += s * s;
-            }
-            double rms = sqrt(acc / (double)m);
-            if (rms > env) env = a_att * env + (1.0 - a_att) * rms;
-            else           env = a_rel * env + (1.0 - a_rel) * rms;
-            double lvl_db = 20.0 * log10(env + 1e-30) - 3.010299956639812;
-            float gt = dyn_gain_lin_bsp3(lvl_db, thresh_db, slope, max_boost, 1, 0);
-            for (size_t k = 0; k < m; k++) gin[k] = gt;
+            float ss = 0.0f;
+            vDSP_svesq(sc_out, 1, &ss, (vDSP_Length)m);
+            float rms = sqrtf(0.5f * ss / (float)m);
+            double dt = (double)m / fs;
+            float a = (rms > env)
+                ? ((att_ms > 0.0f) ? (float)exp(-dt / ((double)att_ms * 1e-3)) : 0.0f)
+                : ((rel_ms > 0.0f) ? (float)exp(-dt / ((double)rel_ms * 1e-3)) : 0.0f);
+            env = fmaf(1.0f - a, rms - env, env);
+            float lv = -100.0f;
+            vDSP_vdbcon(&env, 1, &ref1, &lv, 1, 1, 1);
+            cur_gt = eval_dyn_bsp(lv, Af, Bf, Cf, Df);
+            for (size_t k = 0; k < m; k++) gin[k] = cur_gt;
         } else {
             const float *h_ins[2] = { sc_out, sc_out };
             float *h_outs[2]      = { ha_out, hb_out };
             vDSP_biquadm(ap_hb, h_ins, 1, h_outs, 1, (vDSP_Length)m);
             for (size_t k = 0; k < m; k++) {
-                size_t i = pos + k;
-                if ((i & 15) == 0) {
-                    double ya = (double)ha_out[k];
-                    double yb = (double)hb_out[k];
-                    double env2 = 0.5 * (ya * ya + yb * yb);
-                    double lvl_db = 10.0 * log10(env2 + 1e-30) - 3.010299956639812;
-                    cur_gt = dyn_gain_lin_bsp3(lvl_db, thresh_db, slope, max_boost, 1, 0);
+                if (((pos + k) & 15) == 0) {
+                    float v = 0.5f * sqrtf(fmaf(hb_out[k], hb_out[k], ha_out[k] * ha_out[k]));
+                    float lv = -100.0f;
+                    vDSP_vdbcon(&v, 1, &ref1, &lv, 1, 1, 1);
+                    cur_gt = eval_dyn_bsp(lv, Af, Bf, Cf, Df);
                 }
                 gin[k] = cur_gt;
             }
         }
-        dynbq3_process(&lp_g, gin, gout, m);
 
-        for (size_t k = 0; k < m; k++) {
-            double gv = (double)gout[k];
-            if (gv < 1.0) gv = 1.0;
-            if (g_cnt < W_BOX) {
-                g_ring[g_idx] = gv;
-                g_sum += gv;
-                g_cnt++;
-            } else {
-                g_sum += gv - g_ring[g_idx];
-                g_ring[g_idx] = gv;
-            }
-            g_idx = (g_idx + 1) & (W_BOX - 1);
-        }
+        dynbq3_process(&lp_g, gin, gout, m);
+        float mv = 0.0f;
+        vDSP_meanv(gout, 1, &mv, (vDSP_Length)m);
+        f_sum += mv;
+        s_cnt += 1;
 
         if (xf_pos >= xfade_len) {
-            double g_box = g_sum / (double)g_cnt;
-            if (g_box < 1.0) g_box = 1.0;
-            kp_new = tan(K / g_box);
-            if (kp_new < 1e-5) kp_new = 1e-5;
-            if (pos == 0) kp_old = kp_new;
-            zLn = zLo;
-            zRn = zRo;
+            float gbf = f_sum / (float)s_cnt;
+            f_sum = 0.0f; s_cnt = 0;
+            if (gbf < 1.0f) gbf = 1.0f;
+            float fp = f0 * (1.0f / gbf);
+            double kp = tan(2.0 * PId * (double)fp / fs);
+            if (kp < 1e-5) kp = 1e-5;
+            f_b0n = (float)(kp / (1.0 + kp));
+            f_a1n = (float)((kp - 1.0) / (1.0 + kp));
+            if (pos == 0) { f_b0o = f_b0n; f_a1o = f_a1n; }
+            zLn = zLo; zRn = zRo;
             xf_pos = 0;
+            float z0 = 0.0f;
+            vDSP_vramp(&z0, &xf_inc, xf_v, 1, 32);
         }
 
-        float f_b0o = (float)(kp_old / (1.0 + kp_old));
-        float f_a1o = (float)((kp_old - 1.0) / (1.0 + kp_old));
-        float f_b0n = (float)(kp_new / (1.0 + kp_new));
-        float f_a1n = (float)((kp_new - 1.0) / (1.0 + kp_new));
-        for (size_t k = 0; k < m; k++) {
-            size_t i = pos + k;
-            float G  = gout[k];
-            float xL = do_L ? L[i] : 0.0f;
-            float xR = do_R ? R[i] : 0.0f;
-            float lpLo = 0.0f, lpRo = 0.0f;
-            if (do_L) { lpLo = fmaf(f_b0o, xL, zLo); zLo = fmaf(-f_a1o, lpLo, f_b0o * xL); }
-            if (do_R) { lpRo = fmaf(f_b0o, xR, zRo); zRo = fmaf(-f_a1o, lpRo, f_b0o * xR); }
-            float lpL = lpLo, lpR = lpRo;
+        size_t k = 0;
+        while (k < m) {
             if (xf_pos < xfade_len) {
-                float lpLn = 0.0f, lpRn = 0.0f;
-                if (do_L) { lpLn = fmaf(f_b0n, xL, zLn); zLn = fmaf(-f_a1n, lpLn, f_b0n * xL); }
-                if (do_R) { lpRn = fmaf(f_b0n, xR, zRn); zRn = fmaf(-f_a1n, lpRn, f_b0n * xR); }
-                double u = (xf_pos < xfade_len - 1) ? ((double)xf_pos * inv_xf) : 1.0;
-                float w = (float)(u * u);
-                lpL = (1.0f - w) * lpLo + w * lpLn;
-                lpR = (1.0f - w) * lpRo + w * lpRn;
-                xf_pos++;
+                size_t n = (m - k < 32) ? (m - k) : 32;
+                if (n > (size_t)(xfade_len - xf_pos)) n = (size_t)(xfade_len - xf_pos);
+                float lpLo[32], lpRo[32], lpLn[32], lpRn[32];
+                for (size_t j = 0; j < n; j++) {
+                    float xL = do_L ? L[pos + k + j] : 0.0f;
+                    float xR = do_R ? R[pos + k + j] : 0.0f;
+                    if (do_L) {
+                        lpLo[j] = fmaf(f_b0o, xL, zLo); zLo = fmaf(-f_a1o, lpLo[j], f_b0o * xL);
+                        lpLn[j] = fmaf(f_b0n, xL, zLn); zLn = fmaf(-f_a1n, lpLn[j], f_b0n * xL);
+                    }
+                    if (do_R) {
+                        lpRo[j] = fmaf(f_b0o, xR, zRo); zRo = fmaf(-f_a1o, lpRo[j], f_b0o * xR);
+                        lpRn[j] = fmaf(f_b0n, xR, zRn); zRn = fmaf(-f_a1n, lpRn[j], f_b0n * xR);
+                    }
+                }
+                float w[32], omw[32], t1[32], t2[32], mL[32], mR[32];
+                vDSP_vsq(xf_v, 1, w, 1, (vDSP_Length)n);
+                for (size_t j = 0; j < n; j++) omw[j] = (xf_pos + (int)j < ramp_len) ? (1.0f - w[j]) : 0.0f;
+                if (do_L) {
+                    vDSP_vmul(lpLo, 1, omw, 1, t1, 1, (vDSP_Length)n);
+                    vDSP_vmul(lpLn, 1, w,   1, t2, 1, (vDSP_Length)n);
+                    vDSP_vadd(t1, 1, t2, 1, mL, 1, (vDSP_Length)n);
+                }
+                if (do_R) {
+                    vDSP_vmul(lpRo, 1, omw, 1, t1, 1, (vDSP_Length)n);
+                    vDSP_vmul(lpRn, 1, w,   1, t2, 1, (vDSP_Length)n);
+                    vDSP_vadd(t1, 1, t2, 1, mR, 1, (vDSP_Length)n);
+                }
+                vDSP_vsadd(xf_v, 1, &xf_cinc, xf_v, 1, 32);
+                for (size_t j = 0; j < n; j++) {
+                    float gm1 = gout[k + j] - 1.0f;
+                    if (do_L) L[pos + k + j] = L[pos + k + j] + gm1 * mL[j];
+                    if (do_R) R[pos + k + j] = R[pos + k + j] + gm1 * mR[j];
+                }
+                xf_pos += (int)n;
+                k += n;
                 if (xf_pos >= xfade_len) {
-                    kp_old = kp_new; zLo = zLn; zRo = zRn;
+                    zLo = zLn; zRo = zRn;
                     f_b0o = f_b0n; f_a1o = f_a1n;
                 }
+            } else {
+                float xL = do_L ? L[pos + k] : 0.0f;
+                float xR = do_R ? R[pos + k] : 0.0f;
+                float gm1 = gout[k] - 1.0f;
+                if (do_L) {
+                    float yLo = fmaf(f_b0o, xL, zLo); zLo = fmaf(-f_a1o, yLo, f_b0o * xL);
+                    L[pos + k] = xL + gm1 * yLo;
+                }
+                if (do_R) {
+                    float yRo = fmaf(f_b0o, xR, zRo); zRo = fmaf(-f_a1o, yRo, f_b0o * xR);
+                    R[pos + k] = xR + gm1 * yRo;
+                }
+                k++;
             }
-            float gm1 = G - 1.0f;
-            if (do_L) L[i] = xL + gm1 * lpL;
-            if (do_R) R[i] = xR + gm1 * lpR;
         }
     }
 
@@ -1018,7 +1126,7 @@ static void tone_process_2ch_core(const Tone3Slot *slots, int ns,
                                   int phase_flip_mask, int mute_mask,
                                   float input_gain_db, float output_gain_db) {
     float *work = (float *)malloc(2 * n_frames * sizeof(float));
-    float in_g = (input_gain_db != 0.0f) ? powf(10.0f, input_gain_db / 20.0f) : 1.0f;
+    float in_g = (input_gain_db != 0.0f) ? expf(input_gain_db * (float)(log(10.0) / 20.0)) : 1.0f;
     if (in_g != 1.0f) {
         vDSP_vsmul(in2, 1, &in_g, work, 1, (vDSP_Length)(2 * n_frames));
     } else {
@@ -1051,30 +1159,30 @@ static void tone_process_2ch_core(const Tone3Slot *slots, int ns,
         int tp = slots[i].type;
         if (tp != 15 && tp != 17) continue;
 
-        double att_ms = 0.0, rel_ms = 0.0;
+        float att_ms = 0.0f, rel_ms = 0.0f;
         int ar_en = 0;
         if (ar_triplets != NULL && dyn_ord < n_ar) {
-            att_ms = (double)ar_triplets[dyn_ord].attack_ms;
-            rel_ms = (double)ar_triplets[dyn_ord].release_ms;
+            att_ms = ar_triplets[dyn_ord].attack_ms;
+            rel_ms = ar_triplets[dyn_ord].release_ms;
             ar_en  = ar_triplets[dyn_ord].enable_ar;
         }
         dyn_ord++;
 
         if (tp == 15) {
             run_dyn15_2ch(L, R, n_frames, block_size, fs,
-                          (double)slots[i].f0, (double)slots[i].f1_q, (double)slots[i].gain_db,
-                          (double)slots[i].f2_order, (double)slots[i].f3,
+                          slots[i].f0, slots[i].f1_q, slots[i].gain_db,
+                          slots[i].f2_order, slots[i].f3,
                           slots[i].ch_mask, att_ms, rel_ms, ar_en);
         } else {
             run_dyn17_2ch(L, R, n_frames, block_size, fs,
-                          (double)slots[i].f0, (double)slots[i].gain_db,
-                          (double)slots[i].f2_order, (double)slots[i].f3,
+                          slots[i].f0, slots[i].gain_db,
+                          slots[i].f2_order, slots[i].f3,
                           slots[i].ch_mask, att_ms, rel_ms, ar_en);
         }
     }
 
     /* Stage 3: Output gain, phase flip, mute */
-    float out_g = (output_gain_db != 0.0f) ? powf(10.0f, output_gain_db / 20.0f) : 1.0f;
+    float out_g = (output_gain_db != 0.0f) ? expf(output_gain_db * (float)(log(10.0) / 20.0)) : 1.0f;
     for (int c = 0; c < 2; c++) {
         float *ch = out2 + c * n_frames;
         if ((mute_mask >> c) & 1) {
@@ -1091,9 +1199,9 @@ static void tone_process_2ch_core(const Tone3Slot *slots, int ns,
 }
 
 /* Full 2-channel AUToneMeister processor (static vDSP_biquadm first, then dynamic slots in order).
- * When active Aux records morph parameters away from the base preset (mvsc > 0), applies
- * AUToneMeister's 1920-sample (40 ms @ 48 kHz) quadratic startup crossfade w(n) = (n / 1920)^2
- * from the unmorphed base preset bank to the mvsc-morphed bank.
+ * Always applies AUToneMeister's 1921-sample (0..1920, 40 ms @ 48 kHz) 32-sample chunked quadratic
+ * startup crossfade after static+dynamic slots: from full-block-aligned unmorphed base preset to
+ * mvsc-morphed bank when active Aux records morph parameters (mvsc > 0), or self-crossfade otherwise.
  * in2 / out2 layout: planar [L(0..n_frames-1), R(0..n_frames-1)].
  */
 void tone_process_2ch(const Tone3Slot *in_slots, int n_slots,
@@ -1120,28 +1228,30 @@ void tone_process_2ch(const Tone3Slot *in_slots, int n_slots,
                           in2, out2, n_frames, block_size,
                           phase_flip_mask, mute_mask, input_gain_db, output_gain_db);
 
-    if (has_active_aux && mvsc > 0.0f && n_frames > 0) {
-        size_t xfade_len = (size_t)llround(0.04 * fs); /* 1920 samples at 48 kHz */
-        size_t n_xf = (n_frames < xfade_len) ? n_frames : xfade_len;
-        float *in_xf  = (float *)malloc(2 * n_xf * sizeof(float));
-        float *old_xf = (float *)malloc(2 * n_xf * sizeof(float));
-        memcpy(in_xf,        in2,            n_xf * sizeof(float));
-        memcpy(in_xf + n_xf, in2 + n_frames, n_xf * sizeof(float));
+    if (n_frames == 0) return;
+
+    if (has_active_aux && mvsc > 0.0f) {
+        size_t ramp_len = (size_t)llround(0.04 * fs); /* 1920 at 48 kHz */
+        size_t lim = (n_frames < ramp_len + 1) ? n_frames : (ramp_len + 1);
+        /* Render base bank for full block-aligned frames so AR=1 block RMS sees full block_size */
+        size_t xf_run = ((lim + block_size - 1) / block_size) * block_size;
+        if (xf_run > n_frames) xf_run = n_frames;
+
+        float *in_xf  = (float *)malloc(2 * xf_run * sizeof(float));
+        float *old_xf = (float *)malloc(2 * xf_run * sizeof(float));
+        memcpy(in_xf,          in2,            xf_run * sizeof(float));
+        memcpy(in_xf + xf_run, in2 + n_frames, xf_run * sizeof(float));
 
         Tone3Slot base_slots[64];
         memcpy(base_slots, in_slots, (size_t)ns * sizeof(Tone3Slot));
         tone_process_2ch_core(base_slots, ns, ar_triplets, n_ar, max_order, alg_ver, fs,
-                              in_xf, old_xf, n_xf, block_size,
+                              in_xf, old_xf, xf_run, block_size,
                               phase_flip_mask, mute_mask, input_gain_db, output_gain_db);
 
-        double inv_len = 1.0 / (double)xfade_len;
-        for (size_t n = 0; n < n_xf; n++) {
-            double u = (double)n * inv_len;
-            double w = u * u;
-            out2[n]            = (float)((1.0 - w) * (double)old_xf[n]        + w * (double)out2[n]);
-            out2[n_frames + n] = (float)((1.0 - w) * (double)old_xf[n_xf + n] + w * (double)out2[n_frames + n]);
-        }
+        apply_startup_xfade_two(old_xf, xf_run, out2, n_frames, 2, fs);
         free(in_xf);
         free(old_xf);
+    } else {
+        apply_startup_xfade_inplace(out2, 2, n_frames, fs);
     }
 }
