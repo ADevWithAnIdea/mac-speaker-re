@@ -1,7 +1,7 @@
 {
   "tracks": {
     "system_sounds_v025_Poff": {
-      "render_ms": 519.8,
+      "render_ms": 589.0,
       "rust_vs_c99_exact": true,
       "rust_vs_c99_diffs": 0,
       "rust_vs_c99_n": 2452536,
@@ -9,7 +9,7 @@
       "rust_vs_macos_max_abs": 0.0
     },
     "system_sounds_v050_Poff": {
-      "render_ms": 444.7,
+      "render_ms": 459.9,
       "rust_vs_c99_exact": true,
       "rust_vs_c99_diffs": 0,
       "rust_vs_c99_n": 2452536,
@@ -17,7 +17,7 @@
       "rust_vs_macos_max_abs": 0.0
     },
     "system_sounds_v075_Poff": {
-      "render_ms": 445.1,
+      "render_ms": 450.2,
       "rust_vs_c99_exact": true,
       "rust_vs_c99_diffs": 0,
       "rust_vs_c99_n": 2452536,
@@ -25,7 +25,7 @@
       "rust_vs_macos_max_abs": 0.0
     },
     "system_sounds_v100_Poff": {
-      "render_ms": 479.9,
+      "render_ms": 479.8,
       "rust_vs_c99_exact": true,
       "rust_vs_c99_diffs": 0,
       "rust_vs_c99_n": 2452536,
@@ -33,7 +33,7 @@
       "rust_vs_macos_max_abs": 0.0
     },
     "speech_v100_Poff": {
-      "render_ms": 342.5,
+      "render_ms": 339.7,
       "rust_vs_c99_exact": true,
       "rust_vs_c99_diffs": 0,
       "rust_vs_c99_n": 1859064,
@@ -41,7 +41,7 @@
       "rust_vs_macos_max_abs": 0.0
     },
     "music_synth_v100_Poff": {
-      "render_ms": 351.3,
+      "render_ms": 348.1,
       "rust_vs_c99_exact": true,
       "rust_vs_c99_diffs": 0,
       "rust_vs_c99_n": 1920000,
@@ -49,7 +49,7 @@
       "rust_vs_macos_max_abs": 0.0
     },
     "step_transients_v100_Poff": {
-      "render_ms": 212.7,
+      "render_ms": 209.5,
       "rust_vs_c99_exact": true,
       "rust_vs_c99_diffs": 0,
       "rust_vs_c99_n": 1152000,
@@ -57,7 +57,7 @@
       "rust_vs_macos_max_abs": 0.0
     },
     "stepped_pink_v100_Pdef": {
-      "render_ms": 559.3,
+      "render_ms": 551.3,
       "rust_vs_c99_exact": true,
       "rust_vs_c99_diffs": 0,
       "rust_vs_c99_n": 3072000,

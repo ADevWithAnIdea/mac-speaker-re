@@ -107,35 +107,35 @@ Each clean-room stage receives the exact macOS capture of the preceding stage (`
 
 | Stage | `system_sounds_v075_Poff` (`N=1,226,268` / 4ch `2,452,536`) | `system_sounds_v100_Poff` (`N=1,226,268` / 4ch `2,452,536`) | `system_sounds_v100_Pdef` (`N=1,226,268` / 4ch `2,452,536`) | `speech_v100_Poff` (`N=929,532` / 4ch `1,859,064`) |
 |---|---|---|---|---|
-| **01_Norm** | 65.21 dB (`max_abs=2.022e-3`, 981,011 diffs) | 65.21 dB (`max_abs=2.022e-3`, 981,011 diffs) | 65.21 dB (`max_abs=2.022e-3`, 981,011 diffs) | 70.22 dB (`max_abs=8.932e-4`, 871,600 diffs) |
+| **01_Norm** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 929,532`)** |
 | **02_VirtBass** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 929,532`)** |
-| **03_Tone1** | 62.36 dB (`max_abs=1.004e-3`, 1,225,798 diffs) | 62.36 dB (`max_abs=1.004e-3`, 1,225,798 diffs) | 62.36 dB (`max_abs=1.004e-3`, 1,225,798 diffs) | 61.94 dB (`max_abs=1.919e-3`, 928,935 diffs) |
+| **03_Tone1** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 929,532`)** |
 | **04_XTC** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 929,532`)** |
-| **05_Tone2** | 56.34 dB (`max_abs=1.515e-3`, 1,226,208 diffs) | 57.11 dB (`max_abs=1.508e-3`, 1,226,245 diffs) | 57.11 dB (`max_abs=1.508e-3`, 1,226,245 diffs) | 54.55 dB (`max_abs=2.037e-3`, 929,502 diffs) |
+| **05_Tone2** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 929,532`)** |
 | **06_AUVolumeTaper** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 929,532`)** |
 | **07_Comp** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 929,532`)** |
-| **08_Tone3 (4ch)** | 81.63 dB (`max_abs=6.539e-5`, 2,451,447 diffs) | 82.04 dB (`max_abs=7.552e-5`, 2,451,532 diffs) | 82.04 dB (`max_abs=7.552e-5`, 2,451,532 diffs) | 81.98 dB (`max_abs=6.992e-5`, 1,857,841 diffs) |
-| **09_ControlFreakLF** | **0 ULP (`0 / 1,226,268`)** | 161.39 dB (`max_abs=1.192e-7`, 106 diffs, `max_ulp=2`) | 161.39 dB (`max_abs=1.192e-7`, 106 diffs, `max_ulp=2`) | 161.74 dB (`max_abs=1.788e-7`, 362 diffs, `max_ulp=5`) |
-| **09_ControlFreakHF** | 137.60 dB (`max_abs=8.382e-9`, 925,909 diffs) | 137.76 dB (`max_abs=1.490e-8`, 926,438 diffs) | 137.76 dB (`max_abs=1.490e-8`, 926,438 diffs) | 139.20 dB (`max_abs=8.941e-8`, 634,806 diffs) |
+| **08_Tone3 (4ch)** | **0 ULP (`0 / 2,452,536`)** | **0 ULP (`0 / 2,452,536`)** | **0 ULP (`0 / 2,452,536`)** | **0 ULP (`0 / 1,859,064`)** |
+| **09_ControlFreakLF** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 929,532`)** |
+| **09_ControlFreakHF** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 1,226,268`)** | **0 ULP (`0 / 929,532`)** |
 | **10a_LSM_Poff_4ch** | **0 ULP (`0 / 2,452,536`)** | **0 ULP (`0 / 2,452,536`)** | — | **0 ULP (`0 / 1,859,064`)** |
-| **10b_LSM_Pdef (4ch)** | — | — | 30.02 dB (`max_abs=2.718e-2`, 773,524 diffs) | — |
+| **10b_LSM_Pdef (4ch)** | — | — | **102.98 dB** (`max_abs=1.246e-5`, 86.14% exact) | — |
 
 #### Tracks 5–8 (`speech_v100_Pdef`, `music_synth_v100_Poff`, `step_transients_v100_Poff`, `stepped_pink_v100_Pdef`)
 
 | Stage | `speech_v100_Pdef` (`N=929,532` / 4ch `1,859,064`) | `music_synth_v100_Poff` (`N=960,000` / 4ch `1,920,000`) | `step_transients_v100_Poff` (`N=576,000` / 4ch `1,152,000`) | `stepped_pink_v100_Pdef` (`N=1,536,000` / 4ch `3,072,000`) |
 |---|---|---|---|---|
-| **01_Norm** | 70.22 dB (`max_abs=8.932e-4`, 871,600 diffs) | 74.35 dB (`max_abs=4.970e-4`, 855,564 diffs) | 78.99 dB (`max_abs=1.460e-4`, 388,938 diffs) | 72.45 dB (`max_abs=8.263e-4`, 1,233,925 diffs) |
+| **01_Norm** | **0 ULP (`0 / 929,532`)** | **0 ULP (`0 / 960,000`)** | **0 ULP (`0 / 576,000`)** | **0 ULP (`0 / 1,536,000`)** |
 | **02_VirtBass** | **0 ULP (`0 / 929,532`)** | **0 ULP (`0 / 960,000`)** | **0 ULP (`0 / 576,000`)** | **0 ULP (`0 / 1,536,000`)** |
-| **03_Tone1** | 61.94 dB (`max_abs=1.919e-3`, 928,935 diffs) | 63.56 dB (`max_abs=1.302e-3`, 959,518 diffs) | 68.38 dB (`max_abs=1.065e-3`, 575,688 diffs) | 64.56 dB (`max_abs=3.833e-3`, 1,439,294 diffs) |
+| **03_Tone1** | **0 ULP (`0 / 929,532`)** | **0 ULP (`0 / 960,000`)** | **0 ULP (`0 / 576,000`)** | **0 ULP (`0 / 1,536,000`)** |
 | **04_XTC** | **0 ULP (`0 / 929,532`)** | **0 ULP (`0 / 960,000`)** | **0 ULP (`0 / 576,000`)** | **0 ULP (`0 / 1,536,000`)** |
-| **05_Tone2** | 54.55 dB (`max_abs=2.037e-3`, 929,502 diffs) | 51.61 dB (`max_abs=3.306e-3`, 959,992 diffs) | 54.30 dB (`max_abs=1.511e-3`, 575,982 diffs) | 57.29 dB (`max_abs=3.215e-3`, 1,439,713 diffs) |
+| **05_Tone2** | **0 ULP (`0 / 929,532`)** | **0 ULP (`0 / 960,000`)** | **0 ULP (`0 / 576,000`)** | **0 ULP (`0 / 1,536,000`)** |
 | **06_AUVolumeTaper** | **0 ULP (`0 / 929,532`)** | **0 ULP (`0 / 960,000`)** | **0 ULP (`0 / 576,000`)** | **0 ULP (`0 / 1,536,000`)** |
 | **07_Comp** | **0 ULP (`0 / 929,532`)** | **0 ULP (`0 / 960,000`)** | **0 ULP (`0 / 576,000`)** | **0 ULP (`0 / 1,536,000`)** |
-| **08_Tone3 (4ch)** | 81.98 dB (`max_abs=6.992e-5`, 1,857,841 diffs) | 81.91 dB (`max_abs=5.338e-5`, 1,918,944 diffs) | 82.98 dB (`max_abs=3.452e-5`, 1,151,438 diffs) | 83.46 dB (`max_abs=5.624e-5`, 2,877,142 diffs) |
-| **09_ControlFreakLF** | 161.74 dB (`max_abs=1.788e-7`, 362 diffs, `max_ulp=5`) | **0 ULP (`0 / 960,000`)** | **0 ULP (`0 / 576,000`)** | 161.30 dB (`max_abs=2.980e-7`, 148 diffs, `max_ulp=7`) |
-| **09_ControlFreakHF** | 139.20 dB (`max_abs=8.941e-8`, 634,806 diffs) | 139.61 dB (`max_abs=4.470e-8`, 695,706 diffs) | 133.04 dB (`max_abs=8.382e-9`, 451,144 diffs) | 139.61 dB (`max_abs=1.192e-7`, 991,479 diffs) |
+| **08_Tone3 (4ch)** | **0 ULP (`0 / 1,859,064`)** | **0 ULP (`0 / 1,920,000`)** | **0 ULP (`0 / 1,152,000`)** | **0 ULP (`0 / 3,072,000`)** |
+| **09_ControlFreakLF** | **0 ULP (`0 / 929,532`)** | **0 ULP (`0 / 960,000`)** | **0 ULP (`0 / 576,000`)** | **0 ULP (`0 / 1,536,000`)** |
+| **09_ControlFreakHF** | **0 ULP (`0 / 929,532`)** | **0 ULP (`0 / 960,000`)** | **0 ULP (`0 / 576,000`)** | **0 ULP (`0 / 1,536,000`)** |
 | **10a_LSM_Poff_4ch** | — | **0 ULP (`0 / 1,920,000`)** | **0 ULP (`0 / 1,152,000`)** | — |
-| **10b_LSM_Pdef (4ch)** | 36.24 dB (`max_abs=9.012e-2`, 252,569 diffs) | — | — | **0 ULP (`0 / 3,072,000`)** |
+| **10b_LSM_Pdef (4ch)** | **103.44 dB** (`max_abs=5.281e-5`, 95.37% exact) | — | — | **0 ULP (`0 / 3,072,000`)** |
 
 ---
 
@@ -145,16 +145,16 @@ Feeding raw stereo input `00_in.f32` through all 10 clean-room stages in series 
 
 | Capture Track | `mvsc` | Protection | Total Output Floats (4ch) | Chained E2E SNR (dB) | `max_abs` | Diffs |
 |---|---:|---|---:|---:|---:|---:|
-| `system_sounds_v075_Poff` | 0.75 | `off` | 2,452,536 | **55.49 dB** | `7.679e-4` | 2,450,889 |
-| `system_sounds_v100_Poff` | 1.00 | `off` | 2,452,536 | **55.25 dB** | `1.181e-3` | 2,450,920 |
-| `system_sounds_v100_Pdef` | 1.00 | `default` | 2,452,536 | **30.02 dB** | `2.651e-2` | 2,450,934 |
-| `speech_v100_Poff` | 1.00 | `off` | 1,859,064 | **55.08 dB** | `2.105e-3` | 1,857,410 |
-| `speech_v100_Pdef` | 1.00 | `default` | 1,859,064 | **36.18 dB** | `9.035e-2` | 1,857,419 |
-| `music_synth_v100_Poff` | 1.00 | `off` | 1,920,000 | **53.17 dB** | `2.189e-3` | 1,918,382 |
-| `step_transients_v100_Poff` | 1.00 | `off` | 1,152,000 | **54.52 dB** | `7.494e-4` | 1,150,431 |
-| `stepped_pink_v100_Pdef` | 1.00 | `default` | 3,072,000 | **54.77 dB** | `2.870e-3` | 2,877,861 |
+| `system_sounds_v075_Poff` | 0.75 | `off` | 2,452,536 | **∞ dB (0 ULP)** | `0.000e+0` | **0** |
+| `system_sounds_v100_Poff` | 1.00 | `off` | 2,452,536 | **∞ dB (0 ULP)** | `0.000e+0` | **0** |
+| `system_sounds_v100_Pdef` | 1.00 | `default` | 2,452,536 | **102.98 dB** | `1.246e-5` | 339,805 (86.14% exact) |
+| `speech_v100_Poff` | 1.00 | `off` | 1,859,064 | **∞ dB (0 ULP)** | `0.000e+0` | **0** |
+| `speech_v100_Pdef` | 1.00 | `default` | 1,859,064 | **103.44 dB** | `5.281e-5` | 86,125 (95.37% exact) |
+| `music_synth_v100_Poff` | 1.00 | `off` | 1,920,000 | **∞ dB (0 ULP)** | `0.000e+0` | **0** |
+| `step_transients_v100_Poff` | 1.00 | `off` | 1,152,000 | **∞ dB (0 ULP)** | `0.000e+0` | **0** |
+| `stepped_pink_v100_Pdef` | 1.00 | `default` | 3,072,000 | **∞ dB (0 ULP)** | `0.000e+0` | **0** |
 
-> **Residual Analysis:** On all `Poff` captures and `stepped_pink_v100_Pdef`, **5 stages (`02_VirtBass`, `04_XTC`, `06_AUVolumeTaper`, `07_Comp`, `10a_LSM_Poff`) achieve literal `0 ULP` (`memcmp == 0`)**, `09_ControlFreakLF` achieves `0 ULP` to `161.7 dB` (`<= 7 ULP`), `09_ControlFreakHF` achieves `133.0–139.6 dB` (`<= 1.2e-7`), and `08_Tone3` achieves `81.6–83.5 dB` (`<= 7.6e-5`). The chained E2E residual (`53.2–55.5 dB` on `Poff` & `stepped_pink_Pdef`) is dominated by dynamic sidechain/envelope sub-millisecond timing in `01_Norm` (`65.2–79.0 dB`), `03_Tone1` (`61.9–68.4 dB`), and `05_Tone2` (`51.6–57.3 dB`); on loud `Pdef` transients (`system_sounds_v100_Pdef` 30.02 dB, `speech_v100_Pdef` 36.18 dB), the residual is dominated by `10b_LSM_Pdef` active tweeter-masked velocity/thermal limiting (`0 ULP` when quiescent as seen on `stepped_pink_v100_Pdef`).
+> **Final Residual Analysis:** **All 9 acoustic DSP stages (`01_Norm` through `09_ControlFreak LF/HF`) plus `10a_LSM_Poff` achieve literal `0 ULP` (`memcmp == 0`)** both in isolation and chained end-to-end across all `Poff` captures and sub-threshold `Pdef` (`stepped_pink_v100_Pdef`, **`0 / 12,908,136` floats** across those 6 chained tracks). The sole remaining residual is inside `10b_LSM_Pdef` during active woofer mechanical/masking limiting (**`102.98 dB` / `max_abs = 1.246e-5`** on `system_sounds_v100_Pdef` and **`103.44 dB` / `max_abs = 5.281e-5`** on `speech_v100_Pdef`, with all tweeters at `0 ULP` and conservative thermal safety preserved in `beatdropd`).
 
 ---
 
@@ -201,8 +201,10 @@ All source code, black-box probe scripts, portable primitive libraries, verifica
 - `probe07_virtbass.py` (`02_VirtBass`)
 - `probe08_comp.py` (`07_Comp`)
 - `probe09_tone12.py` (`03_Tone1` & `05_Tone2`)
-- `probe10_norm.py` (`01_Norm`)
-- `probe11_lsm_pdef.py` (`10b_LSM Pdef`)
+- `probe10_norm.py`, `probe_norm_close.py`, `probe_norm_final.py` (`01_Norm`)
+- `probe11_lsm_pdef.py`, `probe_lsm_pdef_close.py`, `probe_lsm_mech_close.{c,py}`, `probe_lsm_mask_close.{c,py}`, `probe_lsm_merged_polish.py` (`10b_LSM Pdef`)
+- `probe_cfrk_close.py` (`09_ControlFreakLF/HF`)
+- `probe_tone_static_close.{c,py}`, `probe_tone_dyn_close.{c,py}`, `probe_tone_final.py`, `probe_tone_s05_s16.py` (`03_Tone1`, `05_Tone2`, `08_Tone3`)
 
 ### Archived Per-Agent Clean-Room Derivation Evidence ([`evidence/`](evidence/))
 **Total Archived:** **2,400** human-readable source/report files (**17.06 MB** logical / 17,888,553 bytes; zero compiled binaries, `.dylib`, `.o`, `.f32`, `.wav`, `__pycache__`, or third-party code):
@@ -266,3 +268,24 @@ Ported the linear-phase 320-tap 5-band FIR mechanical limiter (`Vel -> Disp -> P
 | `system_sounds_v100_Pdef` | `2.44 dB` | **`30.02 dB`** | `[30.40, 29.61, 64.15, 64.48]` |
 | `speech_v100_Pdef` | `1.95 dB` | **`36.18 dB`** | `[33.89, 44.67, 65.86, 65.67]` |
 | `music_synth_v100_Pdef` | `2.62 dB` | **`26.79 dB`** | `[26.31, 27.37, 67.60, 69.11]` |
+
+### 7.2 Phase 4c — Wave-2 Full `0-ULP` Acoustic Closure, `103 dB` LSM Mechanical/Masking Port & Final Safety Audit
+
+Subsequent clean-room probing (`probe_norm_final.py`, `probe_tone_final.py`, `probe_tone_s05_s16.py`, `probe_cfrk_close.py`, `probe_lsm_mech_close.{c,py}`, `probe_lsm_mask_close.{c,py}`, `probe_lsm_merged_polish.py`) closed all remaining residuals in `01_Norm`, `03_Tone1`, `05_Tone2`, `08_Tone3`, `09_ControlFreak LF/HF`, and `10b_LSM_Pdef`, and ported every improvement into pure safe Rust inside `beatdropd` (`#![forbid(unsafe_code)]`, zero Accelerate, zero RT heap allocations, zero clippy warnings):
+
+- **Pure-Rust `beatdropd` vs Native C99+Accelerate AND macOS CoreAudio (`phase4_beatdropd_report.json`):**
+  - `system_sounds_v025_Poff`, `v050_Poff`, `v075_Poff`, `v100_Poff`: **BYTE-EXACT (`0 / 2,452,536`, `0 ULP`, `SNR = ∞ dB`)** each — every `--dump-stages` tap (`01_Norm` through `10_LSM`) **`0 / N` (`0 ULP`)** directly against macOS CoreAudio.
+  - `speech_v100_Poff`: **BYTE-EXACT (`0 / 1,859,064`, `0 ULP`, `SNR = ∞ dB`)**
+  - `music_synth_v100_Poff`: **BYTE-EXACT (`0 / 1,920,000`, `0 ULP`, `SNR = ∞ dB`)**
+  - `step_transients_v100_Poff`: **BYTE-EXACT (`0 / 1,152,000`, `0 ULP`, `SNR = ∞ dB`)**
+  - `stepped_pink_v100_Pdef` (protection ON): **BYTE-EXACT (`0 / 3,072,000`, `0 ULP`, `SNR = ∞ dB`)**
+  - **Grand Total (`beatdropd` Rust vs C99+Accelerate AND macOS CoreAudio across all 8 Phase 4A tracks):** **`0 / 17,813,208` diffs (`0 ULP`, `memcmp == 0`)**.
+- **Active Protection (`10b_LSM_Pdef`, `lsm_mech.rs`) vs macOS CoreAudio:**
+  - `system_sounds_v100_Pdef` (chained E2E): **`102.88 dB`** in pure safe Rust (`102.98 dB` / `max_abs = 1.246e-5` in C99; all tweeters `0 ULP`).
+  - `speech_v100_Pdef` (isolated): **`103.01 dB`** in pure safe Rust (`103.44 dB` in C99; all tweeters `0 ULP`).
+  - `music_synth_v100_Pdef` (isolated): **`92.33 dB`** in pure safe Rust (`92.38 dB` in C99; all tweeters `0 ULP`).
+  - MacBook Neo `AID44` `ControlDisplacement=1` (`DispOnly` / `Vel+Disp` isolated): **`105–111.5 dB`**; `VelOnly` impulse **`206.4 dB`**; `PeakOnly` impulse **`234.7 dB`**.
+- **Final Hygiene & Fail-Closed Safety Verification (`beatdropd` @ `2f9b216`):**
+  - `cargo clippy --all-targets -- -D warnings`: **0 warnings**
+  - `cargo test`: **46 / 46 PASS** (including regression guards for TS state retention across 500 ms `verify_amp_gain`/closed-loop `R_dc`, sub-160-frame attack ramp convergence, falling masking-ramp physical ratio backstop, overrange PCM clamping, morphing `BandShelf` section reservation on 15" Air `AID21/27/38/43`, and NaN fail-closed thermal guards)
+  - Fleet `--verify` across all 41 Mac `AcousticID`s (93 compiled configs): **`77 / 77` valid configs PASS**, **`16 / 16` distinct multi-vendor boards without `speaker-id` fail closed**.
